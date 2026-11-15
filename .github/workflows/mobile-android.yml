@@ -1,6 +1,7 @@
 # Builds an installable Android APK of the VCHUKI app on GitHub's servers (no Expo account needed).
 # Runs on every push to main that touches mobile/, or by hand: Actions → mobile-android → Run workflow.
-# The APK is attached to the run as an artifact ("vchuki-android-<commit>"), kept for 30 days.
+# The APK is attached to the run as an artifact ("vchuki-android-<commit>"), kept for 30 days, and — when the
+# BLOB_READ_WRITE_TOKEN secret is set — published to https://vchuki.com/download for direct install on phones.
 #
 # API address: defaults to https://vchuki.com. To point a build elsewhere, set the repository variable
 # MOBILE_API_URL (Settings → Secrets and variables → Actions → Variables). It must be https://.
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['mobile/**', '.github/workflows/mobile-android.yml']
+    paths: ['mobile/**', 'scripts/publish-apk.mjs', '.github/workflows/mobile-android.yml']
 permissions: { contents: read }
 concurrency:
   group: mobile-android-${{ github.ref }}
@@ -81,3 +82,17 @@ jobs:
           name: vchuki-android-${{ github.sha }}
           path: mobile/vchuki-*.apk
           retention-days: 30
+      # Publish to https://vchuki.com/download. Needs the repository secret BLOB_READ_WRITE_TOKEN
+      # (same value as the Vercel project's BLOB_READ_WRITE_TOKEN). Skipped when the secret is missing.
+      - name: Publish to vchuki.com/download
+        if: github.ref == 'refs/heads/main'
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then echo "BLOB_READ_WRITE_TOKEN secret not set: not publishing to vchuki.com/download."; exit 0; fi
+          APK="$PWD/$(ls vchuki-*.apk | head -n1)"
+          VERSION="$(node -p "require('./app.json').expo.version")"
+          PUB="$RUNNER_TEMP/publish" && mkdir -p "$PUB" && cp "$GITHUB_WORKSPACE/scripts/publish-apk.mjs" "$PUB/"
+          cd "$PUB" && npm init -y >/dev/null && npm i --no-audit --no-fund --loglevel=error @vercel/blob@2.4.0
+          node publish-apk.mjs "$APK" "$VERSION" "$GITHUB_RUN_NUMBER" "${GITHUB_SHA::7}" "${COMMIT_MSG:-Build ${GITHUB_SHA::7}}"
