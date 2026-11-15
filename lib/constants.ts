@@ -28,7 +28,7 @@ export const BUSINESS = {
   } as Record<string, string>,
   domain: "https://vchuki.com",
   founded: "2025",
-  tagline: "Premium Linen Blend Shirts — Crafted in Jodhpur",
+  tagline: "Premium Menswear — Crafted in Jodhpur",
 }
 
 /** Cart value at which shipping becomes free (matches the cart and checkout pages). */

@@ -55,7 +55,7 @@ export default function SearchOverlay() {
 
   function goToResults() {
     if (!query.trim()) return
-    router.push(`/shirts?search=${encodeURIComponent(query.trim())}`)
+    router.push(`/shop?search=${encodeURIComponent(query.trim())}`)
     setSearchOpen(false)
   }
 
@@ -131,7 +131,7 @@ export default function SearchOverlay() {
               {!loading && query.trim() && results.length === 0 && (
                 <div className="p-8 text-center">
                   <p className="text-sm text-muted-foreground">No products found for &ldquo;{query}&rdquo;</p>
-                  <Link href="/shirts" onClick={() => setSearchOpen(false)} className="inline-block mt-3 text-xs uppercase tracking-wider font-medium text-[#c4956a] hover:underline">
+                  <Link href="/shop" onClick={() => setSearchOpen(false)} className="inline-block mt-3 text-xs uppercase tracking-wider font-medium text-[#c4956a] hover:underline">
                     Browse all shirts
                   </Link>
                 </div>

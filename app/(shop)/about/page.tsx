@@ -175,7 +175,7 @@ export default function AboutPage() {
           {/* CTA */}
           <div className="text-center pt-4">
             <Link
-              href="/shirts"
+              href="/shop"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
             >
               Shop the Collection <ArrowRight className="h-3.5 w-3.5" />

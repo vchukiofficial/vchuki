@@ -163,7 +163,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
 
                 {/* CTA */}
                 <Link
-                  href="/shirts"
+                  href="/shop"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium text-[#c4956a] border-b border-[#c4956a]/30 pb-0.5 hover:border-[#c4956a] transition-colors mt-2"
                 >
                   Shop This Shade <ArrowRight className="h-3 w-3" />
@@ -268,7 +268,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
         >
           <div className="flex items-center justify-between mb-6">
             <p className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground font-medium">All Shades</p>
-            <Link href="/shirts" className="text-[10px] uppercase tracking-[0.15em] text-[#c4956a] font-medium hover:underline">
+            <Link href="/shop" className="text-[10px] uppercase tracking-[0.15em] text-[#c4956a] font-medium hover:underline">
               View Collection
             </Link>
           </div>

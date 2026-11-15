@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     bannerImageUrl: bannerImageUrl || "",
     productIds: productIds || [],
     ctaText: ctaText || "Shop Now",
-    ctaLink: ctaLink || "https://vchuki.com/shirts",
+    ctaLink: ctaLink || "https://vchuki.com/shop",
     scheduledAt: when,
     createdBy: session.user.email || "",
   })

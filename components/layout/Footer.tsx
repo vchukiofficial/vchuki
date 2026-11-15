@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { BUSINESS } from "@/lib/constants"
+import { CATEGORIES } from "@/lib/categories"
 import { Truck, RotateCcw, Shield, CheckCircle } from "lucide-react"
 
 export default function Footer() {
@@ -33,11 +34,11 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#c4956a]">Shop</h4>
             <div className="space-y-2.5 text-sm">
-              <Link href="/shirts" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">All Shirts</Link>
-              <Link href="/shirts/linen-half-sleeve" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Half Sleeve Shirts</Link>
-              <Link href="/shirts/linen-full-sleeve" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Full Sleeve Shirts</Link>
-              <Link href="/shirts/kurta-half-sleeve" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Half Kurta</Link>
-              <Link href="/shirts/kurta-full-sleeve" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Full Kurta</Link>
+              <Link href="/shop" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Shop All</Link>
+              {/* Only launched categories — unlaunched pages are noindex until products go live */}
+              {CATEGORIES.filter((c) => c.launched).map((c) => (
+                <Link key={c.slug} href={`/shop/${c.slug}`} className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">{c.name}</Link>
+              ))}
             </div>
           </div>
 

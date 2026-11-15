@@ -41,7 +41,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
   job.bannerImageUrl = bannerImageUrl || ""
   job.productIds = productIds || []
   job.ctaText = ctaText || "Shop Now"
-  job.ctaLink = ctaLink || "https://vchuki.com/shirts"
+  job.ctaLink = ctaLink || "https://vchuki.com/shop"
   if (scheduledAt) job.scheduledAt = new Date(scheduledAt)
 
   await job.save()

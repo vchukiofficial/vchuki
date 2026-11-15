@@ -228,7 +228,7 @@ export function HeroSection({ videoUrl }: Props) {
             </div>
 
             <Link
-              href={`/shirts/${current.slug}`}
+              href={`/shop/${current.slug}`}
               className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-[#c4956a] text-[#1a1209] text-xs md:text-sm font-bold tracking-wider uppercase hover:bg-[#d4a574] transition-all duration-300 shadow-lg shadow-[#c4956a]/20"
             >
               Shop Now
@@ -236,7 +236,7 @@ export function HeroSection({ videoUrl }: Props) {
             </Link>
 
             <Link
-              href="/shirts"
+              href="/shop"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-white/60 hover:text-white border-b border-white/20 hover:border-white/60 pb-0.5 transition-all"
             >
               View All Collections

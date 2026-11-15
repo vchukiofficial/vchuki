@@ -125,7 +125,7 @@ export default function AdminSettingsPage() {
         <div className="grid md:grid-cols-3 gap-2">
           {[
             { name: "Homepage", path: "/", status: "live" },
-            { name: "Products Listing", path: "/shirts", status: "live" },
+            { name: "Products Listing", path: "/shop", status: "live" },
             { name: "Product Detail", path: "/product/[slug]", status: "live" },
             { name: "Cart", path: "/cart", status: "live" },
             { name: "Checkout", path: "/checkout", status: "live" },

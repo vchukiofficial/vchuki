@@ -85,7 +85,7 @@ export default function OrdersPage() {
         <div className="text-center py-16 border border-border">
           <Package className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
           <p className="text-sm text-muted-foreground">No orders yet.</p>
-          <a href="/shirts" className="text-xs text-[#c4956a] mt-2 inline-block hover:underline">Start shopping →</a>
+          <a href="/shop" className="text-xs text-[#c4956a] mt-2 inline-block hover:underline">Start shopping →</a>
         </div>
       ) : (
         <div className="space-y-4">

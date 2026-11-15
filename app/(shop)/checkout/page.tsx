@@ -160,7 +160,7 @@ export default function CheckoutPage() {
         </div>
         <h1 className="text-xl font-medium text-foreground mb-2">Your bag is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add some premium shirts to get started</p>
-        <Link href="/shirts" className="inline-flex px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+        <Link href="/shop" className="inline-flex px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
           Shop Collection
         </Link>
       </div>
@@ -368,7 +368,7 @@ export default function CheckoutPage() {
               Track Order
             </Link>
           )}
-          <Link href="/shirts" className="block w-full py-3 border border-border text-center text-xs font-medium tracking-wider uppercase hover:bg-card transition-colors text-foreground">
+          <Link href="/shop" className="block w-full py-3 border border-border text-center text-xs font-medium tracking-wider uppercase hover:bg-card transition-colors text-foreground">
             Continue Shopping
           </Link>
         </div>

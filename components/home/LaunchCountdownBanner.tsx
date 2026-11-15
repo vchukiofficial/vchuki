@@ -55,7 +55,7 @@ function LiveNowBanner({ carouselProducts }: { carouselProducts: CarouselProduct
             A new collection of unique styles has landed. First 100 customers get 10% off.
           </p>
           <Link
-            href="/shirts"
+            href="/shop"
             className="mt-5 md:mt-6 inline-flex items-center gap-2 px-6 md:px-8 py-2.5 md:py-3 bg-[#c4956a] text-[#2a1f14] text-[10px] md:text-xs font-bold tracking-wider uppercase hover:bg-[#d4a574] transition-colors"
           >
             Shop Now <ArrowRight className="h-3.5 w-3.5" />

@@ -13,7 +13,7 @@ export default function MobileNav() {
 
   const tabs = [
     { href: "/", icon: Home, label: "Home" },
-    { href: "/shirts", icon: Grid, label: "Shop" },
+    { href: "/shop", icon: Grid, label: "Shop" },
     { href: "/account/wishlist", icon: Heart, label: "Saved" },
     { href: "/account", icon: User, label: "You" },
   ]
@@ -22,7 +22,7 @@ export default function MobileNav() {
     <div className="fixed bottom-0 left-0 right-0 z-50 bg-background/98 backdrop-blur-md border-t border-[#c4956a]/15 md:hidden safe-area-bottom">
       <div className="grid grid-cols-5 h-[56px]">
         {tabs.map((tab) => {
-          const active = pathname === tab.href
+          const active = tab.href === "/shop" ? pathname.startsWith("/shop") : pathname === tab.href
           return (
             <Link key={tab.href} href={tab.href} className={`flex flex-col items-center justify-center gap-0.5 transition-colors ${active ? "text-[#c4956a]" : "text-muted-foreground"}`}>
               <tab.icon className="h-[18px] w-[18px]" strokeWidth={active ? 2 : 1.5} />

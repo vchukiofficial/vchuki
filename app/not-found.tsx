@@ -16,7 +16,7 @@ export default function NotFound() {
           This product may have been removed or the URL has changed. Browse our latest collection below.
         </p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/shirts" className="px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase">
+          <Link href="/shop" className="px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase">
             Shop Collection
           </Link>
           <Link href="/" className="px-6 py-3 border border-border text-xs font-medium tracking-wider uppercase text-foreground">

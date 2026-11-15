@@ -23,7 +23,7 @@ export interface ProductVariant {
   color: { name: string; hex: string }
   size: string
   fabric: string
-  fit: 'slim' | 'regular' | 'relaxed'
+  fit: 'slim' | 'regular' | 'relaxed' | 'oversized'
   stock: number
   priceAdjustment: number
   sku: string

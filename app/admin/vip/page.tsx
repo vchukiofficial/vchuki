@@ -55,13 +55,13 @@ export default function AdminVIPPage() {
 
   function openSingleEmail(email: string) {
     setEmailSubject("Exclusive Drop Alert - VCHUKI")
-    setEmailMessage("Your VIP early access is live! Shop now at https://vchuki.com/shirts")
+    setEmailMessage("Your VIP early access is live! Shop now at https://vchuki.com/shop")
     setEmailModal({ type: "single", email })
   }
 
   function openBulkEmail() {
     setEmailSubject("VIP Early Access is LIVE!")
-    setEmailMessage("Your exclusive early access is now live. Shop the new collection before anyone else at https://vchuki.com/shirts")
+    setEmailMessage("Your exclusive early access is now live. Shop the new collection before anyone else at https://vchuki.com/shop")
     setEmailModal({ type: "bulk" })
   }
 

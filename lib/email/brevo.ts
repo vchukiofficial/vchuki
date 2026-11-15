@@ -100,7 +100,7 @@ export async function sendWelcomeEmail(to: string, name: string) {
     "Welcome to VCHUKI, {{name}}!",
     `<h2 style="color:#2a1f14;">Welcome, {{name}}!</h2>
     <p style="color:#666;font-size:14px;">Thank you for joining VCHUKI. Explore our premium linen collection.</p>
-    <div style="margin:24px 0;"><a href="https://vchuki.com/shirts" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;">Shop Collection</a></div>
+    <div style="margin:24px 0;"><a href="https://vchuki.com/shop" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;">Shop Collection</a></div>
     <p style="color:#999;font-size:12px;">Use code <strong>WELCOME10</strong> for 10% off.</p>`
   )
   await brevoSend(ADMIN_EMAIL, `New User: ${name}`, `<p><strong>${name}</strong> (${to}) registered.</p>`).catch(() => {})
@@ -176,7 +176,7 @@ export async function sendWaitlistConfirmation(to: string, position: number, ear
     <p style="color:#666;font-size:14px;">You're <strong>#{{position}}</strong> on our VIP list.</p>
     {{perks}}
     <p style="color:#666;font-size:13px;">Shop our full collection now, and look out for early access to new styles, colors, and restocks.</p>
-    <div style="margin:24px 0;"><a href="https://vchuki.com/shirts" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;">Shop Collection</a></div>
+    <div style="margin:24px 0;"><a href="https://vchuki.com/shop" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;">Shop Collection</a></div>
     <p style="color:#999;font-size:11px;">Thank you for your interest in VCHUKI.</p>`
   )
 }
@@ -218,7 +218,7 @@ export async function sendOrderCancelledEmail(to: string, data: { name: string; 
     <p style="color:#666;font-size:14px;">Hi {{name}}, your order <strong>#{{orderId}}</strong> has been cancelled.</p>
     <div style="background:#fef2f2;padding:16px;margin:16px 0;border-left:4px solid #ef4444;"><p style="font-size:13px;color:#333;margin:0;">Reason: {{reason}}</p></div>
     {{refundInfo}}
-    <div style="margin:24px 0;"><a href="https://vchuki.com/shirts" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;">Shop Again</a></div>`
+    <div style="margin:24px 0;"><a href="https://vchuki.com/shop" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;">Shop Again</a></div>`
   )
 }
 
@@ -278,7 +278,7 @@ export async function sendPromoEmail(to: string, data: { subject: string; headin
 }
 
 export async function sendVIPLaunchAlert(to: string, data: { name: string; discountCode: string; productCarousel?: string }) {
-  return sendViaTemplate("vip-launch-alert", to, { productCarousel: "", ...data, shopLink: "https://vchuki.com/shirts" },
+  return sendViaTemplate("vip-launch-alert", to, { productCarousel: "", ...data, shopLink: "https://vchuki.com/shop" },
     " Your VIP Early Access is LIVE — The Archive Debut!",
     `<h2 style="color:#2a1f14;">It's GO Time! </h2>
     <p style="color:#666;font-size:14px;">Hi {{name}}, as a VIP member your early access to our new collection of unique styles is <strong>LIVE now</strong> — 3 hours before everyone else.</p>

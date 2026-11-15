@@ -10,12 +10,12 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "GPTBot",
-        allow: ["/", "/faq", "/about", "/shirts", "/product/", "/blog/"],
+        allow: ["/", "/faq", "/about", "/shop", "/product/", "/blog/"],
         disallow: ["/admin/", "/api/", "/auth/", "/account/", "/checkout/", "/cart/"],
       },
       {
         userAgent: "ChatGPT-User",
-        allow: ["/", "/faq", "/about", "/shirts", "/product/", "/blog/"],
+        allow: ["/", "/faq", "/about", "/shop", "/product/", "/blog/"],
         disallow: ["/admin/", "/api/", "/auth/", "/account/", "/checkout/", "/cart/"],
       },
       {

@@ -35,7 +35,7 @@ export default function AdminCommunicationsPage() {
   const [emailSubject, setEmailSubject] = useState("")
   const [emailContent, setEmailContent] = useState("")
   const [ctaText, setCtaText] = useState("Shop Now")
-  const [ctaLink, setCtaLink] = useState("https://vchuki.com/shirts")
+  const [ctaLink, setCtaLink] = useState("https://vchuki.com/shop")
   const [bannerImage, setBannerImage] = useState("")
   const [bannerUploading, setBannerUploading] = useState(false)
   const [sendMode, setSendMode] = useState<"now" | "schedule">("now")
@@ -121,7 +121,7 @@ export default function AdminCommunicationsPage() {
   function resetComposeForm() {
     setEditingJobId(null)
     setRecipientType("custom"); setEmailTo(""); setEmailSubject(""); setEmailContent("")
-    setBannerImage(""); setSelectedProductIds([]); setCtaText("Shop Now"); setCtaLink("https://vchuki.com/shirts")
+    setBannerImage(""); setSelectedProductIds([]); setCtaText("Shop Now"); setCtaLink("https://vchuki.com/shop")
     setSendMode("now"); setScheduledAt(""); setSendResult(null)
   }
 

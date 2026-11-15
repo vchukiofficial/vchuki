@@ -6,29 +6,24 @@ import ProductVariant from "@/models/ProductVariant"
 import Link from "next/link"
 import ProductFilters from "@/components/products/ProductFilters"
 import { ShirtsVariantGrid } from "@/components/products/ShirtsVariantGrid"
+import { GROUPS } from "@/lib/categories"
 
 export const metadata: Metadata = {
-  title: "Premium Cotton Linen Shirts for Men Online India | VCHUKI",
-  description: "Shop VCHUKI's premium cotton-linen shirts for men. Full sleeve, half sleeve & short kurtas handcrafted in Jodhpur. Free shipping above ₹1,599. 7-day returns.",
-  keywords: ["cotton linen shirts india", "premium shirts for men", "linen shirts online", "half sleeve shirt men", "full sleeve shirt men", "vchuki shirts"],
-  alternates: { canonical: "https://vchuki.com/shirts" },
+  title: "Shop Premium Menswear Online India — Shirts, Kurtas, Hoodies & Joggers | VCHUKI",
+  description: "Shop VCHUKI's premium menswear: cotton-linen shirts, short kurtas, hoodies, sweatshirts and joggers. Made in Jodhpur. Free shipping above ₹1,599. COD available.",
+  keywords: ["premium menswear india", "cotton linen shirts india", "short kurta men", "hoodies for men", "sweatshirts for men", "joggers for men", "vchuki"],
+  alternates: { canonical: "https://vchuki.com/shop" },
 }
 
 export const revalidate = 60
 
-const categories = [
-  { slug: "linen-full-sleeve", name: "Linen Full Sleeve" },
-  { slug: "linen-half-sleeve", name: "Linen Half Sleeve" },
-  { slug: "kurta-full-sleeve", name: "Short Kurta Full Sleeve" },
-  { slug: "kurta-half-sleeve", name: "Short Kurta Half Sleeve" },
-]
 
 interface Props {
   searchParams: { search?: string; page?: string; sort?: string; price?: string; tag?: string; size?: string; category?: string }
 }
 
 
-export default async function ShirtsPage({ searchParams }: Props) {
+export default async function ShopPage({ searchParams }: Props) {
   await connectDB()
 
   const query: Record<string, any> = { isActive: true }
@@ -152,9 +147,9 @@ export default async function ShirtsPage({ searchParams }: Props) {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Premium Shirts for Men - VCHUKI",
-    description: "Browse VCHUKI's collection of premium linen shirts for men.",
-    url: "https://vchuki.com/shirts",
+    name: "Premium Menswear - VCHUKI",
+    description: "Browse VCHUKI's shirts, short kurtas, winterwear and joggers for men.",
+    url: "https://vchuki.com/shop",
     numberOfItems: serialized.length,
     itemListElement: serialized.slice(0, 20).map((p: any, i: number) => ({
       "@type": "ListItem",
@@ -183,46 +178,33 @@ export default async function ShirtsPage({ searchParams }: Props) {
       <nav className="text-xs text-muted-foreground mb-4">
         <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
         <span className="mx-1.5 text-border">/</span>
-        <span className="text-foreground">Shirts</span>
+        <span className="text-foreground">Shop</span>
       </nav>
 
       {/* Header */}
       <div className="mb-5">
-        <h1 className="text-xl md:text-3xl font-light tracking-tight text-foreground">Premium Shirts for Men</h1>
+        <h1 className="text-xl md:text-3xl font-light tracking-tight text-foreground">Shop All Menswear</h1>
         <p className="text-xs md:text-sm text-muted-foreground mt-1">{serialized.length} variants · Free shipping above ₹1,599</p>
       </div>
 
-      {/* Category pills */}
+      {/* Category pills — one per group; each opens its own collection page */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar mb-5 pb-1">
         <Link
-          href="/shirts"
-          className={`px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors ${
-            !searchParams.category ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a]" : "border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground"
-          }`}
+          href="/shop"
+          className="px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a]"
         >
           All
         </Link>
-        {categories.map((cat) => {
-          const params = new URLSearchParams()
-          if (searchParams.sort) params.set("sort", searchParams.sort)
-          if (searchParams.price) params.set("price", searchParams.price)
-          if (searchParams.tag) params.set("tag", searchParams.tag)
-          if (searchParams.size) params.set("size", searchParams.size)
-          params.set("category", cat.slug)
-          const isActive = searchParams.category === cat.slug
-
-          return (
-            <Link
-              key={cat.slug}
-              href={`/shirts?${params.toString()}`}
-              className={`px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors ${
-                isActive ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a]" : "border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground"
-              }`}
-            >
-              {cat.name}
-            </Link>
-          )
-        })}
+        {GROUPS.map((g) => (
+          <Link
+            key={g.slug}
+            href={`/shop/${g.slug}`}
+            className="px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground"
+          >
+            {g.label}
+            {g.isNew && <span className="ml-1.5 text-[8px] text-[#c4956a]">New</span>}
+          </Link>
+        ))}
       </div>
 
       {/* Filters + Products Grid (bottom padding clears the mobile Sort | Filter bar) */}
@@ -238,7 +220,7 @@ export default async function ShirtsPage({ searchParams }: Props) {
           {serialized.length === 0 && (
             <div className="text-center py-16">
               <p className="text-muted-foreground">No products match your filters.</p>
-              <Link href="/shirts" className="text-sm text-[#c4956a] mt-2 inline-block hover:underline">Clear filters →</Link>
+              <Link href="/shop" className="text-sm text-[#c4956a] mt-2 inline-block hover:underline">Clear filters →</Link>
             </div>
           )}
 
@@ -246,20 +228,20 @@ export default async function ShirtsPage({ searchParams }: Props) {
           {totalPages > 1 && (
             <div className="flex justify-center items-center gap-1 mt-8">
               {page > 1 && (
-                <Link href={`/shirts?${new URLSearchParams({ ...searchParams, page: String(page - 1) })}`} className="h-8 px-3 flex items-center justify-center text-xs border border-border text-muted-foreground hover:border-[#c4956a]/30 transition-colors">
+                <Link href={`/shop?${new URLSearchParams({ ...searchParams, page: String(page - 1) })}`} className="h-8 px-3 flex items-center justify-center text-xs border border-border text-muted-foreground hover:border-[#c4956a]/30 transition-colors">
                   ← Prev
                 </Link>
               )}
               {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
                 const p = totalPages <= 7 ? i + 1 : page <= 4 ? i + 1 : page >= totalPages - 3 ? totalPages - 6 + i : page - 3 + i
                 return (
-                  <Link key={p} href={`/shirts?${new URLSearchParams({ ...searchParams, page: String(p) })}`} className={`h-8 w-8 flex items-center justify-center text-xs ${page === p ? "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14]" : "border border-border text-muted-foreground"}`}>
+                  <Link key={p} href={`/shop?${new URLSearchParams({ ...searchParams, page: String(p) })}`} className={`h-8 w-8 flex items-center justify-center text-xs ${page === p ? "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14]" : "border border-border text-muted-foreground"}`}>
                     {p}
                   </Link>
                 )
               })}
               {page < totalPages && (
-                <Link href={`/shirts?${new URLSearchParams({ ...searchParams, page: String(page + 1) })}`} className="h-8 px-3 flex items-center justify-center text-xs border border-border text-muted-foreground hover:border-[#c4956a]/30 transition-colors">
+                <Link href={`/shop?${new URLSearchParams({ ...searchParams, page: String(page + 1) })}`} className="h-8 px-3 flex items-center justify-center text-xs border border-border text-muted-foreground hover:border-[#c4956a]/30 transition-colors">
                   Next →
                 </Link>
               )}

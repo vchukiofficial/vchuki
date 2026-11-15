@@ -1,5 +1,6 @@
 "use client"
 
+import { GROUPS, categoriesInGroup } from "@/lib/categories"
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import Image from "next/image"
@@ -358,10 +359,13 @@ export default function AdminProductDetailPage() {
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Category</label>
                 <select value={product.category} onChange={e => updateField("category", e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50">
-                  <option value="linen-full-sleeve">Linen Full Sleeve</option>
-                  <option value="linen-half-sleeve">Linen Half Sleeve</option>
-                  <option value="kurta-full-sleeve">Short Kurta Full Sleeve</option>
-                  <option value="kurta-half-sleeve">Short Kurta Half Sleeve</option>
+                  {GROUPS.map((g) => (
+                    <optgroup key={g.slug} label={g.label}>
+                      {categoriesInGroup(g.slug).map((c) => (
+                        <option key={c.slug} value={c.slug}>{c.name}{c.launched ? "" : " (not launched)"}</option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
               <div>

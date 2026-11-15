@@ -293,7 +293,7 @@ export default async function BlogArticlePage({ params }: Props) {
           <p className="text-base md:text-lg font-light text-foreground">Explore our premium linen collection</p>
           <p className="text-xs text-muted-foreground mt-1">Handcrafted in Jodhpur. Free shipping above ₹1,599.</p>
           <Link
-            href="/shirts"
+            href="/shop"
             className="inline-flex items-center gap-2 mt-5 px-7 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
           >
             Shop Now <ArrowRight className="h-3.5 w-3.5" />

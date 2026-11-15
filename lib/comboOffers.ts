@@ -1,3 +1,4 @@
+import { getCategory } from "@/lib/categories"
 // Combo Offer & Dynamic Bundling System for VCHUKI
 // Offers are managed from Admin Panel → stored in MongoDB
 // This file provides client-side calculation logic
@@ -139,6 +140,10 @@ export function getSizeGroup(size: string): SizeGroup {
 export function detectCategory(productCategory: string, productName: string): SleeveType | null {
   const cat = productCategory.toLowerCase()
   const name = productName.toLowerCase()
+  // Shirt/kurta combos only. Without this guard the name fallback below would match
+  // "sweatshirts" (contains "shirt") and give winterwear the shirt combo prices.
+  const def = getCategory(cat)
+  if (def && def.group !== "shirts" && def.group !== "kurtas") return null
   // Direct category slug match
   if (cat === "kurta-full-sleeve" || cat === "kurta-half-sleeve") return "full-sleeve-kurta"
   if (cat === "linen-half-sleeve") return "half-sleeve-shirt"

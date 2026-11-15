@@ -16,12 +16,13 @@ import { StealDeals } from "./StealDeals"
 import { buildCartItemFromVariant } from "@/lib/cart/buildCartItem"
 import { DEFAULT_FABRIC, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/constants"
 import { track } from "@/lib/analytics"
+import { getCategory } from "@/lib/categories"
 
 /** Products are a cotton-linen blend. Older variants were saved as "100% Premium Linen",
  * which over-promises and drives returns — show the honest blend label instead until the
  * stored value is corrected (see scripts/fixFabricLabels.ts). */
-function fabricLabel(stored?: string) {
-  if (!stored || /100\s*%\s*(premium\s*)?linen/i.test(stored)) return DEFAULT_FABRIC
+function fabricLabel(stored?: string, fallback: string = DEFAULT_FABRIC) {
+  if (!stored || /100\s*%\s*(premium\s*)?linen/i.test(stored)) return fallback
   return stored
 }
 
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export default function ProductDetailClient({ product, variants, reviews, siblingColors = [] }: Props) {
+  const categoryDef = getCategory(product.category)
   const addItem = useCartStore((s) => s.addItem)
   const setCartOpen = useUIStore((s) => s.setCartOpen)
   const searchParams = useSearchParams()
@@ -228,7 +230,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
         {/* Product Info */}
         <div className="space-y-5 md:sticky md:top-20 md:self-start">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4956a] font-medium">{product.category}</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4956a] font-medium">{categoryDef?.name ?? product.category}</p>
             <h1 className="text-xl md:text-2xl font-medium mt-1 tracking-tight text-foreground">{product.name}</h1>
             {reviews.length > 0 && (
               <div className="flex items-center gap-2 mt-2">
@@ -425,10 +427,10 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
               <span className="text-muted-foreground group-open:rotate-180 transition-transform">▾</span>
             </summary>
             <div className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-              <p>Fabric: {fabricLabel(selectedVariant?.fabric)}</p>
+              <p>Fabric: {fabricLabel(selectedVariant?.fabric, categoryDef?.defaultFabric)}</p>
               <p>Fit: <span className="capitalize">{selectedVariant?.fit || "Regular"}</span></p>
               <p>SKU: {selectedVariant?.sku || "—"}</p>
-              <p>Care: Machine wash cold, tumble dry low</p>
+              <p>Care: {categoryDef?.care ?? "Machine wash cold, tumble dry low"}</p>
               <p>Made in India — Jodhpur, Rajasthan</p>
             </div>
           </details>
@@ -440,7 +442,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
               <span className="text-muted-foreground group-open:rotate-180 transition-transform">▾</span>
             </summary>
             <div className="mt-3 text-xs text-muted-foreground leading-relaxed">
-              <p>Each VCHUKI shirt is cut from a breathable cotton-linen blend: the linen keeps it cool, the cotton keeps it soft and less prone to creasing. The fabric undergoes 47 quality checks before it reaches you — ensuring breathability, softness, and a luxurious drape that gets better with every wash.</p>
+              <p>{categoryDef?.fabricStory ?? "Each VCHUKI piece is handcrafted in Jodhpur and passes 47 quality checks before it reaches you."}</p>
             </div>
           </details>
 
@@ -537,7 +539,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
       </AnimatePresence>
 
       {/* Size Guide Modal */}
-      <SizeGuide isOpen={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />
+      <SizeGuide isOpen={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} category={product.category} />
     </div>
   )
 }

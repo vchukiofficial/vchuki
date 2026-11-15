@@ -7,46 +7,42 @@ import Link from "next/link"
 import { Suspense } from "react"
 import ProductFilters from "@/components/products/ProductFilters"
 import { ShirtsVariantGrid } from "@/components/products/ShirtsVariantGrid"
+import { redirect } from "next/navigation"
+import {
+  CATEGORY_ALIASES,
+  GROUPS,
+  categoriesInGroup,
+  getCategory,
+  getGroup,
+  isGroupLaunched,
+  type GroupSlug,
+  type SeoCopy,
+} from "@/lib/categories"
 
-const categoryMeta: Record<string, { title: string; description: string; h1: string; content: string }> = {
-  "linen-full-sleeve": {
-    title: "Full Sleeve Cotton Linen Shirts for Men | Premium Breathable Shirts | VCHUKI",
-    description: "Shop premium full sleeve cotton-linen shirts for men at VCHUKI. Breathable, lightweight & handcrafted in Jodhpur. Free shipping above ₹1,599. 7-day returns.",
-    h1: "Full Sleeve Cotton Linen Shirts",
-    content: "Stay cool and stylish with VCHUKI's premium full sleeve cotton-linen shirts. Made from LEE fabric — a premium cotton-linen blend that's breathable, soft, and perfect for Indian summers. Handcrafted in Jodhpur with Rajasthan's finest textile heritage. Available in 5 signature colors inspired by the desert landscape.",
-  },
-  "linen-half-sleeve": {
-    title: "Half Sleeve Cotton Linen Shirts for Men | Summer Essentials | VCHUKI",
-    description: "Buy premium half sleeve cotton-linen shirts for men online at VCHUKI. Perfect for Indian summers. Lightweight, breathable & handcrafted in Jodhpur. Free shipping.",
-    h1: "Half Sleeve Cotton Linen Shirts",
-    content: "Embrace summer with VCHUKI's half sleeve cotton-linen shirts. Lightweight, breathable LEE fabric designed for the modern Indian man who values comfort without compromising on style. Handcrafted in Jodhpur with 47 quality checks.",
-  },
-  "kurta-full-sleeve": {
-    title: "Premium Short Kurta Full Sleeve for Men | Cotton Linen Ethnic Wear | VCHUKI",
-    description: "Shop premium cotton-linen short kurtas with full sleeves at VCHUKI. Modern ethnic wear handcrafted in Jodhpur. Not a long kurta — a modern short kurta for everyday style. Free shipping.",
-    h1: "Short Kurta Full Sleeve — Premium Cotton Linen",
-    content: "Discover VCHUKI's modern short kurtas with full sleeves. A perfect fusion of Rajasthani heritage and contemporary fashion. Made from premium LEE cotton-linen fabric. Ideal for festivals, office ethnic days, and everyday style. Note: These are short kurtas (hip-length), not traditional long kurtas.",
-  },
-  "kurta-half-sleeve": {
-    title: "Premium Short Kurta Half Sleeve for Men | Cotton Linen | VCHUKI",
-    description: "Buy premium cotton-linen short kurtas with half sleeves at VCHUKI. Modern ethnic wear for Indian men. Handcrafted in Jodhpur. Free shipping above ₹1,599.",
-    h1: "Short Kurta Half Sleeve — Premium Cotton Linen",
-    content: "VCHUKI's half sleeve short kurtas bring effortless ethnic style to your wardrobe. Breathable LEE cotton-linen fabric, comfortable and handcrafted with 47 quality checks. Perfect for casual ethnic occasions, festivals, and relaxed weekends.",
-  },
-  linen: {
-    title: "Cotton Linen Shirts for Men Online India | Breathable Summer Shirts | VCHUKI",
-    description: "Buy premium cotton-linen shirts for men online at VCHUKI. Breathable, lightweight & perfect for Indian summers. Handcrafted in Jodhpur. Free shipping.",
-    h1: "Cotton Linen Shirts for Men",
-    content: "Stay cool and stylish with VCHUKI's premium cotton-linen shirts. Made from LEE fabric — breathable, soft, and perfect for Indian summers. Wear Your Culture. Live Your Story.",
-  },
+type ListingTarget =
+  | { kind: "category"; slug: string; seo: SeoCopy; groupLabel: string; groupSlug: GroupSlug; categorySlugs: string[]; launched: boolean }
+  | { kind: "group"; slug: GroupSlug; seo: SeoCopy; groupLabel: string; groupSlug: GroupSlug; categorySlugs: string[]; launched: boolean }
+
+function resolveTarget(slug: string): ListingTarget | null {
+  const cat = getCategory(slug)
+  if (cat) {
+    const group = getGroup(cat.group)!
+    return { kind: "category", slug, seo: cat.seo, groupLabel: group.label, groupSlug: group.slug, categorySlugs: [cat.slug], launched: cat.launched }
+  }
+  const group = getGroup(slug)
+  if (group) {
+    return {
+      kind: "group",
+      slug: group.slug,
+      seo: group.seo,
+      groupLabel: group.label,
+      groupSlug: group.slug,
+      categorySlugs: categoriesInGroup(group.slug).map((c) => c.slug),
+      launched: isGroupLaunched(group.slug),
+    }
+  }
+  return null
 }
-
-const allCategories = [
-  { slug: "linen-full-sleeve", name: "Linen Full Sleeve" },
-  { slug: "linen-half-sleeve", name: "Linen Half Sleeve" },
-  { slug: "kurta-full-sleeve", name: "Short Kurta Full Sleeve" },
-  { slug: "kurta-half-sleeve", name: "Short Kurta Half Sleeve" },
-]
 
 interface Props {
   params: { category: string }
@@ -56,28 +52,30 @@ interface Props {
 export const revalidate = 0
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const meta = categoryMeta[params.category]
-  if (!meta) return { title: "Not Found" }
+  const target = resolveTarget(params.category)
+  if (!target) return { title: "Not Found" }
   return {
-    title: meta.title,
-    description: meta.description,
-    alternates: { canonical: `https://vchuki.com/shirts/${params.category}` },
+    title: target.seo.title,
+    description: target.seo.description,
+    alternates: { canonical: `https://vchuki.com/shop/${target.slug}` },
+    // Don't let Google index an empty "coming soon" page
+    robots: target.launched ? undefined : { index: false, follow: true },
   }
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
-  const meta = categoryMeta[params.category]
-  if (!meta) notFound()
+  const alias = CATEGORY_ALIASES[params.category]
+  if (alias) redirect(`/shop/${alias}`)
+
+  const target = resolveTarget(params.category)
+  if (!target) notFound()
+  const meta = target.seo
 
   await connectDB()
 
   // Handle aggregate categories
   const query: Record<string, any> = { isActive: true }
-  if (params.category === "linen") {
-    query.category = { $in: ["linen-full-sleeve", "linen-half-sleeve"] }
-  } else {
-    query.category = params.category
-  }
+  query.category = { $in: target.categorySlugs }
 
   if (searchParams.tag) {
     query.tags = { $in: [searchParams.tag] }
@@ -99,11 +97,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   // Fallback: if tag filter returns 0, show all products in category
   if (products.length === 0 && searchParams.tag) {
     const fallbackQuery: Record<string, any> = { isActive: true }
-    if (params.category === "linen") {
-      fallbackQuery.category = { $in: ["linen-full-sleeve", "linen-half-sleeve"] }
-    } else {
-      fallbackQuery.category = params.category
-    }
+    fallbackQuery.category = { $in: target.categorySlugs }
     if (searchParams.price) {
       const [min, max] = searchParams.price.split("-").map(Number)
       fallbackQuery.basePrice = { $gte: min, $lte: max }
@@ -185,8 +179,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://vchuki.com" },
-      { "@type": "ListItem", position: 2, name: "Shirts", item: "https://vchuki.com/shirts" },
-      { "@type": "ListItem", position: 3, name: meta.h1, item: `https://vchuki.com/shirts/${params.category}` },
+      { "@type": "ListItem", position: 2, name: "Shop", item: "https://vchuki.com/shop" },
+      { "@type": "ListItem", position: 3, name: meta.h1, item: `https://vchuki.com/shop/${target.slug}` },
     ],
   }
 
@@ -195,7 +189,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     "@type": "CollectionPage",
     name: meta.h1,
     description: meta.description,
-    url: `https://vchuki.com/shirts/${params.category}`,
+    url: `https://vchuki.com/shop/${target.slug}`,
     isPartOf: { "@type": "WebSite", name: "VCHUKI", url: "https://vchuki.com" },
     breadcrumb: breadcrumbSchema,
   }
@@ -209,8 +203,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <nav className="text-xs text-muted-foreground mb-4">
         <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
         <span className="mx-1.5 text-border">/</span>
-        <Link href="/shirts" className="hover:text-foreground transition-colors">Shirts</Link>
+        <Link href="/shop" className="hover:text-foreground transition-colors">Shop</Link>
         <span className="mx-1.5 text-border">/</span>
+        {target.kind === "category" && (
+          <>
+            <Link href={`/shop/${target.groupSlug}`} className="hover:text-foreground transition-colors">{target.groupLabel}</Link>
+            <span className="mx-1.5 text-border">/</span>
+          </>
+        )}
         <span className="text-foreground">{meta.h1}</span>
       </nav>
 
@@ -220,35 +220,42 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <p className="text-xs text-muted-foreground mt-1">{serialized.length} variants available · Free shipping above ₹1,599</p>
       </div>
 
-      {/* Category pills — stay on filtered pages */}
+      {/* Pills: All · categories in this group · other groups */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar mb-5 pb-1">
-        <Link
-          href="/shirts"
-          className="px-4 py-2 text-[10px] uppercase tracking-wider font-medium border border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground whitespace-nowrap transition-colors"
-        >
-          All
-        </Link>
-        {allCategories.map((cat) => {
-          const isActive = cat.slug === params.category
-          // Preserve filters when switching categories
+        {(() => {
           const filterParams = new URLSearchParams()
           if (searchParams.sort) filterParams.set("sort", searchParams.sort)
           if (searchParams.price) filterParams.set("price", searchParams.price)
           if (searchParams.size) filterParams.set("size", searchParams.size)
-          const href = `/shirts/${cat.slug}${filterParams.toString() ? `?${filterParams.toString()}` : ""}`
-
+          const qs = filterParams.toString() ? `?${filterParams.toString()}` : ""
+          const pillClass = (active: boolean) =>
+            `px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors ${
+              active ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a]" : "border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground"
+            }`
+          const siblings = categoriesInGroup(target.groupSlug)
+          const otherGroups = GROUPS.filter((g) => g.slug !== target.groupSlug)
           return (
-            <Link
-              key={cat.slug}
-              href={href}
-              className={`px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors ${
-                isActive ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a]" : "border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground"
-              }`}
-            >
-              {cat.name}
-            </Link>
+            <>
+              {siblings.length > 1 && (
+                <Link href={`/shop/${target.groupSlug}${qs}`} className={pillClass(target.kind === "group")}>
+                  All {target.groupLabel}
+                </Link>
+              )}
+              {siblings.map((cat) => (
+                <Link key={cat.slug} href={`/shop/${cat.slug}${qs}`} className={pillClass(target.slug === cat.slug)}>
+                  {cat.shortName}
+                </Link>
+              ))}
+              <span className="w-px bg-border mx-1 flex-shrink-0" aria-hidden />
+              {otherGroups.map((g) => (
+                <Link key={g.slug} href={`/shop/${g.slug}${qs}`} className={pillClass(false)}>
+                  {g.label}
+                  {g.isNew && <span className="ml-1.5 text-[8px] text-[#c4956a]">New</span>}
+                </Link>
+              ))}
+            </>
           )
-        })}
+        })()}
       </div>
 
       {/* Filters + Products Grid (bottom padding clears the mobile Sort | Filter bar) */}
@@ -261,10 +268,19 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           {/* Products Grid */}
           <ShirtsVariantGrid products={serialized} />
 
-          {serialized.length === 0 && (
+          {serialized.length === 0 && !target.launched && (
+            <div className="text-center py-16 px-6 border border-[#c4956a]/30 bg-[#c4956a]/5">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4956a] font-medium">Dropping soon</p>
+              <p className="text-base text-foreground mt-2">{meta.h1} are on their way.</p>
+              <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">Follow @vchukiofficial on Instagram for the first look. Meanwhile, explore what&apos;s in stock.</p>
+              <Link href="/shop" className="text-xs text-[#c4956a] mt-4 inline-block hover:underline">Shop the collection →</Link>
+            </div>
+          )}
+
+          {serialized.length === 0 && target.launched && (
             <div className="text-center py-16 border border-border">
               <p className="text-muted-foreground text-sm">No products match your filters.</p>
-              <Link href={`/shirts/${params.category}`} className="text-xs text-[#c4956a] mt-2 inline-block hover:underline">Clear filters →</Link>
+              <Link href={`/shop/${target.slug}`} className="text-xs text-[#c4956a] mt-2 inline-block hover:underline">Clear filters →</Link>
             </div>
           )}
         </div>

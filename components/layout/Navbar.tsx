@@ -11,37 +11,36 @@ import { useCartStore } from "@/store/cartStore"
 import { useSession } from "next-auth/react"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { GROUPS, categoriesInGroup } from "@/lib/categories"
 
-const CATEGORIES = [
-  {
-    label: "Shirts",
-    slug: "shirts",
-    subcategories: [
-      { name: "Half Sleeve", slug: "linen-half-sleeve", image: "/Beige.png" },
-      { name: "Full Sleeve", slug: "linen", image: "/skyblue.png" },
-    ],
-    colors: [
-      { name: "Beige", hex: "#d4a574", image: "/Beige.png" },
-      { name: "Sky Blue", hex: "#87CEEB", image: "/skyblue.png" },
-      { name: "Olive Green", hex: "#6b7c5e", image: "/shortsleevolivegreenshortkurta.png" },
-      { name: "Yellow", hex: "#e6c84c", image: "/Yellow.png" },
-      { name: "White", hex: "#f5f5f5", image: "/white.png" },
-    ],
-  },
-  {
-    label: "Kurta",
-    slug: "kurta",
-    subcategories: [
-      { name: "Half Sleeve", slug: "kurta-half-sleeve", image: "/shortsleevgoldenduneshortkurta.png" },
-      { name: "Full Sleeve", slug: "kurta-full-sleeve", image: "/shortsleevolivegreenshortkurta.png" },
-    ],
-    colors: [
-      { name: "Golden Dune", hex: "#c4956a", image: "/shortsleevgoldenduneshortkurta.png" },
-      { name: "Olive Green", hex: "#6b7c5e", image: "/shortsleevolivegreenshortkurta.png" },
-      { name: "Beige", hex: "#d4a574", image: "/Beige.png" },
-    ],
-  },
-]
+// Colour dots shown in each group's dropdown. Add winterwear colours once those products are photographed.
+const GROUP_COLORS: Record<string, { name: string; hex: string }[]> = {
+  shirts: [
+    { name: "Ivory White", hex: "#F5F3EE" },
+    { name: "Desert Sand", hex: "#DCCEB8" },
+    { name: "Golden Dune", hex: "#D8BF62" },
+    { name: "Olive Green", hex: "#8A8F63" },
+  ],
+  kurtas: [
+    { name: "Ivory White", hex: "#F5F3EE" },
+    { name: "Desert Sand", hex: "#DCCEB8" },
+    { name: "Golden Dune", hex: "#D8BF62" },
+    { name: "Olive Green", hex: "#8A8F63" },
+  ],
+}
+
+const CATEGORIES = GROUPS.map((g) => ({
+  label: g.label,
+  slug: g.slug,
+  isNew: !!g.isNew,
+  subcategories: categoriesInGroup(g.slug).map((c) => ({
+    name: c.shortName,
+    slug: c.slug,
+    image: c.image,
+    launched: c.launched,
+  })),
+  colors: GROUP_COLORS[g.slug] ?? [],
+}))
 
 export default function Navbar() {
   const { toggleCart, setSearchOpen } = useUIStore()
@@ -77,11 +76,11 @@ export default function Navbar() {
         <div className="container flex h-14 md:h-16 items-center justify-between">
           {/* Left - Mobile menu + Nav */}
           <div className="flex items-center gap-5 w-1/3">
-            <button className="md:hidden" onClick={() => setMobileOpen(true)} aria-label="Menu">
+            <button className="lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Menu">
               <Menu className="h-5 w-5 text-foreground/80" />
             </button>
-            <div className="hidden md:flex items-center gap-6">
-              <Link href="/shirts" className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors font-medium">Shop</Link>
+            <div className="hidden lg:flex items-center gap-5">
+              <Link href="/shop" className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors font-medium">Shop</Link>
               {CATEGORIES.map((cat) => (
                 <div
                   key={cat.slug}
@@ -93,6 +92,7 @@ export default function Navbar() {
                     className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors font-medium inline-flex items-center gap-0.5"
                   >
                     {cat.label}
+                    {cat.isNew && <span className="ml-1 px-1 py-px text-[7px] leading-none tracking-wider bg-[#c4956a] text-white">NEW</span>}
                     <ChevronDown className={`h-3 w-3 transition-transform ${activeDropdown === cat.slug ? "rotate-180" : ""}`} />
                   </button>
 
@@ -109,9 +109,9 @@ export default function Navbar() {
                         onMouseLeave={closeDropdown}
                       >
                         {/* Subcategories with images */}
-                        <div className="grid grid-cols-2 gap-3 mb-4">
+                        <div className={`grid ${cat.subcategories.length > 1 ? "grid-cols-2" : "grid-cols-1 max-w-[170px] mx-auto"} gap-3 mb-4`}>
                           {cat.subcategories.map((sub) => (
-                            <Link key={sub.slug} href={`/shirts/${sub.slug}`} className="group block">
+                            <Link key={sub.slug} href={`/shop/${sub.slug}`} className="group block">
                               <div className="relative aspect-[3/4] bg-gradient-to-b from-card/50 to-background border border-border overflow-hidden group-hover:border-[#c4956a]/40 transition-colors">
                                 <Image
                                   src={sub.image}
@@ -120,6 +120,9 @@ export default function Navbar() {
                                   className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
                                   sizes="160px"
                                 />
+                                {!sub.launched && (
+                                  <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[8px] uppercase tracking-wider bg-[#2a1f14] text-[#f5e6d3]">Soon</span>
+                                )}
                               </div>
                               <p className="text-[10px] uppercase tracking-wider text-center mt-2 font-medium text-muted-foreground group-hover:text-foreground transition-colors">{sub.name}</p>
                             </Link>
@@ -127,6 +130,7 @@ export default function Navbar() {
                         </div>
 
                         {/* Color Variants */}
+                        {cat.colors.length > 0 && (
                         <div className="flex items-center gap-2 mb-3 pt-3 border-t border-border">
                           <span className="text-[9px] uppercase tracking-wider text-muted-foreground">Colors:</span>
                           <div className="flex gap-1.5">
@@ -141,10 +145,11 @@ export default function Navbar() {
                             ))}
                           </div>
                         </div>
+                        )}
 
                         {/* CTA */}
                         <Link
-                          href="/shirts"
+                          href={`/shop/${cat.slug}`}
                           className="block w-full py-2.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-center text-[10px] font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
                         >
                           View All {cat.label}
@@ -204,7 +209,7 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {mobileOpen && (
-          <div className="fixed inset-0 z-[60] md:hidden">
+          <div className="fixed inset-0 z-[60] lg:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -238,7 +243,7 @@ export default function Navbar() {
                 {/* Main Links */}
                 <div className="space-y-1">
                   <Link
-                    href="/shirts"
+                    href="/shop"
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between py-3.5 px-4 text-[#f5e6d3] text-sm font-medium tracking-wide hover:bg-[#c4956a]/10 transition-colors"
                   >
@@ -254,12 +259,15 @@ export default function Navbar() {
                       transition={{ delay: 0.05 + i * 0.04 }}
                     >
                       <div className="py-3 px-4">
-                        <p className="text-[9px] uppercase tracking-[0.2em] text-[#c4956a] font-medium mb-2">{cat.label}</p>
+                        <Link href={`/shop/${cat.slug}`} onClick={() => setMobileOpen(false)} className="flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-[#c4956a] font-medium mb-2">
+                          {cat.label}
+                          {cat.isNew && <span className="px-1 py-px text-[7px] leading-none bg-[#c4956a] text-[#2a1f14]">NEW</span>}
+                        </Link>
                         <div className="space-y-0.5">
                           {cat.subcategories.map((sub) => (
                             <Link
                               key={sub.slug}
-                              href={`/shirts/${sub.slug}`}
+                              href={`/shop/${sub.slug}`}
                               onClick={() => setMobileOpen(false)}
                               className="flex items-center gap-3 py-2.5 px-3 text-[#f5e6d3]/70 text-[13px] hover:text-[#f5e6d3] hover:bg-[#c4956a]/5 transition-colors rounded"
                             >
@@ -267,15 +275,18 @@ export default function Navbar() {
                                 <Image src={sub.image} alt={sub.name} width={32} height={32} className="object-contain" />
                               </div>
                               {sub.name}
+                              {!sub.launched && <span className="ml-auto text-[8px] uppercase tracking-wider text-[#c4956a]/70">Soon</span>}
                             </Link>
                           ))}
                         </div>
                         {/* Color dots */}
+                        {cat.colors.length > 0 && (
                         <div className="flex gap-1.5 mt-2 px-3">
                           {cat.colors.slice(0, 5).map((c) => (
                             <div key={c.name} className="w-4 h-4 rounded-full border border-[#f5e6d3]/10" style={{ backgroundColor: c.hex }} title={c.name} />
                           ))}
                         </div>
+                        )}
                       </div>
                     </motion.div>
                   ))}
@@ -312,7 +323,7 @@ export default function Navbar() {
 
                 {/* CTA */}
                 <Link
-                  href="/shirts"
+                  href="/shop"
                   onClick={() => setMobileOpen(false)}
                   className="block w-full py-3 text-center bg-[#c4956a] text-[#2a1f14] text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-[#d4a574] transition-colors"
                 >

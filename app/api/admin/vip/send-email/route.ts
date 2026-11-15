@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
           content,
           productCarousel,
           ctaText: "Shop Now",
-          ctaLink: "https://vchuki.com/shirts",
+          ctaLink: "https://vchuki.com/shop",
         })
         sent++
       } catch { /* continue */ }
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       content,
       productCarousel,
       ctaText: "Shop Now",
-      ctaLink: "https://vchuki.com/shirts",
+      ctaLink: "https://vchuki.com/shop",
     })
     return NextResponse.json({ success: true })
   } catch (err: any) {

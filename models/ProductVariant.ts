@@ -8,7 +8,7 @@ export interface IProductVariant extends Document {
   }
   size: string
   fabric: string
-  fit: 'slim' | 'regular' | 'relaxed'
+  fit: 'slim' | 'regular' | 'relaxed' | 'oversized'
   stock: number
   priceAdjustment: number // % or flat amount
   sku: string
@@ -24,7 +24,7 @@ const ProductVariantSchema: Schema = new Schema({
   },
   size: String,
   fabric: String,
-  fit: { type: String, enum: ['slim', 'regular', 'relaxed'] },
+  fit: { type: String, enum: ['slim', 'regular', 'relaxed', 'oversized'] },
   stock: { type: Number, default: 0, min: 0 },
   priceAdjustment: { type: Number, default: 0 },
   sku: { type: String, unique: true, sparse: true },

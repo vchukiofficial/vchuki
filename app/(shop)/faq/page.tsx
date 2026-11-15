@@ -119,9 +119,9 @@ export default function FAQPage() {
         <div className="mt-12 p-6 border border-border bg-card/50 text-center">
           <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium mb-3">Explore VCHUKI</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/shirts/linen-full-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Full Sleeve Shirts</Link>
-            <Link href="/shirts/linen-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Half Sleeve Shirts</Link>
-            <Link href="/shirts/kurta-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Short Kurtas</Link>
+            <Link href="/shop/linen-full-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Full Sleeve Shirts</Link>
+            <Link href="/shop/linen-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Half Sleeve Shirts</Link>
+            <Link href="/shop/kurta-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Short Kurtas</Link>
             <Link href="/about" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">About Us</Link>
             <Link href="/contact" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Contact</Link>
           </div>

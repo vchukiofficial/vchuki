@@ -7,6 +7,7 @@ import Review from "@/models/Review"
 import ProductDetailClient from "@/components/products/ProductDetailClient"
 import ProductRecommendations from "@/components/products/ProductRecommendations"
 import Link from "next/link"
+import { getCategory, getGroup } from "@/lib/categories"
 
 interface Props {
   params: { slug: string }
@@ -107,13 +108,18 @@ export default async function ProductPage({ params }: Props) {
     }),
   }
 
+  const catDef = getCategory(p.category)
+  const groupDef = getGroup(catDef?.group)
+  const crumbGroup = { name: groupDef?.label ?? "Shop", href: groupDef ? `/shop/${groupDef.slug}` : "/shop" }
+  const crumbCategory = { name: catDef?.name ?? p.category, href: `/shop/${p.category}` }
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://vchuki.com" },
-      { "@type": "ListItem", position: 2, name: "Shirts", item: "https://vchuki.com/shirts" },
-      { "@type": "ListItem", position: 3, name: p.category, item: `https://vchuki.com/shirts/${p.category}` },
+      { "@type": "ListItem", position: 2, name: crumbGroup.name, item: `https://vchuki.com${crumbGroup.href}` },
+      { "@type": "ListItem", position: 3, name: crumbCategory.name, item: `https://vchuki.com${crumbCategory.href}` },
       { "@type": "ListItem", position: 4, name: p.name, item: `https://vchuki.com/product/${p.slug}` },
     ],
   }
@@ -127,9 +133,9 @@ export default async function ProductPage({ params }: Props) {
         <nav className="text-xs text-muted-foreground mb-4">
           <Link href="/" className="hover:text-foreground">Home</Link>
           <span className="mx-1.5">/</span>
-          <Link href="/shirts" className="hover:text-foreground">Shirts</Link>
+          <Link href={crumbGroup.href} className="hover:text-foreground">{crumbGroup.name}</Link>
           <span className="mx-1.5">/</span>
-          <Link href={`/shirts/${p.category}`} className="hover:text-foreground capitalize">{p.category}</Link>
+          <Link href={crumbCategory.href} className="hover:text-foreground">{crumbCategory.name}</Link>
           <span className="mx-1.5">/</span>
           <span className="text-foreground">{p.name}</span>
         </nav>

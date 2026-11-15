@@ -87,7 +87,7 @@ export default function CartPage() {
         </div>
         <h1 className="text-xl font-medium text-foreground mb-2">Your bag is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add some premium shirts to get started</p>
-        <Link href="/shirts" className="inline-flex items-center gap-2 px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+        <Link href="/shop" className="inline-flex items-center gap-2 px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
           Shop Collection <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { GROUPS, categoriesInGroup } from "@/lib/categories"
 import { useEffect, useState } from "react"
 import { useAdminStore } from "@/store/adminStore"
 import { StatusBadge, FileUpload, SectionHeader, EmptyState } from "@/components/admin/ui"
@@ -247,10 +248,13 @@ export default function AdminProductsPage() {
         </div>
         <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="h-9 px-3 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50">
           <option value="all">All Categories</option>
-          <option value="linen-full-sleeve">Linen Full Sleeve</option>
-          <option value="linen-half-sleeve">Linen Half Sleeve</option>
-          <option value="kurta-full-sleeve">Kurta Full Sleeve</option>
-          <option value="kurta-half-sleeve">Kurta Half Sleeve</option>
+          {GROUPS.map((g) => (
+                    <optgroup key={g.slug} label={g.label}>
+                      {categoriesInGroup(g.slug).map((c) => (
+                        <option key={c.slug} value={c.slug}>{c.name}{c.launched ? "" : " (not launched)"}</option>
+                      ))}
+                    </optgroup>
+                  ))}
         </select>
       </div>
 
@@ -281,10 +285,13 @@ export default function AdminProductsPage() {
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Category *</label>
                 <select name="category" required className="w-full h-9 mt-1 border border-border bg-background px-3 text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50">
-                  <option value="linen-full-sleeve">Linen Full Sleeve</option>
-                  <option value="linen-half-sleeve">Linen Half Sleeve</option>
-                  <option value="kurta-full-sleeve">Short Kurta Full Sleeve</option>
-                  <option value="kurta-half-sleeve">Short Kurta Half Sleeve</option>
+                  {GROUPS.map((g) => (
+                    <optgroup key={g.slug} label={g.label}>
+                      {categoriesInGroup(g.slug).map((c) => (
+                        <option key={c.slug} value={c.slug}>{c.name}{c.launched ? "" : " (not launched)"}</option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
               <div>
@@ -294,6 +301,11 @@ export default function AdminProductsPage() {
                   <option value="Premium Cotton">Premium Cotton</option>
                   <option value="Cotton-Linen Blend">Cotton-Linen Blend</option>
                   <option value="Egyptian Cotton">Egyptian Cotton</option>
+                  <optgroup label="Winterwear / Joggers">
+                    <option value="Cotton-rich brushed fleece">Cotton-rich brushed fleece</option>
+                    <option value="French terry">French terry</option>
+                    <option value="Loopknit cotton">Loopknit cotton</option>
+                  </optgroup>
                 </select>
               </div>
               <div>
@@ -302,6 +314,7 @@ export default function AdminProductsPage() {
                   <option value="regular">Regular</option>
                   <option value="slim">Slim</option>
                   <option value="relaxed">Relaxed</option>
+                  <option value="oversized">Oversized</option>
                 </select>
               </div>
               <div>

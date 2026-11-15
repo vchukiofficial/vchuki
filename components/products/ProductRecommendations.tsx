@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { launchedCategorySlugs } from "@/lib/categories"
 import { ShoppingCart, Heart, Check, ArrowRight } from "lucide-react"
 import { useCartStore } from "@/store/cartStore"
 import { useUIStore } from "@/store/uiStore"
@@ -48,7 +49,7 @@ export default function ProductRecommendations({ currentProductId, currentCatego
     async function fetchRecommendations() {
       try {
         // Fetch from other categories
-        const allCategories = ["linen-half-sleeve", "linen-full-sleeve", "kurta-half-sleeve", "kurta-full-sleeve"]
+        const allCategories = launchedCategorySlugs()
         const otherCategories = allCategories.filter((c) => c !== currentCategory)
 
         const results: RecommendedProduct[] = []
@@ -121,7 +122,7 @@ export default function ProductRecommendations({ currentProductId, currentCatego
           <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium">Complete Your Look</p>
           <h2 className="text-xl md:text-2xl font-light tracking-tight mt-1 text-foreground">You May Also Like</h2>
         </div>
-        <Link href="/shirts" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+        <Link href="/shop" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
           View All <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>
@@ -231,7 +232,7 @@ export default function ProductRecommendations({ currentProductId, currentCatego
           Pair your selection with pieces from our other collections. Our customers love mixing kurtas with linen shirts for a versatile wardrobe that transitions effortlessly from casual to semi-formal.
         </p>
         <Link
-          href="/shirts"
+          href="/shop"
           className="inline-flex items-center gap-2 mt-4 text-xs uppercase tracking-wider font-medium text-[#c4956a] border-b border-[#c4956a]/30 pb-0.5 hover:border-[#c4956a] transition-colors"
         >
           Explore Full Collection <ArrowRight className="h-3 w-3" />

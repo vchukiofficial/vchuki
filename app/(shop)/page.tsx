@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { CATEGORIES as ALL_CATEGORIES } from "@/lib/categories"
 import Image from "next/image"
 import connectDB from "@/lib/mongodb"
 import Product from "@/models/Product"
@@ -90,7 +91,7 @@ async function getProducts() {
   }).lean()
 
   // Fetch category cover images (random color per category, not always the same one)
-  const categorySlugs = ["linen-full-sleeve", "linen-half-sleeve", "kurta-half-sleeve", "kurta-full-sleeve"]
+  const categorySlugs = CATEGORIES.map((c) => c.slug)
   const categoryCovers = await Promise.all(
     categorySlugs.map(async (slug) => {
       const products = await Product.find({ category: slug, isActive: true, "images.0": { $exists: true } }).select("images").lean()
@@ -139,12 +140,8 @@ async function getProducts() {
   }
 }
 
-const CATEGORIES = [
-  { name: "Linen Full Sleeve Shirts", slug: "linen-full-sleeve", desc: "Breathable luxury" },
-  { name: "Linen Half Sleeve Shirts", slug: "linen-half-sleeve", desc: "Summer ease" },
-  { name: "Linen Short Kurtas Half Sleeve", slug: "kurta-half-sleeve", desc: "Ethnic modern" },
-  { name: "Linen Short Kurtas Full Sleeve", slug: "kurta-full-sleeve", desc: "Heritage craft" },
-]
+// Homepage tiles: every launched category, in registry order. New categories appear here when `launched` is flipped.
+const CATEGORIES = ALL_CATEGORIES.filter((c) => c.launched).map((c) => ({ name: c.name, slug: c.slug, desc: c.tagline }))
 
 export default async function HomePage() {
   const { bestsellers, newArrivals, linen, categoryImages, colorImages, heroVideoUrl, launchCarouselProducts } = await getProducts()
@@ -157,7 +154,7 @@ export default async function HomePage() {
   return (
     <>
       {/* H1 for SEO - Visible but styled as brand element */}
-      <h1 className="sr-only">VCHUKI — Premium Cotton Linen Shirts & Short Kurtas for Men | Handcrafted in Jodhpur</h1>
+      <h1 className="sr-only">VCHUKI — Premium Menswear from Jodhpur: Cotton Linen Shirts, Short Kurtas, Hoodies & Joggers</h1>
 
       <HeroSection videoUrl={heroVideoUrl} />
 
@@ -189,7 +186,7 @@ export default async function HomePage() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {CATEGORIES.map((cat) => (
-            <Link key={cat.slug} href={`/shirts/${cat.slug}`} className="group relative aspect-[3/4] overflow-hidden border border-border bg-gradient-to-b from-card/50 to-background">
+            <Link key={cat.slug} href={`/shop/${cat.slug}`} className="group relative aspect-[3/4] overflow-hidden border border-border bg-gradient-to-b from-card/50 to-background">
               <Image src={categoryImages[cat.slug] || "/placeholder-product.svg"} alt={`${cat.name} - VCHUKI`} fill className="object-contain p-4 transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 25vw" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="absolute top-3 left-3 w-4 h-4 border-t border-l border-[#c4956a]/30" />
@@ -212,7 +209,7 @@ export default async function HomePage() {
                 <p className="text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#c4956a] font-medium">Most Loved</p>
                 <h2 className="text-2xl md:text-4xl font-light tracking-tight mt-1 text-foreground">Bestsellers</h2>
               </div>
-              <Link href="/shirts?tag=bestseller" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <Link href="/shop?tag=bestseller" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
                 View All <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
@@ -230,7 +227,7 @@ export default async function HomePage() {
                 <p className="text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#c4956a] font-medium">Just Dropped</p>
                 <h2 className="text-2xl md:text-4xl font-light tracking-tight mt-1 text-foreground">New Arrivals</h2>
               </div>
-              <Link href="/shirts?tag=new-launch" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <Link href="/shop?tag=new-launch" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
                 View All <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next"
 import connectDB from "@/lib/mongodb"
 import Product from "@/models/Product"
+import { CATEGORIES, GROUPS, isGroupLaunched } from "@/lib/categories"
 
 const BASE_URL = "https://vchuki.com"
 
@@ -15,9 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  const categories = ["linen-full-sleeve", "linen-half-sleeve", "kurta-full-sleeve", "kurta-half-sleeve"]
-  const categoryUrls = categories.map((cat) => ({
-    url: `${BASE_URL}/shirts/${cat}`,
+  // Only launched listings — "coming soon" pages are noindex
+  const listingSlugs = [
+    ...GROUPS.filter((g) => isGroupLaunched(g.slug)).map((g) => g.slug),
+    ...CATEGORIES.filter((c) => c.launched).map((c) => c.slug),
+  ]
+  const categoryUrls = listingSlugs.map((cat) => ({
+    url: `${BASE_URL}/shop/${cat}`,
     lastModified: new Date(),
     changeFrequency: "daily" as const,
     priority: 0.9,
@@ -54,8 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-    { url: `${BASE_URL}/shirts`, lastModified: new Date(), changeFrequency: "daily", priority: 0.95 },
-    { url: `${BASE_URL}/products`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE_URL}/shop`, lastModified: new Date(), changeFrequency: "daily", priority: 0.95 },
     { url: `${BASE_URL}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE_URL}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },

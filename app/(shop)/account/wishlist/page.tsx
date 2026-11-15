@@ -71,7 +71,7 @@ export default function WishlistPage() {
         <div className="text-center py-16 border border-border">
           <Heart className="h-8 w-8 mx-auto text-muted-foreground/30 mb-3" />
           <p className="text-sm text-muted-foreground mb-4">Your wishlist is empty</p>
-          <Link href="/shirts" className="inline-block px-6 py-2.5 border border-[#c4956a] text-[#c4956a] text-xs font-medium uppercase tracking-wider hover:bg-[#c4956a]/5 transition-colors">
+          <Link href="/shop" className="inline-block px-6 py-2.5 border border-[#c4956a] text-[#c4956a] text-xs font-medium uppercase tracking-wider hover:bg-[#c4956a]/5 transition-colors">
             Browse Collection
           </Link>
         </div>
