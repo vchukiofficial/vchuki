@@ -149,6 +149,10 @@ export interface ComboOfferDTO {
   categories: string[];
   sizeGroup: string;
   minQty: number;
+  originalPrice?: number;
+  sellingPrice?: number;
+  validFrom?: string;
+  validTo?: string;
 }
 
 export interface BlogSummary {
@@ -170,4 +174,16 @@ export interface HomeFeed {
   comboOffers: ComboOfferDTO[];
   journal: BlogSummary[];
   config: StoreConfig;
+  /** Approved, photo-backed reviews for the home "Loved by customers" rail (newer backends only). */
+  reviews?: HomeReview[];
+}
+
+export interface HomeReview {
+  _id: string;
+  rating: number;
+  comment?: string;
+  images: string[];
+  verifiedPurchase: boolean;
+  userName: string;
+  product?: { name: string; slug: string; category: string };
 }

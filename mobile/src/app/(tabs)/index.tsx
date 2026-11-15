@@ -3,312 +3,676 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import * as WebBrowser from 'expo-web-browser';
-import { ArrowRight, BadgeCheck, RotateCcw, Search, Truck, Wallet } from 'lucide-react-native';
+import { ChevronDown, Hand, RotateCcw, Shirt, Star, Truck, Wallet, Wind } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Dimensions, FlatList, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppHeader, DiamondDots, Marquee, SectionHead } from '@/components/brand';
 import { ProductCard } from '@/components/ProductCard';
-import { ProductGrid } from '@/components/ProductGrid';
+import { SwipeDeck } from '@/components/SwipeDeck';
+import { ErrorState, Skeleton, T, Tap } from '@/components/ui';
 import { VipForm, WelcomeVip } from '@/components/VipSignup';
-import { Button, ErrorState, IconBtn, Section, Skeleton, T, Tap } from '@/components/ui';
 import { img, webUrl } from '@/lib/api';
-import { CATEGORIES } from '@/lib/catalog';
-import type { HomeFeed, Product } from '@/lib/types';
+import { CATEGORIES, categoryName } from '@/lib/catalog';
+import { liveOffer, pad, useCountdown } from '@/lib/deal';
+import { rupee } from '@/lib/pricing';
+import type { ComboOfferDTO, HomeFeed, HomeReview, Product } from '@/lib/types';
 import { useFetch } from '@/lib/useFetch';
 import { useDoubleBackToExit } from '@/lib/useSystemBack';
 import { useConfig } from '@/store/config';
-import { colors, fonts, GUTTER, radius, space, TAB_SPACE } from '@/theme';
+import { type RecentItem, useRecent } from '@/store/recent';
+import { colors, fonts, GUTTER, TAB_SPACE } from '@/theme';
 
-const { width: W, height: H } = Dimensions.get('window');
-const HERO_H = Math.min(H * 0.72, 640);
+const { width: W } = Dimensions.get('window');
+const HERO_H = Math.round(W * 1.02);
+const GAP = 8;
+const HALF = (W - GUTTER * 2 - GAP) / 2;
+
+const openShop = (category = '') => router.push({ pathname: '/(tabs)/shop', params: { category } });
+const openProduct = (slug: string) => router.push({ pathname: '/product/[slug]', params: { slug } });
 
 export default function Home() {
   const { data, error, loading, refreshing, refresh, reload } = useFetch<HomeFeed>('/api/mobile/home');
   const setConfig = useConfig((s) => s.set);
+  const cfg = useConfig((s) => s.config);
   useDoubleBackToExit();
-  const insets = useSafeAreaInsets();
-  const [solid, setSolid] = useState(false);
-  const solidAnim = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.timing(solidAnim, { toValue: solid ? 1 : 0, duration: 220, useNativeDriver: false }).start();
-  }, [solid, solidAnim]);
 
   useEffect(() => {
     if (data?.config) setConfig(data.config);
   }, [data, setConfig]);
 
-  const products = useMemo(() => [...(data?.featured || []), ...(data?.latest || [])], [data]);
+  const products = useMemo(() => {
+    const seen = new Set<string>();
+    return [...(data?.featured || []), ...(data?.latest || [])].filter((p) => (seen.has(p._id) ? false : (seen.add(p._id), true)));
+  }, [data]);
   const coverFor = (slug: string) => products.find((p) => p.category === slug)?.images?.[0];
+  const offer = useMemo(() => liveOffer(data?.comboOffers), [data]);
 
-  const headerBg = solidAnim.interpolate({ inputRange: [0, 1], outputRange: ['rgba(250,248,245,0)', 'rgba(250,248,245,0.96)'] });
-  const headerInk = solidAnim;
-
-  if (error && !data) {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', paddingTop: insets.top }}>
-        <ErrorState message={error} onRetry={reload} />
-      </View>
-    );
-  }
+  const ticker = useMemo(
+    () => [
+      ...(data?.config?.announcements?.length ? data.config.announcements : []),
+      `Free shipping above ${rupee(cfg.freeShippingThreshold)}`,
+      'Cash on delivery across India',
+      'Handcrafted in Jodhpur',
+    ],
+    [data, cfg.freeShippingThreshold],
+  );
 
   return (
-    <View style={{ flex: 1 }}>
-      {/* Floating brand bar that settles onto linen as you scroll past the hero */}
-      <Animated.View style={[st.topBar, { paddingTop: insets.top + 4, backgroundColor: headerBg }]}>
-        <View style={{ width: 42 }} />
-        <View style={{ flex: 1, alignItems: 'center' }}>
-          <Animated.Text style={[st.wordmarkLight, { opacity: solidAnim.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) }]}>VCHUKI</Animated.Text>
-          <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', opacity: headerInk }]}>
-            <T style={[st.wordmarkLight, { color: colors.ink }]}>VCHUKI</T>
-          </Animated.View>
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <AppHeader />
+      {error && !data ? (
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <ErrorState message={error} onRetry={reload} />
         </View>
-        <IconBtn label="Search" onPress={() => router.push({ pathname: '/(tabs)/shop', params: { focus: '1' } })} style={{ backgroundColor: colors.glass }}>
-          <Search size={19} color={colors.ink} strokeWidth={1.7} />
-        </IconBtn>
-      </Animated.View>
+      ) : (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: TAB_SPACE }}
+          stickyHeaderIndices={[0]}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.brand} colors={[colors.brand]} />}>
+          <Marquee items={ticker} />
 
-      <Animated.ScrollView
-        onScroll={(e) => {
-          const next = e.nativeEvent.contentOffset.y > HERO_H - 110;
-          if (next !== solid) setSolid(next);
-        }}
-        scrollEventThrottle={16}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: TAB_SPACE }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.accent} progressViewOffset={insets.top + 40} />}>
-        <Hero videoUrl={data?.heroVideos?.[0]?.url} poster={data?.featured?.[0]?.images?.[0] || data?.latest?.[0]?.images?.[0]} />
+          <CategoryRail coverFor={coverFor} hasDeal={!!offer} />
 
-        <Announcements items={data?.config?.announcements} />
+          <HeroCarousel data={data} loading={loading} threshold={cfg.freeShippingThreshold} />
 
-        {/* Categories */}
-        <Section eyebrow="Shop by style" title="The collection">
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 12 }}>
-            {CATEGORIES.map((c) => (
-              <Tap key={c.slug} onPress={() => router.push({ pathname: '/(tabs)/shop', params: { category: c.slug } })} style={st.catTile}>
-                {coverFor(c.slug) ? (
-                  <Image source={{ uri: img(coverFor(c.slug)) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
-                ) : (
-                  <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.sand }]} />
-                )}
-                <LinearGradient colors={['transparent', 'rgba(26,20,14,0.78)']} style={StyleSheet.absoluteFill} />
-                <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14 }}>
-                  <T v="caption" style={{ color: 'rgba(245,230,211,0.8)', letterSpacing: 0.4 }}>
-                    {c.tagline}
-                  </T>
-                  <T style={{ fontFamily: fonts.display, fontSize: 19, color: colors.nightText, marginTop: 2 }}>{c.short}</T>
-                </View>
-              </Tap>
-            ))}
-          </ScrollView>
-        </Section>
+          {offer && <DealStrip offer={offer} />}
 
-        {/* Featured rail */}
-        <Section eyebrow="Most loved" title="Bestsellers" action="View all" onAction={() => router.push('/(tabs)/shop')}>
-          <Rail products={data?.featured?.length ? data.featured : data?.latest} loading={loading} />
-        </Section>
+          <ContinueRail />
 
-        {/* Combo offers */}
-        {!!data?.comboOffers?.length && (
-          <Section eyebrow="Better together" title="Bundle & save">
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 12 }}>
-              {data.comboOffers.map((o) => (
-                <View key={o._id} style={st.offer}>
-                  <T style={{ fontFamily: fonts.display, fontSize: 40, color: colors.accent, lineHeight: 44 }}>{o.discount}%</T>
-                  <T v="eyebrow" style={{ color: colors.nightText, opacity: 0.6, marginTop: 2 }}>
-                    off the set
-                  </T>
-                  <T style={{ fontFamily: fonts.semibold, fontSize: 15, color: colors.nightText, marginTop: 14 }}>{o.title}</T>
-                  <T v="small" style={{ color: 'rgba(245,230,211,0.65)', marginTop: 4 }} numberOfLines={3}>
-                    {o.description}
-                  </T>
-                </View>
-              ))}
-            </ScrollView>
-            <T v="caption" style={{ paddingHorizontal: GUTTER, marginTop: 10 }}>
-              Applied automatically in your bag.
+          <MoodMosaic products={products} />
+
+          <CategoryGrid coverFor={coverFor} bestsellerCover={data?.featured?.[0]?.images?.[0]} newCover={data?.latest?.[0]?.images?.[0]} />
+
+          <Tap onPress={() => openShop()} style={st.allCats}>
+            <T style={{ fontFamily: fonts.medium, fontSize: 15, letterSpacing: 1.2, color: colors.ink }}>Show All Categories</T>
+            <ChevronDown size={17} color={colors.ink} />
+          </Tap>
+
+          <ServiceBand threshold={cfg.freeShippingThreshold} />
+
+          <NewArrivals products={data?.latest || []} loading={loading} />
+
+          <MostBought products={data?.featured?.length ? data.featured : data?.latest || []} loading={loading} />
+
+          <EditorialBanner image={data?.featured?.[1]?.images?.[0] || data?.latest?.[1]?.images?.[0]} threshold={cfg.freeShippingThreshold} />
+
+          {!!data?.reviews?.length && <Reviews reviews={data.reviews} />}
+
+          <TabbedGrid products={products} loading={loading} />
+
+          <View style={st.vip}>
+            <T style={{ fontFamily: fonts.medium, fontSize: 11.5, letterSpacing: 3.5, color: colors.gold }}>THE VIP LIST</T>
+            <T style={{ fontFamily: fonts.semibold, fontSize: 22, color: colors.nightText, marginTop: 8, letterSpacing: 0.5 }}>First look at every drop</T>
+            <T style={{ fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: 'rgba(244,245,251,0.7)', marginTop: 6 }}>
+              New colours, restocks and members-only offers. The first 100 get 10% off.
             </T>
-          </Section>
-        )}
-
-        {/* Story */}
-        <View style={st.story}>
-          <T v="eyebrow" style={{ color: colors.accent }}>
-            Made in Jodhpur
-          </T>
-          <T style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 35, color: colors.nightText, marginTop: 10 }}>
-            Breathable cotton-linen, <T style={{ fontFamily: fonts.displayItalic, fontSize: 28, color: colors.accent }}>cut for Indian summers.</T>
-          </T>
-          <T v="body" style={{ color: 'rgba(245,230,211,0.7)', marginTop: 12 }}>
-            Every VCHUKI piece is stitched by karigars in Rajasthan, washed for softness and checked by hand before it ships to you.
-          </T>
-          <Button title="Our story" kind="accent" compact onPress={() => WebBrowser.openBrowserAsync(webUrl('/about'), { toolbarColor: colors.bg, controlsColor: colors.ink }).catch(() => {})} style={{ alignSelf: 'flex-start', marginTop: space.xl }} />
-        </View>
-
-        {/* New arrivals grid */}
-        <Section eyebrow="Just in" title="New arrivals" action="Shop all" onAction={() => router.push('/(tabs)/shop')}>
-          <ProductGrid products={(data?.latest || []).slice(0, 6)} loading={loading} />
-        </Section>
-
-        {/* Journal */}
-        {!!data?.journal?.length && (
-          <Section eyebrow="The journal" title="Notes on linen" action="Read more" onAction={() => router.push('/journal')}>
-            <FlatList
-              horizontal
-              data={data.journal}
-              keyExtractor={(b) => b._id}
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 14 }}
-              renderItem={({ item }) => (
-                <Tap onPress={() => router.push({ pathname: '/journal/[slug]', params: { slug: item.slug } })} style={{ width: W * 0.68 }}>
-                  <View style={{ height: W * 0.44, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.sand }}>
-                    {!!item.coverImage && <Image source={{ uri: img(item.coverImage) }} style={StyleSheet.absoluteFill} contentFit="cover" />}
-                  </View>
-                  <T v="caption" style={{ marginTop: 10 }}>
-                    {item.category} · {item.readTime}
-                  </T>
-                  <T v="h3" numberOfLines={2} style={{ marginTop: 4, fontSize: 17 }}>
-                    {item.title}
-                  </T>
-                </Tap>
-              )}
-            />
-          </Section>
-        )}
-
-        {/* VIP list — same as the website's newsletter block */}
-        <View style={st.vip}>
-          <T v="eyebrow" style={{ color: colors.accent }}>
-            The VIP list
-          </T>
-          <T style={{ fontFamily: fonts.display, fontSize: 24, color: colors.nightText, marginTop: 6 }}>First look at every drop</T>
-          <T v="small" style={{ color: 'rgba(245,230,211,0.65)', marginTop: 6 }}>
-            New colours, restocks and members-only offers. The first 100 get 10% off.
-          </T>
-          <VipForm source="app-home" dark />
-        </View>
-
-        <TrustStrip />
-      </Animated.ScrollView>
+            <VipForm source="app-home" dark />
+          </View>
+        </ScrollView>
+      )}
       <WelcomeVip />
     </View>
   );
 }
 
-function Hero({ videoUrl, poster }: { videoUrl?: string; poster?: string }) {
-  const player = useVideoPlayer(videoUrl ? img(videoUrl)! : null, (p) => {
+/* ───────────────────────── Category rail (top) ───────────────────────── */
+
+function CategoryRail({ coverFor, hasDeal }: { coverFor: (slug: string) => string | undefined; hasDeal: boolean }) {
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: GUTTER, paddingVertical: 18, gap: 18 }}>
+      {hasDeal && (
+        <Tap onPress={() => router.navigate('/(tabs)/deals')} style={st.railItem} accessibilityLabel="Live deal">
+          <View style={[st.railImg, { backgroundColor: colors.dealBg, alignItems: 'center', justifyContent: 'center' }]}>
+            <T style={{ color: colors.deal, fontFamily: fonts.bold, fontSize: 13, letterSpacing: 1 }}>LIVE</T>
+            <T style={{ color: colors.white, fontFamily: fonts.bold, fontSize: 18, letterSpacing: 1 }}>DEAL</T>
+          </View>
+          <T style={st.railLabel}>Deals</T>
+        </Tap>
+      )}
+      {CATEGORIES.map((c) => (
+        <Tap key={c.slug} onPress={() => openShop(c.slug)} style={st.railItem} accessibilityLabel={c.name}>
+          <View style={st.railImg}>
+            {!!coverFor(c.slug) && <Image source={{ uri: img(coverFor(c.slug)) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+          </View>
+          <T style={st.railLabel} numberOfLines={1}>
+            {c.short}
+          </T>
+        </Tap>
+      ))}
+    </ScrollView>
+  );
+}
+
+/* ───────────────────────── Hero banner carousel ───────────────────────── */
+
+type Slide = { key: string; image?: string; video?: string; kicker: string; title: string; sub: string; cta: string; category?: string };
+
+const CATEGORY_COPY: Record<string, { kicker: string; title: string; sub: string }> = {
+  'linen-full-sleeve': { kicker: 'NEW SEASON', title: 'LINEN\nFULL SLEEVE', sub: 'Breathable cotton-linen · Made in Jodhpur' },
+  'linen-half-sleeve': { kicker: 'SUMMER READY', title: 'HALF\nSLEEVE', sub: 'Light, airy, cut for Indian summers' },
+  'kurta-full-sleeve': { kicker: 'THE FESTIVE EDIT', title: 'SHORT\nKURTAS', sub: 'Festive, quietly' },
+  'kurta-half-sleeve': { kicker: 'EVERYDAY ETHNIC', title: 'KURTA\nHALF SLEEVE', sub: 'Ethnic ease for every day' },
+};
+
+function HeroCarousel({ data, loading, threshold }: { data: HomeFeed | null; loading: boolean; threshold: number }) {
+  const slides = useMemo<Slide[]>(() => {
+    const all = [...(data?.featured || []), ...(data?.latest || [])];
+    const out: Slide[] = [
+      {
+        key: 'brand',
+        video: data?.heroVideos?.[0]?.url,
+        image: all[0]?.images?.[0],
+        kicker: "INDIA'S LINEN, FROM JODHPUR",
+        title: 'LINEN THAT\nBREATHES',
+        sub: `Shirts & short kurtas · Free shipping above ${rupee(threshold)}`,
+        cta: 'SHOP NOW',
+      },
+    ];
+    for (const c of CATEGORIES) {
+      const p = all.find((x) => x.category === c.slug);
+      if (p?.images?.[0]) out.push({ key: c.slug, image: p.images[1] || p.images[0], category: c.slug, cta: 'SHOP NOW', ...CATEGORY_COPY[c.slug] });
+    }
+    return out;
+  }, [data, threshold]);
+
+  const x = useRef(new Animated.Value(0)).current;
+  const list = useRef<FlatList<Slide>>(null);
+  const [active, setActive] = useState(0);
+  const paused = useRef(false);
+  const activeRef = useRef(0);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const id = setInterval(() => {
+      if (paused.current) return;
+      const next = (activeRef.current + 1) % slides.length;
+      activeRef.current = next;
+      list.current?.scrollToOffset({ offset: next * W, animated: true });
+      setActive(next);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [slides.length]);
+
+  if (loading && !data) return <Skeleton style={{ width: W, height: HERO_H, borderRadius: 0 }} />;
+
+  return (
+    <View>
+      <Animated.FlatList
+        ref={list as any}
+        data={slides}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(s) => s.key}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { x } } }], { useNativeDriver: true })}
+        scrollEventThrottle={16}
+        onScrollBeginDrag={() => (paused.current = true)}
+        onMomentumScrollEnd={(e) => {
+          paused.current = false;
+          activeRef.current = Math.round(e.nativeEvent.contentOffset.x / W);
+          setActive(activeRef.current);
+        }}
+        getItemLayout={(_, i) => ({ length: W, offset: W * i, index: i })}
+        renderItem={({ item, index }) => <HeroSlide slide={item} index={index} x={x} />}
+      />
+      <DiamondDots count={slides.length} active={active} />
+    </View>
+  );
+}
+
+function HeroSlide({ slide, index, x }: { slide: Slide; index: number; x: Animated.Value }) {
+  const range = [(index - 1) * W, index * W, (index + 1) * W];
+  const imgShift = x.interpolate({ inputRange: range, outputRange: [-W * 0.12, 0, W * 0.12], extrapolate: 'clamp' });
+  const textShift = x.interpolate({ inputRange: range, outputRange: [W * 0.35, 0, -W * 0.35], extrapolate: 'clamp' });
+  const textFade = x.interpolate({ inputRange: range, outputRange: [0, 1, 0], extrapolate: 'clamp' });
+
+  return (
+    <Tap haptic={false} onPress={() => openShop(slide.category)} style={{ width: W, height: HERO_H, overflow: 'hidden', backgroundColor: colors.night }} accessibilityLabel={`${slide.title.replace('\n', ' ')}. ${slide.cta}`}>
+      <Animated.View style={{ position: 'absolute', top: 0, bottom: 0, left: -W * 0.12, width: W * 1.24, transform: [{ translateX: imgShift }] }}>
+        {!!slide.image && <Image source={{ uri: img(slide.image) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />}
+        {!!slide.video && <HeroVideo url={slide.video} />}
+      </Animated.View>
+      <LinearGradient colors={['rgba(8,10,30,0.72)', 'rgba(8,10,30,0.25)', 'rgba(8,10,30,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['transparent', 'rgba(8,10,30,0.45)']} locations={[0.6, 1]} style={StyleSheet.absoluteFill} />
+
+      <View style={st.stamp}>
+        <T style={st.stampSmall}>HAND</T>
+        <T style={st.stampBig}>MADE</T>
+        <T style={st.stampSmall}>JODHPUR</T>
+      </View>
+
+      <Animated.View style={[st.heroCopy, { opacity: textFade, transform: [{ translateX: textShift }] }]}>
+        <T style={st.heroKicker}>{slide.kicker}</T>
+        <T style={st.heroTitle}>{slide.title}</T>
+        <View style={st.heroRule} />
+        <T style={st.heroSub}>{slide.sub}</T>
+        <View style={st.heroCta}>
+          <T style={{ fontFamily: fonts.bold, fontSize: 13, letterSpacing: 1.2, color: colors.goldInk, lineHeight: 16 }}>{slide.cta}</T>
+        </View>
+      </Animated.View>
+    </Tap>
+  );
+}
+
+function HeroVideo({ url }: { url: string }) {
+  const player = useVideoPlayer(img(url)!, (p) => {
     p.loop = true;
     p.muted = true;
     p.play();
   });
-  const fade = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.timing(fade, { toValue: 1, duration: 900, delay: 150, useNativeDriver: true }).start();
-  }, [fade]);
+  return <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} />;
+}
 
+/* ───────────────────────── Live deal strip ───────────────────────── */
+
+function DealStrip({ offer }: { offer: ComboOfferDTO }) {
+  const left = useCountdown(offer.validTo);
+  if (left.done) return null;
+  const clock = left.days > 0 ? `${left.days}d ${pad(left.hours)}h ${pad(left.minutes)}m` : `${pad(left.hours)}:${pad(left.minutes)}:${pad(left.seconds)}`;
   return (
-    <View style={{ height: HERO_H, backgroundColor: colors.night }}>
-      {!!poster && <Image source={{ uri: img(poster) }} style={StyleSheet.absoluteFill} contentFit="cover" />}
-      {!!videoUrl && <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} />}
-      <LinearGradient colors={['rgba(20,14,8,0.45)', 'rgba(20,14,8,0)', 'rgba(20,14,8,0.82)']} locations={[0, 0.35, 1]} style={StyleSheet.absoluteFill} />
-      <Animated.View style={[st.heroCopy, { opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }]}>
-        <T v="eyebrow" style={{ color: colors.nightText, opacity: 0.85 }}>
-          Quiet luxury · Cotton-linen
+    <Tap onPress={() => router.navigate('/(tabs)/deals')} style={st.dealStrip} accessibilityLabel={`${offer.title}, ends in ${clock}`}>
+      <LinearGradient colors={[colors.dealBg2, colors.dealBg]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
+      <View style={st.livePill}>
+        <T style={{ color: colors.white, fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 0.6, lineHeight: 13 }}>● LIVE</T>
+      </View>
+      <View style={{ flex: 1 }}>
+        <T numberOfLines={1} style={{ color: colors.white, fontFamily: fonts.semibold, fontSize: 14, letterSpacing: 0.6 }}>
+          {offer.title.toUpperCase()} · {offer.discount}% OFF
         </T>
-        <T style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 48, color: colors.nightText, marginTop: 10 }}>
-          Linen that{'\n'}
-          <T style={{ fontFamily: fonts.displayItalic, fontSize: 42, color: colors.nightText }}>breathes</T> with you.
-        </T>
-        <T v="body" style={{ color: 'rgba(245,230,211,0.78)', marginTop: 10 }}>
-          Shirts and short kurtas from Jodhpur. Free shipping over ₹1,599.
-        </T>
-        <View style={{ flexDirection: 'row', gap: 10, marginTop: space.xl }}>
-          <Button title="Shop now" kind="accent" onPress={() => router.push('/(tabs)/shop')} icon={<ArrowRight size={17} color={colors.onAccent} />} style={{ flex: 1 }} />
-        </View>
-      </Animated.View>
+        <T style={{ color: 'rgba(255,255,255,0.6)', fontFamily: fonts.medium, fontSize: 11.5, marginTop: 2 }}>Ends in</T>
+      </View>
+      <T style={{ color: colors.deal, fontFamily: fonts.bold, fontSize: 20, fontVariant: ['tabular-nums'] }}>{clock}</T>
+    </Tap>
+  );
+}
+
+/* ───────────────────────── Continue where you left ───────────────────────── */
+
+function ContinueRail() {
+  const items = useRecent((s) => s.items);
+  if (!items.length) return null;
+  const w = W * 0.29;
+  return (
+    <View style={{ marginTop: 26 }}>
+      <SectionHead title="Continue where you left" />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 1 }}>
+        {items.map((p: RecentItem) => (
+          <Tap key={p._id} onPress={() => openProduct(p.slug)} style={{ width: w, height: w * 1.48, backgroundColor: colors.sand }} accessibilityLabel={`${p.name}, ${rupee(p.basePrice)}`}>
+            {!!p.image && <Image source={{ uri: img(p.image) }} style={StyleSheet.absoluteFill} contentFit="cover" />}
+            <LinearGradient colors={['transparent', 'rgba(0,0,0,0.55)']} locations={[0.6, 1]} style={StyleSheet.absoluteFill} />
+            <T style={{ position: 'absolute', left: 10, bottom: 10, color: colors.white, fontFamily: fonts.semibold, fontSize: 16 }}>{rupee(p.basePrice)}</T>
+          </Tap>
+        ))}
+      </ScrollView>
     </View>
   );
 }
 
-function Announcements({ items }: { items?: string[] }) {
-  const [i, setI] = useState(0);
-  const o = useRef(new Animated.Value(1)).current;
-  useEffect(() => {
-    if (!items?.length) return;
-    const id = setInterval(() => {
-      Animated.timing(o, { toValue: 0, duration: 220, useNativeDriver: true }).start(() => {
-        setI((n) => (n + 1) % items.length);
-        Animated.timing(o, { toValue: 1, duration: 260, useNativeDriver: true }).start();
-      });
-    }, 3200);
-    return () => clearInterval(id);
-  }, [items, o]);
-  if (!items?.length) return null;
+/* ───────────────────────── Match the mood (fabric mosaic) ───────────────────────── */
+
+const ZOOMS = [
+  { s: 2.1, pos: { top: '18%', left: '50%' } },
+  { s: 1.8, pos: { top: '30%', left: '30%' } },
+  { s: 2.4, pos: { top: '85%', left: '55%' } },
+  { s: 1.9, pos: { top: '35%', left: '15%' } },
+  null, // centre: the product itself
+  { s: 2.6, pos: { top: '60%', left: '50%' } },
+  { s: 2.2, pos: { top: '50%', left: '80%' } },
+  { s: 2.0, pos: { top: '95%', left: '40%' } },
+] as const;
+
+function MoodMosaic({ products }: { products: Product[] }) {
+  const pages = useMemo(() => {
+    const out: { slug: string; name: string; hero: string; tiles: string[] }[] = [];
+    for (const c of CATEGORIES) {
+      const ps = products.filter((p) => p.category === c.slug && p.images?.length);
+      if (!ps.length) continue;
+      const pool = [...new Set(ps.flatMap((p) => p.images))];
+      const tiles = Array.from({ length: 8 }, (_, i) => pool[i % pool.length]);
+      out.push({ slug: c.slug, name: c.name, hero: ps[0].images[0], tiles });
+    }
+    return out;
+  }, [products]);
+  const [active, setActive] = useState(0);
+  if (!pages.length) return null;
+  const tile = W / 3;
+
   return (
-    <View style={st.announce}>
-      <Animated.View style={{ opacity: o }}>
-        <T v="caption" style={{ color: colors.accentDeep, letterSpacing: 1.6, textAlign: 'center', fontFamily: fonts.medium }}>
-          {items[i].toUpperCase()}
-        </T>
-      </Animated.View>
+    <View style={{ marginTop: 30 }}>
+      <SectionHead title="Match the mood" />
+      <FlatList
+        data={pages}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(p) => p.slug}
+        onMomentumScrollEnd={(e) => setActive(Math.round(e.nativeEvent.contentOffset.x / W))}
+        renderItem={({ item }) => (
+          <View style={{ width: W, flexDirection: 'row', flexWrap: 'wrap' }}>
+            {ZOOMS.map((z, i) =>
+              z ? (
+                <Tap key={i} haptic={false} onPress={() => openShop(item.slug)} style={{ width: tile, height: tile, overflow: 'hidden', backgroundColor: colors.sand }}>
+                  <Image source={{ uri: img(item.tiles[i]) }} style={[StyleSheet.absoluteFill, { transform: [{ scale: z.s }] }]} contentFit="cover" contentPosition={z.pos as any} />
+                </Tap>
+              ) : (
+                <Tap key={i} haptic={false} onPress={() => openShop(item.slug)} style={{ width: tile, height: tile, backgroundColor: colors.white, padding: 10 }}>
+                  <Image source={{ uri: img(item.hero) }} style={{ flex: 1 }} contentFit="contain" />
+                </Tap>
+              ),
+            )}
+            <Tap onPress={() => openShop(item.slug)} style={{ width: tile, height: tile, justifyContent: 'center', paddingHorizontal: 14 }}>
+              <T style={{ fontFamily: fonts.body, fontSize: 19, lineHeight: 25, color: colors.ink, letterSpacing: 0.4 }}>{item.name.replace('Linen ', 'Linen\n').replace('Short Kurta ', 'Short Kurta\n')}</T>
+              <T style={{ fontFamily: fonts.medium, fontSize: 13.5, color: colors.ink, textDecorationLine: 'underline', marginTop: 8 }}>View all</T>
+            </Tap>
+          </View>
+        )}
+      />
+      <DiamondDots count={pages.length} active={active} />
     </View>
   );
 }
 
-const CARD_W = W * 0.44;
+/* ───────────────────────── Shop by category grid ───────────────────────── */
 
-function Rail({ products, loading }: { products?: Product[]; loading: boolean }) {
-  if (loading && !products?.length) {
-    return (
-      <View style={{ flexDirection: 'row', gap: 14, paddingHorizontal: GUTTER }}>
-        {[0, 1, 2].map((k) => (
-          <Skeleton key={k} style={{ width: CARD_W, height: CARD_W * 1.3 + 50 }} />
+function CategoryGrid({ coverFor, bestsellerCover, newCover }: { coverFor: (s: string) => string | undefined; bestsellerCover?: string; newCover?: string }) {
+  const items = [
+    ...CATEGORIES.map((c) => ({ key: c.slug, label: c.short, image: coverFor(c.slug), onPress: () => openShop(c.slug) })),
+    { key: 'best', label: 'Bestsellers', image: bestsellerCover, onPress: () => openShop() },
+    { key: 'new', label: 'New In', image: newCover, onPress: () => openShop() },
+  ];
+  const w = (W - GUTTER * 2 - 16) / 3;
+  return (
+    <View style={{ marginTop: 20 }}>
+      <SectionHead title="Shop by category" />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: GUTTER, columnGap: 8, rowGap: 22 }}>
+        {items.map((it) => (
+          <Tap key={it.key} onPress={it.onPress} style={{ width: w, alignItems: 'center' }} accessibilityLabel={it.label}>
+            <View style={{ width: w, height: w * 1.05, borderRadius: 8, overflow: 'hidden', backgroundColor: colors.sand }}>
+              {!!it.image && <Image source={{ uri: img(it.image) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+            </View>
+            <T numberOfLines={1} style={{ marginTop: 10, fontFamily: fonts.body, fontSize: 15, color: colors.ink }}>
+              {it.label}
+            </T>
+          </Tap>
         ))}
       </View>
-    );
-  }
-  return (
-    <FlatList
-      horizontal
-      data={products || []}
-      keyExtractor={(p) => p._id}
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 14 }}
-      renderItem={({ item }) => <ProductCard product={item} width={CARD_W} />}
-    />
+    </View>
   );
 }
 
-function TrustStrip() {
+/* ───────────────────────── Service band ───────────────────────── */
+
+function ServiceBand({ threshold }: { threshold: number }) {
   const items = [
-    { Icon: Truck, title: 'Free shipping', body: 'On orders above ₹1,599' },
-    { Icon: Wallet, title: 'Cash on delivery', body: 'Across India' },
-    { Icon: RotateCcw, title: '7-day returns', body: 'Easy exchanges' },
-    { Icon: BadgeCheck, title: 'Handcrafted', body: 'In Jodhpur, Rajasthan' },
+    { Icon: Wallet, label: 'Cash on\nDelivery' },
+    { Icon: Truck, label: `Free Shipping\nabove ${rupee(threshold)}` },
+    { Icon: RotateCcw, label: 'Easy\nReturns' },
   ];
   return (
-    <View style={st.trust}>
-      {items.map(({ Icon, title, body }) => (
-        <View key={title} style={st.trustItem}>
-          <Icon size={20} color={colors.accentDeep} strokeWidth={1.5} />
-          <T v="title" style={{ fontSize: 13.5, marginTop: 8 }}>
-            {title}
-          </T>
-          <T v="caption">{body}</T>
+    <View style={st.band}>
+      {items.map(({ Icon, label }, i) => (
+        <View key={i} style={[st.bandItem, i > 0 && { borderLeftWidth: 1, borderColor: '#D8D8DE' }]}>
+          <Icon size={24} color={colors.inkSoft} strokeWidth={1.3} />
+          <T style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 17, color: colors.ink }}>{label}</T>
         </View>
       ))}
     </View>
   );
 }
 
+/* ───────────────────────── New arrivals — swipe stack ───────────────────────── */
+
+const DECK_W = W * 0.62;
+const DECK_H = DECK_W * 1.38;
+
+function NewArrivals({ products, loading }: { products: Product[]; loading: boolean }) {
+  const [i, setI] = useState(0);
+  const fade = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    fade.setValue(0);
+    Animated.timing(fade, { toValue: 1, duration: 260, useNativeDriver: true }).start();
+  }, [i, fade]);
+  const items = products.slice(0, 8);
+  if (loading && !items.length) return <Skeleton style={{ marginTop: 34, alignSelf: 'center', width: DECK_W, height: DECK_H }} />;
+  if (!items.length) return null;
+  const p = items[Math.min(i, items.length - 1)];
+  const save = p.comparePrice && p.comparePrice > p.basePrice ? p.comparePrice : 0;
+
+  return (
+    <View style={{ marginTop: 32 }}>
+      <SectionHead title="New arrivals" action="View all" onAction={() => openShop()} />
+      <SwipeDeck
+        items={items}
+        mode="stack"
+        cardW={DECK_W}
+        cardH={DECK_H}
+        keyOf={(x) => x._id}
+        label={(x) => `${x.name}, ${rupee(x.basePrice)}`}
+        onIndexChange={setI}
+        onPress={(x) => openProduct(x.slug)}
+        renderCard={(x) => (
+          <View style={{ flex: 1, backgroundColor: '#E9E9EE', borderWidth: 1, borderColor: '#D6D6DD', overflow: 'hidden' }}>
+            <Image source={{ uri: img(x.images?.[0]) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} recyclingKey={x._id} />
+            <View style={st.newTag}>
+              <T style={{ color: colors.white, fontFamily: fonts.semibold, fontSize: 10.5, letterSpacing: 1.6, lineHeight: 13 }}>NEW</T>
+            </View>
+          </View>
+        )}
+      />
+      <Animated.View style={{ alignItems: 'center', marginTop: 14, paddingHorizontal: GUTTER * 2, opacity: fade }}>
+        <T numberOfLines={1} style={{ fontFamily: fonts.body, fontSize: 17, color: colors.ink }}>
+          {p.name}
+        </T>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, marginTop: 4 }}>
+          <T style={{ fontFamily: fonts.bold, fontSize: 19, color: colors.ink }}>{rupee(p.basePrice)}</T>
+          {!!save && <T style={{ fontSize: 14, color: colors.faint, textDecorationLine: 'line-through' }}>{rupee(save)}</T>}
+        </View>
+      </Animated.View>
+      <DiamondDots count={items.length} active={i} />
+    </View>
+  );
+}
+
+/* ───────────────────────── Most bought — paged pairs ───────────────────────── */
+
+function MostBought({ products, loading }: { products: Product[]; loading: boolean }) {
+  const pages = useMemo(() => {
+    const out: Product[][] = [];
+    for (let k = 0; k < Math.min(products.length, 8); k += 2) out.push(products.slice(k, k + 2));
+    return out;
+  }, [products]);
+  const [active, setActive] = useState(0);
+  return (
+    <View style={{ marginTop: 30 }}>
+      <SectionHead title="Most bought" action="View all" onAction={() => openShop()} />
+      {loading && !pages.length ? (
+        <View style={{ flexDirection: 'row', gap: GAP, paddingHorizontal: GUTTER }}>
+          <Skeleton style={{ width: HALF, height: HALF * 1.42 + 64 }} />
+          <Skeleton style={{ width: HALF, height: HALF * 1.42 + 64 }} />
+        </View>
+      ) : (
+        <FlatList
+          data={pages}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          keyExtractor={(pg) => pg[0]._id}
+          onMomentumScrollEnd={(e) => setActive(Math.round(e.nativeEvent.contentOffset.x / W))}
+          renderItem={({ item }) => (
+            <View style={{ width: W, flexDirection: 'row', gap: GAP, paddingHorizontal: GUTTER }}>
+              {item.map((p) => (
+                <ProductCard key={p._id} product={p} width={HALF} />
+              ))}
+            </View>
+          )}
+        />
+      )}
+      <DiamondDots count={pages.length} active={active} />
+    </View>
+  );
+}
+
+/* ───────────────────────── Editorial banner ───────────────────────── */
+
+function EditorialBanner({ image, threshold }: { image?: string; threshold: number }) {
+  const perks = [
+    { Icon: Wind, label: 'Breathable\nCotton-Linen' },
+    { Icon: Hand, label: 'Hand-finished\nin Jodhpur' },
+    { Icon: Shirt, label: `Free shipping\nabove ${rupee(threshold)}` },
+  ];
+  return (
+    <View style={{ marginTop: 34 }}>
+      <Tap haptic={false} onPress={() => openShop()} style={{ height: W * 1.0, backgroundColor: '#E9DFD2', overflow: 'hidden' }} accessibilityLabel="The linen edit. Explore now">
+        {!!image && <Image source={{ uri: img(image) }} style={[StyleSheet.absoluteFill, { right: W * 0.38 }]} contentFit="cover" transition={300} />}
+        <LinearGradient colors={['rgba(233,223,210,0)', 'rgba(233,223,210,1)']} start={{ x: 0.38, y: 0.5 }} end={{ x: 0.62, y: 0.5 }} style={StyleSheet.absoluteFill} />
+        <View style={{ position: 'absolute', right: GUTTER + 6, top: W * 0.2, width: W * 0.4 }}>
+          <T style={{ fontFamily: fonts.medium, fontSize: 13, letterSpacing: 3.4, color: '#3B2C20' }}>SHOP THE</T>
+          <T style={{ fontFamily: fonts.bold, fontSize: 46, lineHeight: 48, color: '#3B2C20', letterSpacing: -0.5, marginTop: 6 }}>LINEN{'\n'}EDIT</T>
+          <View style={{ height: 1, backgroundColor: '#3B2C20', width: '85%', marginTop: 14 }} />
+          <T style={{ fontFamily: fonts.body, fontSize: 14.5, lineHeight: 22, color: '#4A3A2E', marginTop: 12 }}>Cut for Indian summers.{'\n'}Worn all day.</T>
+          <T style={{ fontFamily: fonts.medium, fontSize: 16, color: '#3B2C20', textDecorationLine: 'underline', marginTop: 16 }}>Explore Now</T>
+        </View>
+      </Tap>
+      <View style={st.perks}>
+        {perks.map(({ Icon, label }) => (
+          <View key={label} style={{ flex: 1, alignItems: 'center' }}>
+            <View style={st.perkIcon}>
+              <Icon size={26} color={colors.ink} strokeWidth={1.3} />
+            </View>
+            <T style={{ marginTop: 10, textAlign: 'center', fontFamily: fonts.body, fontSize: 13.5, lineHeight: 18, color: colors.ink }}>{label}</T>
+          </View>
+        ))}
+      </View>
+      <Tap onPress={() => WebBrowser.openBrowserAsync(webUrl('/about'), { toolbarColor: colors.bg, controlsColor: colors.brand }).catch(() => {})} style={{ alignSelf: 'center', marginTop: 4 }}>
+        <T style={{ fontFamily: fonts.medium, fontSize: 13.5, color: colors.brand, textDecorationLine: 'underline' }}>Read our story</T>
+      </Tap>
+    </View>
+  );
+}
+
+/* ───────────────────────── Reviews ───────────────────────── */
+
+function Reviews({ reviews }: { reviews: HomeReview[] }) {
+  return (
+    <View style={{ marginTop: 40 }}>
+      <SectionHead center eyebrow="LOVED BY CUSTOMERS" title="Worn. Tested. Trusted." />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={W * 0.8 + 12} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 12 }}>
+        {reviews.map((r) => (
+          <Tap key={r._id} haptic={false} onPress={() => r.product?.slug && openProduct(r.product.slug)} style={st.review}>
+            <View style={{ flexDirection: 'row' }}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                {!!r.product?.category && (
+                  <View style={st.reviewTag}>
+                    <T style={{ color: colors.white, fontFamily: fonts.medium, fontSize: 12, lineHeight: 15 }}>{categoryName(r.product.category)}</T>
+                  </View>
+                )}
+                <View style={{ flexDirection: 'row', gap: 4, marginTop: 14 }}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star key={n} size={14} color={colors.white} fill={n <= r.rating ? colors.white : 'transparent'} strokeWidth={1.4} />
+                  ))}
+                </View>
+                <T numberOfLines={2} style={{ color: colors.white, fontFamily: fonts.body, fontSize: 15, lineHeight: 21, marginTop: 14 }}>
+                  {r.comment || `Loved my ${r.product?.name || 'VCHUKI piece'}.`}
+                </T>
+                <T style={{ color: 'rgba(255,255,255,0.75)', fontFamily: fonts.body, fontSize: 13.5, textDecorationLine: 'underline', marginTop: 10 }}>Read more</T>
+              </View>
+              {!!r.images?.[0] && (
+                <View style={{ width: 62, height: 74, marginTop: 30 }}>
+                  <View style={[st.reviewPhoto, { transform: [{ rotate: '8deg' }], opacity: 0.6 }]} />
+                  <Image source={{ uri: img(r.images[0]) }} style={[st.reviewPhoto, { transform: [{ rotate: '-3deg' }] }]} contentFit="cover" />
+                </View>
+              )}
+            </View>
+            <T style={{ color: 'rgba(255,255,255,0.85)', fontFamily: fonts.body, fontSize: 14, marginTop: 'auto', paddingTop: 18 }}>
+              - {r.userName}
+              {r.verifiedPurchase ? '  ·  Verified buyer' : ''}
+            </T>
+          </Tap>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+
+/* ───────────────────────── Tabbed product grid ───────────────────────── */
+
+function TabbedGrid({ products, loading }: { products: Product[]; loading: boolean }) {
+  const tabs = [{ slug: '', label: 'ALL' }, ...CATEGORIES.map((c) => ({ slug: c.slug, label: c.short.toUpperCase() }))].filter(
+    (t) => !t.slug || products.some((p) => p.category === t.slug),
+  );
+  const [tab, setTab] = useState('');
+  const shown = (tab ? products.filter((p) => p.category === tab) : products).slice(0, 6);
+
+  return (
+    <View style={{ marginTop: 40 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: GUTTER + 4, gap: 26 }}>
+        {tabs.map((t) => (
+          <Tap key={t.label} haptic onPress={() => setTab(t.slug)} accessibilityRole="tab" accessibilityState={{ selected: tab === t.slug }}>
+            <T style={{ fontFamily: fonts.body, fontSize: 19, letterSpacing: 1.2, color: tab === t.slug ? colors.ink : colors.muted }}>{t.label}</T>
+            <View style={{ height: 2, marginTop: 8, backgroundColor: tab === t.slug ? colors.ink : 'transparent', width: '55%' }} />
+          </Tap>
+        ))}
+      </ScrollView>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: GAP, paddingHorizontal: GUTTER, marginTop: 18 }}>
+        {loading && !shown.length
+          ? [0, 1, 2, 3].map((k) => <Skeleton key={k} style={{ width: HALF, height: HALF * 1.42 + 64 }} />)
+          : shown.map((p) => <ProductCard key={p._id} product={p} width={HALF} />)}
+      </View>
+      <Tap onPress={() => openShop(tab)} style={st.viewAll}>
+        <T style={{ fontFamily: fonts.semibold, fontSize: 13.5, letterSpacing: 1.6, color: colors.brand }}>VIEW ALL {tab ? categoryName(tab).toUpperCase() : 'PRODUCTS'}</T>
+      </Tap>
+    </View>
+  );
+}
+
 const st = StyleSheet.create({
-  topBar: { position: 'absolute', zIndex: 20, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 8 },
-  wordmarkLight: { fontFamily: fonts.display, fontSize: 21, letterSpacing: 7, color: colors.nightText },
-  heroCopy: { position: 'absolute', left: GUTTER, right: GUTTER, bottom: 32 },
-  announce: { backgroundColor: colors.bg, paddingVertical: 12, paddingHorizontal: GUTTER, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.goldLine },
-  catTile: { width: W * 0.4, height: W * 0.54, borderRadius: radius.lg, overflow: 'hidden' },
-  offer: { width: W * 0.62, backgroundColor: colors.night, borderRadius: radius.lg, padding: 20, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.goldLine },
-  story: { marginTop: space.xxxl, marginHorizontal: GUTTER, backgroundColor: colors.night, borderRadius: radius.xl, padding: 26, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.goldLine },
-  vip: { marginTop: space.xxxl, marginHorizontal: GUTTER, backgroundColor: colors.night, borderRadius: radius.xl, padding: 24, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.goldLine },
-  trust: { flexDirection: 'row', flexWrap: 'wrap', marginTop: space.xxxl, marginHorizontal: GUTTER, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingTop: space.xl },
-  trustItem: { width: '50%', paddingVertical: 12, paddingRight: 10 },
+  railItem: { alignItems: 'center', width: 82 },
+  railImg: { width: 82, height: 92, borderRadius: 8, overflow: 'hidden', backgroundColor: colors.sand },
+  railLabel: { marginTop: 8, fontFamily: fonts.body, fontSize: 14.5, color: colors.ink },
+  stamp: {
+    position: 'absolute',
+    top: 18,
+    right: 18,
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    borderWidth: 1.5,
+    borderColor: colors.gold,
+    backgroundColor: 'rgba(30,35,80,0.82)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '-10deg' }],
+  },
+  stampSmall: { color: colors.gold, fontFamily: fonts.semibold, fontSize: 8.5, letterSpacing: 1.8, lineHeight: 11 },
+  stampBig: { color: colors.white, fontFamily: fonts.bold, fontSize: 17, letterSpacing: 1, lineHeight: 20 },
+  heroCopy: { position: 'absolute', left: GUTTER + 8, bottom: 36, width: W * 0.68 },
+  heroKicker: { color: colors.white, fontFamily: fonts.semibold, fontSize: 12, letterSpacing: 2.2 },
+  heroTitle: { color: colors.white, fontFamily: fonts.bold, fontSize: 42, lineHeight: 44, letterSpacing: -0.5, marginTop: 8 },
+  heroRule: { height: 2, width: 48, backgroundColor: colors.gold, marginTop: 14 },
+  heroSub: { color: 'rgba(255,255,255,0.88)', fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 19, marginTop: 10 },
+  heroCta: { alignSelf: 'flex-start', marginTop: 18, backgroundColor: colors.gold, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 999 },
+  dealStrip: { marginHorizontal: GUTTER, marginTop: 8, height: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, gap: 12, overflow: 'hidden', borderRadius: 4 },
+  livePill: { backgroundColor: colors.live, paddingHorizontal: 6, paddingVertical: 3, borderRadius: 2 },
+  allCats: {
+    marginTop: 32,
+    marginHorizontal: W * 0.22,
+    height: 50,
+    borderWidth: 1,
+    borderColor: colors.line,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  band: { flexDirection: 'row', backgroundColor: colors.sand, marginTop: 26, paddingVertical: 20 },
+  bandItem: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 6 },
+  newTag: { position: 'absolute', top: 12, left: 0, backgroundColor: colors.brand, paddingHorizontal: 9, paddingVertical: 4 },
+  perks: { flexDirection: 'row', backgroundColor: '#F4EFE9', paddingVertical: 22, paddingHorizontal: GUTTER, marginBottom: 14 },
+  perkIcon: { width: 70, height: 70, borderRadius: 35, backgroundColor: '#E6D6C4', alignItems: 'center', justifyContent: 'center' },
+  review: { width: W * 0.8, minHeight: 250, backgroundColor: colors.review, padding: 20 },
+  reviewTag: { alignSelf: 'flex-start', backgroundColor: '#3A3A40', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 3 },
+  reviewPhoto: { position: 'absolute', width: 56, height: 68, borderWidth: 2, borderColor: colors.white, backgroundColor: '#555' },
+  viewAll: { marginTop: 24, marginHorizontal: GUTTER, height: 50, borderWidth: 1, borderColor: colors.brand, alignItems: 'center', justifyContent: 'center' },
+  vip: { marginTop: 40, marginHorizontal: GUTTER, backgroundColor: colors.night, padding: 24, borderRadius: 4 },
 });

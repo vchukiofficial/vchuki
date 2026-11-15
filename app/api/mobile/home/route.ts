@@ -4,6 +4,8 @@ import Product from "@/models/Product"
 import HeroVideo from "@/models/HeroVideo"
 import ComboOffer from "@/models/ComboOffer"
 import Blog from "@/models/Blog"
+import Review from "@/models/Review"
+import "@/models/User"
 import { ANNOUNCEMENTS, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, COD_FEE, DELIVERY_DAYS, DEFAULT_FABRIC, BUSINESS } from "@/lib/constants"
 import { isUpiConfigured } from "@/lib/upi"
 
@@ -13,7 +15,7 @@ export const dynamic = "force-dynamic"
 export async function GET() {
   await connectDB()
   const now = new Date()
-  const [featured, latest, videos, offers, journal] = await Promise.all([
+  const [featured, latest, videos, offers, journal, reviews] = await Promise.all([
     Product.find({ isActive: true, isFeatured: true }).sort({ createdAt: -1 }).limit(10).lean(),
     Product.find({ isActive: true }).sort({ createdAt: -1 }).limit(10).lean(),
     HeroVideo.find({
@@ -25,6 +27,13 @@ export async function GET() {
     }).sort({ order: 1 }).lean(),
     ComboOffer.find({ isActive: true, validTo: { $gt: now } }).sort({ createdAt: -1 }).lean(),
     Blog.find({ isPublished: true }).sort({ createdAt: -1 }).limit(4).select("title slug excerpt coverImage readTime category createdAt").lean(),
+    // "Loved by customers" rail: approved reviews, featured first, 4★+ only
+    Review.find({ status: "approved", rating: { $gte: 4 } })
+      .sort({ featured: -1, createdAt: -1 })
+      .limit(8)
+      .populate("user", "name")
+      .populate("product", "name slug category")
+      .lean(),
   ])
 
   return NextResponse.json({
@@ -34,7 +43,20 @@ export async function GET() {
     comboOffers: offers.map((o: any) => ({
       _id: o._id, title: o.title, description: o.description, discount: o.discount,
       categories: o.categories, sizeGroup: o.sizeGroup, minQty: o.minQty,
+      originalPrice: o.originalPrice, sellingPrice: o.sellingPrice, validFrom: o.validFrom, validTo: o.validTo,
     })),
+    reviews: reviews
+      .filter((r: any) => r.product)
+      .map((r: any) => ({
+        _id: r._id,
+        rating: r.rating,
+        comment: r.comment,
+        images: r.images || [],
+        verifiedPurchase: !!r.verifiedPurchase,
+        // First name only — never show a customer's full name in a public rail
+        userName: String(r.user?.name || "VCHUKI customer").trim().split(/\s+/)[0],
+        product: { name: r.product.name, slug: r.product.slug, category: r.product.category },
+      })),
     journal,
     config: {
       announcements: ANNOUNCEMENTS,

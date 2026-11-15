@@ -31,6 +31,7 @@ import { savePhotos, sharePhoto } from '@/lib/share';
 import { useAuth } from '@/store/auth';
 import { useCart, useCartCount } from '@/store/cart';
 import { useConfig } from '@/store/config';
+import { useRecent } from '@/store/recent';
 import { useWishlist } from '@/store/wishlist';
 import { colors, fonts, GUTTER, radius, shadow, space } from '@/theme';
 
@@ -48,6 +49,10 @@ export default function ProductScreen() {
   const bagCount = useCartCount();
   const saved = useWishlist((s) => (data ? s.ids.includes(data.product._id) : false));
   const toggleWish = useWishlist((s) => s.toggle);
+  const pushRecent = useRecent((s) => s.push);
+  useEffect(() => {
+    if (data?.product) pushRecent(data.product);
+  }, [data?.product, pushRecent]);
 
   const [color, setColor] = useState<string | null>(null);
   const [size, setSize] = useState<string | null>(null);
