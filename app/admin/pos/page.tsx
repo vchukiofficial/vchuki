@@ -97,7 +97,7 @@ export default function ShopBillingPage() {
           <h1 className="text-xl font-medium tracking-tight text-foreground">Shop Billing</h1>
           <p className="text-xs text-muted-foreground mt-0.5">Scan items, take payment, stock updates instantly</p>
         </div>
-        <Link href="/admin/stock" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+        <Link href="/admin/stock" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
           <Package className="h-3 w-3" /> Stock
         </Link>
       </div>
@@ -105,15 +105,15 @@ export default function ShopBillingPage() {
       <div className="grid lg:grid-cols-[1fr_320px] gap-5">
         {/* Bill */}
         <div className="space-y-3">
-          <form onSubmit={onScan} className="flex items-center gap-2 p-3 border border-[#c4956a]/40 bg-[#c4956a]/5">
-            <ScanBarcode className="h-5 w-5 text-[#c4956a] flex-shrink-0" />
+          <form onSubmit={onScan} className="flex items-center gap-2 p-3 border border-[#262C66]/40 bg-[#262C66]/5">
+            <ScanBarcode className="h-5 w-5 text-[#262C66] flex-shrink-0" />
             <input
               ref={scanRef}
               value={code}
               onChange={e => setCode(e.target.value)}
               placeholder="Scan barcode (or type it and press Enter)"
               autoComplete="off"
-              className="flex-1 h-10 px-3 text-sm border border-border bg-background text-foreground focus:outline-none focus:border-[#c4956a]/50"
+              className="flex-1 h-10 px-3 text-sm border border-border bg-background text-foreground focus:outline-none focus:border-[#262C66]/50"
             />
           </form>
 
@@ -153,7 +153,7 @@ export default function ShopBillingPage() {
 
           <div className="grid grid-cols-3 gap-1.5">
             {(["cash", "upi", "card"] as const).map(m => (
-              <button key={m} onClick={() => setPayment(m)} className={`h-9 text-[10px] font-medium uppercase border ${payment === m ? "border-[#c4956a] bg-[#c4956a]/10 text-foreground" : "border-border text-muted-foreground"}`}>{m}</button>
+              <button key={m} onClick={() => setPayment(m)} className={`h-9 text-[10px] font-medium uppercase border ${payment === m ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>{m}</button>
             ))}
           </div>
 
@@ -162,7 +162,7 @@ export default function ShopBillingPage() {
             <input value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Phone (optional)" inputMode="tel" className="w-full h-8 px-2 text-xs border border-border bg-background text-foreground" />
           </div>
 
-          <button onClick={completeSale} disabled={!lines.length || saving} className="w-full h-11 flex items-center justify-center gap-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium uppercase tracking-wider disabled:opacity-30">
+          <button onClick={completeSale} disabled={!lines.length || saving} className="w-full h-11 flex items-center justify-center gap-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium uppercase tracking-wider disabled:opacity-30">
             <Check className="h-4 w-4" /> {saving ? "Saving..." : `Complete sale · ${inr(total)}`}
           </button>
         </div>
@@ -194,7 +194,7 @@ export default function ShopBillingPage() {
             </div>
             <div className="flex gap-2 p-3 border-t border-border">
               <button onClick={() => window.print()} className="flex-1 h-9 flex items-center justify-center gap-1.5 border border-border text-[10px] font-medium uppercase text-foreground"><Printer className="h-3.5 w-3.5" /> Print receipt</button>
-              <button onClick={() => setReceipt(null)} className="flex-1 h-9 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase">New bill</button>
+              <button onClick={() => setReceipt(null)} className="flex-1 h-9 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase">New bill</button>
             </div>
           </div>
         </div>

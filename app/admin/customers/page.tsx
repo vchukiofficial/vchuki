@@ -113,10 +113,10 @@ export default function AdminCustomersPage() {
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <Download className="h-3 w-3" /> Export
           </button>
-          <button onClick={fetchUsers} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={fetchUsers} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <RefreshCw className="h-3 w-3" />
           </button>
         </div>
@@ -125,7 +125,7 @@ export default function AdminCustomersPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><Users className="h-3.5 w-3.5 text-muted-foreground" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</span></div><p className="text-xl font-light text-foreground mt-1">{users.length}</p></div>
-        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><Crown className="h-3.5 w-3.5 text-[#c4956a]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Admins</span></div><p className="text-xl font-light text-foreground mt-1">{admins.length}</p></div>
+        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><Crown className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Admins</span></div><p className="text-xl font-light text-foreground mt-1">{admins.length}</p></div>
         <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><ShoppingCart className="h-3.5 w-3.5 text-blue-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Customers</span></div><p className="text-xl font-light text-foreground mt-1">{customers.length}</p></div>
         <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-emerald-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">This Month</span></div><p className="text-xl font-light text-foreground mt-1">{users.filter(u => new Date(u.createdAt) > new Date(Date.now() - 30 * 86400000)).length}</p></div>
       </div>
@@ -134,9 +134,9 @@ export default function AdminCustomersPage() {
       <div className="flex gap-2 items-center">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name or email..." className="w-full pl-9 pr-4 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground placeholder:text-muted-foreground/50" />
+          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name or email..." className="w-full pl-9 pr-4 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground placeholder:text-muted-foreground/50" />
         </div>
-        <select value={roleFilter} onChange={e => setRoleFilter(e.target.value)} className="h-9 px-3 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50">
+        <select value={roleFilter} onChange={e => setRoleFilter(e.target.value)} className="h-9 px-3 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50">
           <option value="all">All Roles</option>
           <option value="admin">Admins</option>
           <option value="user">Customers</option>
@@ -146,15 +146,15 @@ export default function AdminCustomersPage() {
       {/* Customers - mobile cards */}
       <div className="md:hidden space-y-2">
         {paginated.map((user) => (
-          <div key={user._id} className={`border p-3 ${selected.has(user._id) ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border"}`}>
+          <div key={user._id} className={`border p-3 ${selected.has(user._id) ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border"}`}>
             <div className="flex items-start gap-2.5">
-              <input type="checkbox" checked={selected.has(user._id)} onChange={() => toggleSelect(user._id)} className="accent-[#c4956a] mt-1" />
-              <div className="h-8 w-8 rounded-full bg-[#c4956a]/10 flex items-center justify-center text-[10px] font-bold text-[#c4956a] flex-shrink-0">{user.name?.charAt(0)}</div>
+              <input type="checkbox" checked={selected.has(user._id)} onChange={() => toggleSelect(user._id)} className="accent-[#262C66] mt-1" />
+              <div className="h-8 w-8 rounded-full bg-[#262C66]/10 flex items-center justify-center text-[10px] font-bold text-[#262C66] flex-shrink-0">{user.name?.charAt(0)}</div>
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-foreground text-sm truncate">{user.name}</p>
                 <p className="text-[10px] text-muted-foreground truncate">{user.email}</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className={`px-2 py-0.5 text-[9px] uppercase tracking-wider font-medium ${user.role === "admin" ? "bg-[#c4956a]/10 text-[#c4956a]" : "bg-muted text-muted-foreground"}`}>{user.role}</span>
+                  <span className={`px-2 py-0.5 text-[9px] uppercase tracking-wider font-medium ${user.role === "admin" ? "bg-[#262C66]/10 text-[#262C66]" : "bg-muted text-muted-foreground"}`}>{user.role}</span>
                   <span className="text-[10px] text-muted-foreground">{new Date(user.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function AdminCustomersPage() {
         <table className="w-full text-xs">
           <thead className="bg-card">
             <tr className="text-left text-muted-foreground border-b border-border">
-              <th className="p-3 w-8"><input type="checkbox" checked={selected.size === paginated.length && paginated.length > 0} onChange={toggleAll} className="accent-[#c4956a]" /></th>
+              <th className="p-3 w-8"><input type="checkbox" checked={selected.size === paginated.length && paginated.length > 0} onChange={toggleAll} className="accent-[#262C66]" /></th>
               <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Customer</th>
               <th className="p-3 font-medium text-[10px] uppercase tracking-wider hidden md:table-cell">Email</th>
               <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Role</th>
@@ -189,20 +189,20 @@ export default function AdminCustomersPage() {
           </thead>
           <tbody className="divide-y divide-border">
             {paginated.map((user) => (
-              <tr key={user._id} className={`transition-colors ${selected.has(user._id) ? "bg-[#c4956a]/5" : "hover:bg-card/50"}`}>
-                <td className="p-3"><input type="checkbox" checked={selected.has(user._id)} onChange={() => toggleSelect(user._id)} className="accent-[#c4956a]" /></td>
+              <tr key={user._id} className={`transition-colors ${selected.has(user._id) ? "bg-[#262C66]/5" : "hover:bg-card/50"}`}>
+                <td className="p-3"><input type="checkbox" checked={selected.has(user._id)} onChange={() => toggleSelect(user._id)} className="accent-[#262C66]" /></td>
                 <td className="p-3">
                   <div className="flex items-center gap-2">
-                    <div className="h-7 w-7 rounded-full bg-[#c4956a]/10 flex items-center justify-center text-[10px] font-bold text-[#c4956a]">{user.name?.charAt(0)}</div>
+                    <div className="h-7 w-7 rounded-full bg-[#262C66]/10 flex items-center justify-center text-[10px] font-bold text-[#262C66]">{user.name?.charAt(0)}</div>
                     <span className="font-medium text-foreground text-sm">{user.name}</span>
                   </div>
                 </td>
                 <td className="p-3 text-muted-foreground hidden md:table-cell">{user.email}</td>
-                <td className="p-3"><span className={`px-2 py-0.5 text-[9px] uppercase tracking-wider font-medium ${user.role === "admin" ? "bg-[#c4956a]/10 text-[#c4956a]" : "bg-muted text-muted-foreground"}`}>{user.role}</span></td>
+                <td className="p-3"><span className={`px-2 py-0.5 text-[9px] uppercase tracking-wider font-medium ${user.role === "admin" ? "bg-[#262C66]/10 text-[#262C66]" : "bg-muted text-muted-foreground"}`}>{user.role}</span></td>
                 <td className="p-3 text-muted-foreground hidden md:table-cell">{new Date(user.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</td>
                 <td className="p-3">
                   <div className="flex items-center gap-2">
-                    <button onClick={() => toggleRole(user._id, user.role)} className="text-[10px] px-2.5 py-1 border border-border hover:border-[#c4956a]/30 transition-colors text-foreground font-medium">
+                    <button onClick={() => toggleRole(user._id, user.role)} className="text-[10px] px-2.5 py-1 border border-border hover:border-[#262C66]/30 transition-colors text-foreground font-medium">
                       {user.role === "admin" ? "Revoke" : "Make Admin"}
                     </button>
                     <button onClick={() => setDeleteDialog({ open: true, type: "single", id: user._id })} className="text-muted-foreground hover:text-red-500 transition-colors">
@@ -233,7 +233,7 @@ export default function AdminCustomersPage() {
             {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
               const p = totalPages <= 5 ? i + 1 : page <= 3 ? i + 1 : page >= totalPages - 2 ? totalPages - 4 + i : page - 2 + i
               return (
-                <button key={p} onClick={() => setPage(p)} className={`h-7 w-7 text-[10px] font-medium ${page === p ? "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14]" : "border border-border text-muted-foreground hover:text-foreground"}`}>
+                <button key={p} onClick={() => setPage(p)} className={`h-7 w-7 text-[10px] font-medium ${page === p ? "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608]" : "border border-border text-muted-foreground hover:text-foreground"}`}>
                   {p}
                 </button>
               )

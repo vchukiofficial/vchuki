@@ -86,7 +86,7 @@ export default function StorefrontAdmin() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B08A2E]">Marketing</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Storefront</h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            What shoppers see on the app's home and deal screens — banners, section order, category pictures and the announcement bar.
+            What shoppers see on the app&apos;s home and deal screens — banners, section order, category pictures and the announcement bar.
           </p>
         </div>
       </header>
@@ -339,7 +339,7 @@ function Sections({ items, onChange }: { items: Storefront["sections"]; onChange
   const set = (i: number, p: Partial<Storefront["sections"][number]>) => onChange(items.map((s, k) => (k === i ? { ...s, ...p } : s)))
   return (
     <div className="overflow-hidden rounded-lg border bg-white">
-      <div className="border-b bg-[#F7F7FA] px-4 py-3 text-[13px] text-muted-foreground">Top to bottom, as on the app's home screen. Hidden sections are skipped.</div>
+      <div className="border-b bg-[#F7F7FA] px-4 py-3 text-[13px] text-muted-foreground">Top to bottom, as on the app&apos;s home screen. Hidden sections are skipped.</div>
       {items.map((s, i) => {
         const meta = SECTION_LABELS[s.key as SectionKey]
         return (

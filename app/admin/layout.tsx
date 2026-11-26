@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import { signOut } from "next-auth/react"
 import { motion, AnimatePresence } from "framer-motion"
+import Image from "next/image"
 
 type NavItem = { href: string; icon: typeof LayoutDashboard; label: string }
 
@@ -73,7 +74,7 @@ function GroupedNav({ pathname, size, onNavigate }: { pathname: string; size: "d
       {navGroups.map((group, gi) => (
         <div key={group.title || gi} className={gi > 0 ? "pt-3" : ""}>
           {group.title && (
-            <p className="px-3 pb-1 text-[9px] uppercase tracking-[0.15em] text-muted-foreground/60 font-semibold">{group.title}</p>
+            <p className="px-3 pb-1 text-[9px] uppercase tracking-[0.2em] text-white/40 font-semibold">{group.title}</p>
           )}
           {group.items.map((item) => {
             const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href))
@@ -82,8 +83,10 @@ function GroupedNav({ pathname, size, onNavigate }: { pathname: string; size: "d
                 key={item.href}
                 href={item.href}
                 onClick={onNavigate}
-                className={`flex items-center gap-2.5 px-3 transition-colors ${size === "mobile" ? "py-2.5 text-[13px]" : "py-2 text-[12px]"} ${
-                  active ? "bg-[#c4956a]/10 text-foreground font-medium border-l-2 border-[#c4956a] -ml-[1px]" : "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.03]"
+                className={`relative flex items-center gap-2.5 rounded-md px-3 transition-colors ${size === "mobile" ? "py-2.5 text-[13px]" : "py-2 text-[12.5px]"} ${
+                  active
+                    ? "bg-white/10 font-semibold text-white before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[3px] before:rounded-full before:bg-[#E2BC4F]"
+                    : "text-white/70 hover:bg-white/[0.06] hover:text-white"
                 }`}
               >
                 <item.icon className={size === "mobile" ? "h-4 w-4" : "h-3.5 w-3.5"} strokeWidth={1.5} />
@@ -106,31 +109,36 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!session || session.user?.role !== "admin") redirect("/auth/login")
 
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="min-h-screen flex bg-[#F7F7FA]">
       {/* Sidebar */}
-      <aside className="hidden md:flex w-56 flex-col fixed h-full border-r border-border bg-card/50">
-        <div className="p-4 border-b border-border">
-          <Link href="/" className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="h-3 w-3" /> Back to Store
+      <aside className="hidden md:flex w-56 flex-col fixed h-full bg-[#1E2350] text-white">
+        <div className="px-4 pb-4 pt-5 border-b border-white/10">
+          <div className="flex items-center gap-2.5">
+            <Image src="/download/mark-light.png" alt="" width={26} height={25} />
+            <div>
+              <p className="text-[13px] font-semibold tracking-[0.28em] leading-none">VCHUKI</p>
+              <p className="mt-1 text-[8.5px] font-semibold tracking-[0.25em] text-[#E2BC4F]">ADMIN</p>
+            </div>
+          </div>
+          <Link href="/" className="mt-4 flex items-center gap-1.5 text-[11px] text-white/55 hover:text-white transition-colors">
+            <ArrowLeft className="h-3 w-3" /> Back to store
           </Link>
-          <p className="mt-2 text-sm font-bold tracking-[0.2em] text-foreground">VCHUKI</p>
-          <p className="text-[8px] tracking-[0.12em] text-[#c4956a]">ADMIN PANEL</p>
         </div>
 
         <nav className="flex-1 p-2 overflow-auto">
           <GroupedNav pathname={pathname} size="desktop" />
         </nav>
 
-        <div className="p-3 border-t border-border">
+        <div className="p-3 border-t border-white/10">
           <div className="flex items-center gap-2 px-2 py-1.5">
-            <div className="h-7 w-7 rounded-full bg-[#c4956a]/10 flex items-center justify-center text-[10px] font-bold text-[#c4956a]">
+            <div className="h-7 w-7 rounded-full bg-[#E2BC4F] flex items-center justify-center text-[11px] font-bold text-[#1A1608]">
               {session.user?.name?.charAt(0) || "A"}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium truncate text-foreground">{session.user?.name}</p>
-              <p className="text-[10px] text-muted-foreground truncate">{session.user?.email}</p>
+              <p className="text-xs font-medium truncate text-white">{session.user?.name}</p>
+              <p className="text-[10px] text-white/50 truncate">{session.user?.email}</p>
             </div>
-            <button onClick={() => signOut({ callbackUrl: "/" })} className="text-muted-foreground hover:text-foreground transition-colors">
+            <button onClick={() => signOut({ callbackUrl: "/" })} aria-label="Sign out" className="text-white/50 hover:text-white transition-colors">
               <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -138,12 +146,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 h-12 border-b border-border bg-background/98 backdrop-blur-md flex items-center justify-between px-4">
-        <button onClick={() => setMobileMenuOpen(true)} aria-label="Menu" className="text-foreground">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 h-12 bg-[#1E2350] text-white flex items-center justify-between px-4">
+        <button onClick={() => setMobileMenuOpen(true)} aria-label="Menu" className="text-white">
           <Menu className="h-5 w-5" />
         </button>
-        <span className="text-sm font-bold tracking-[0.15em] text-foreground">VCHUKI</span>
-        <Link href="/" className="text-[10px] text-[#c4956a] uppercase tracking-wider font-medium">Store →</Link>
+        <span className="flex items-center gap-2">
+          <Image src="/download/mark-light.png" alt="" width={20} height={19} />
+          <span className="text-[13px] font-semibold tracking-[0.25em]">VCHUKI</span>
+          <span className="text-[8px] font-semibold tracking-[0.2em] text-[#E2BC4F]">ADMIN</span>
+        </span>
+        <Link href="/" className="text-[10px] text-white/70 uppercase tracking-wider font-medium">Store →</Link>
       </div>
 
       {/* Mobile Menu Drawer - all nav items */}
@@ -162,14 +174,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 220 }}
-              className="absolute left-0 top-0 h-full w-[80vw] max-w-[300px] bg-background border-r border-border overflow-y-auto"
+              className="absolute left-0 top-0 h-full w-[80vw] max-w-[300px] bg-[#1E2350] text-white overflow-y-auto"
             >
-              <div className="p-4 border-b border-border flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold tracking-[0.2em] text-foreground">VCHUKI</p>
-                  <p className="text-[8px] tracking-[0.12em] text-[#c4956a]">ADMIN PANEL</p>
+              <div className="p-4 border-b border-white/10 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <Image src="/download/mark-light.png" alt="" width={24} height={23} />
+                  <div>
+                    <p className="text-[13px] font-semibold tracking-[0.28em] leading-none">VCHUKI</p>
+                    <p className="mt-1 text-[8.5px] font-semibold tracking-[0.25em] text-[#E2BC4F]">ADMIN</p>
+                  </div>
                 </div>
-                <button onClick={() => setMobileMenuOpen(false)} className="h-8 w-8 flex items-center justify-center border border-border text-muted-foreground">
+                <button onClick={() => setMobileMenuOpen(false)} aria-label="Close menu" className="h-8 w-8 flex items-center justify-center rounded-md border border-white/20 text-white/70">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -178,16 +193,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <GroupedNav pathname={pathname} size="mobile" onNavigate={() => setMobileMenuOpen(false)} />
               </nav>
 
-              <div className="p-3 border-t border-border">
+              <div className="p-3 border-t border-white/10">
                 <div className="flex items-center gap-2 px-2 py-1.5">
-                  <div className="h-7 w-7 rounded-full bg-[#c4956a]/10 flex items-center justify-center text-[10px] font-bold text-[#c4956a]">
+                  <div className="h-7 w-7 rounded-full bg-[#E2BC4F] flex items-center justify-center text-[11px] font-bold text-[#1A1608]">
                     {session?.user?.name?.charAt(0) || "A"}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium truncate text-foreground">{session?.user?.name}</p>
-                    <p className="text-[10px] text-muted-foreground truncate">{session?.user?.email}</p>
+                    <p className="text-xs font-medium truncate text-white">{session?.user?.name}</p>
+                    <p className="text-[10px] text-white/50 truncate">{session?.user?.email}</p>
                   </div>
-                  <button onClick={() => signOut({ callbackUrl: "/" })} className="text-muted-foreground hover:text-foreground transition-colors">
+                  <button onClick={() => signOut({ callbackUrl: "/" })} aria-label="Sign out" className="text-white/50 hover:text-white transition-colors">
                     <LogOut className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -198,7 +213,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-56 pt-12 md:pt-0 pb-16 md:pb-0">
+      <main className="min-w-0 flex-1 md:ml-56 pt-12 md:pt-0 pb-16 md:pb-0">
         <div className="p-4 md:p-6 max-w-7xl">{children}</div>
       </main>
 
@@ -208,7 +223,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {nav.slice(0, 4).map((item) => {
             const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href))
             return (
-              <Link key={item.href} href={item.href} className={`flex flex-col items-center justify-center gap-0.5 ${active ? "text-[#c4956a]" : "text-muted-foreground"}`}>
+              <Link key={item.href} href={item.href} className={`relative flex flex-col items-center justify-center gap-0.5 ${active ? "text-[#262C66] font-semibold before:absolute before:inset-x-3 before:top-0 before:h-0.5 before:bg-[#262C66]" : "text-muted-foreground"}`}>
                 <item.icon className="h-4 w-4" strokeWidth={1.5} />
                 <span className="text-[8px] font-medium">{item.label}</span>
               </Link>

@@ -117,7 +117,7 @@ export default function AdminComboOffersPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold tracking-tight flex items-center gap-2">
-            <Zap className="h-5 w-5 text-[#c4956a]" /> Combo Offers
+            <Zap className="h-5 w-5 text-[#262C66]" /> Combo Offers
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             {offers.filter((o) => o.isActive).length} active offers
@@ -175,8 +175,8 @@ export default function AdminComboOffersPage() {
                     onClick={() => toggleCategory(cat.value)}
                     className={`px-2.5 py-1 text-[10px] border transition-all ${
                       selectedCats.includes(cat.value)
-                        ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a] font-medium"
-                        : "border-border text-muted-foreground hover:border-[#c4956a]/30"
+                        ? "border-[#262C66] bg-[#262C66]/10 text-[#262C66] font-medium"
+                        : "border-border text-muted-foreground hover:border-[#262C66]/30"
                     }`}
                   >
                     {cat.label}
@@ -185,7 +185,7 @@ export default function AdminComboOffersPage() {
               </div>
             </div>
             <div>
-              <label className="text-[11px] text-muted-foreground">Valid Until (date &amp; time — the app's countdown ends here)</label>
+              <label className="text-[11px] text-muted-foreground">Valid Until (date &amp; time — the app&apos;s countdown ends here)</label>
               <Input name="validTo" type="datetime-local" required className="h-8 text-xs mt-1" />
             </div>
             <div className="flex items-end">
@@ -215,14 +215,14 @@ export default function AdminComboOffersPage() {
               <div
                 key={offer._id}
                 className={`p-4 border transition-all ${
-                  offer.isActive ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border opacity-60"
+                  offer.isActive ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border opacity-60"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <h3 className="text-sm font-medium text-foreground">{offer.title}</h3>
-                      <span className="text-[10px] px-1.5 py-0.5 bg-[#c4956a]/10 text-[#c4956a] font-bold">
+                      <span className="text-[10px] px-1.5 py-0.5 bg-[#262C66]/10 text-[#262C66] font-bold">
                         {offer.discount}% OFF
                       </span>
                       {!offer.isActive && (
@@ -265,7 +265,7 @@ export default function AdminComboOffersPage() {
                       title={offer.isActive ? "Pause" : "Activate"}
                     >
                       {offer.isActive ? (
-                        <ToggleRight className="h-5 w-5 text-[#c4956a]" />
+                        <ToggleRight className="h-5 w-5 text-[#262C66]" />
                       ) : (
                         <ToggleLeft className="h-5 w-5" />
                       )}

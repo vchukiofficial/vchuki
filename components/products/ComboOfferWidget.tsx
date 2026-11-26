@@ -35,7 +35,7 @@ export function ComboOfferWidget({ category, productName }: Props) {
   if (offers.length === 0) return null
 
   return (
-    <div className="border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 to-[#c4956a]/5 p-3 space-y-2">
+    <div className="border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 to-[#262C66]/5 p-3 space-y-2">
       <div className="flex items-center gap-1.5">
         <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center">
           <Zap className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
@@ -62,11 +62,11 @@ function OfferRow({ offer }: { offer: ComboOffer }) {
 
   return (
     <div className="flex items-start gap-2 py-2 border-b border-border/50 last:border-0">
-      <div className="mt-0.5 h-4 w-4 rounded bg-[#c4956a]/10 flex items-center justify-center flex-shrink-0">
+      <div className="mt-0.5 h-4 w-4 rounded bg-[#262C66]/10 flex items-center justify-center flex-shrink-0">
         {offer.conditions.minQty >= 3 ? (
-          <Gift className="h-2.5 w-2.5 text-[#c4956a]" />
+          <Gift className="h-2.5 w-2.5 text-[#262C66]" />
         ) : (
-          <Percent className="h-2.5 w-2.5 text-[#c4956a]" />
+          <Percent className="h-2.5 w-2.5 text-[#262C66]" />
         )}
       </div>
       <div className="flex-1 min-w-0">

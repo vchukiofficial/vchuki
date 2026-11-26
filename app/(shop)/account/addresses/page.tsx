@@ -86,7 +86,7 @@ export default function AddressesPage() {
               <div className="flex items-center gap-2">
                 <p className="font-medium">{addr.name}</p>
                 {addr.isDefault && (
-                  <span className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium border border-[#c4956a]/30 px-1.5 py-0.5">Default</span>
+                  <span className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium border border-[#262C66]/30 px-1.5 py-0.5">Default</span>
                 )}
               </div>
               <p className="text-muted-foreground">{addr.street}, {addr.city}, {addr.state} - {addr.zip}</p>
@@ -94,7 +94,7 @@ export default function AddressesPage() {
               {!addr.isDefault && (
                 <button
                   onClick={() => addr._id && handleSetDefault(addr._id)}
-                  className="mt-1 flex items-center gap-1 text-xs text-[#c4956a] hover:underline"
+                  className="mt-1 flex items-center gap-1 text-xs text-[#262C66] hover:underline"
                 >
                   <Star className="h-3 w-3" /> Set as default
                 </button>

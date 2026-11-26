@@ -78,14 +78,14 @@ export default async function BlogPage({ searchParams }: { searchParams?: { cate
 
       {/* Hero */}
       <section className="relative py-14 md:py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-[#2a1f14]" />
+        <div className="absolute inset-0 bg-[#262C66]" />
         <div className="absolute inset-0 heritage-pattern opacity-20" />
         <div className="container relative z-10 text-center px-5">
-          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-[#c4956a] font-medium mb-3">The Journal</p>
-          <h1 className="text-2xl md:text-4xl font-light text-[#f5e6d3] tracking-tight">
-            Style, Fabric & <span className="font-semibold text-[#c4956a]">Heritage</span>
+          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-[#E2BC4F] font-medium mb-3">The Journal</p>
+          <h1 className="text-2xl md:text-4xl font-light text-[#FFFFFF] tracking-tight">
+            Style, Fabric & <span className="font-semibold text-[#E2BC4F]">Heritage</span>
           </h1>
-          <p className="text-xs md:text-sm text-[#f5e6d3]/50 mt-3 max-w-md mx-auto">
+          <p className="text-xs md:text-sm text-[#FFFFFF]/50 mt-3 max-w-md mx-auto">
             Expert guides on linen shirts, styling tips, and the craft behind VCHUKI — India&apos;s premium menswear brand.
           </p>
         </div>
@@ -104,7 +104,7 @@ export default async function BlogPage({ searchParams }: { searchParams?: { cate
           <div className="flex flex-wrap gap-2 mb-8">
             <Link
               href="/blog"
-              className={`text-[10px] uppercase tracking-wider font-medium px-3 py-1.5 border transition-colors ${!activeCategory ? "border-[#c4956a] text-[#c4956a] bg-[#c4956a]/10" : "border-border text-muted-foreground hover:border-[#c4956a]/30"}`}
+              className={`text-[10px] uppercase tracking-wider font-medium px-3 py-1.5 border transition-colors ${!activeCategory ? "border-[#262C66] text-[#262C66] bg-[#262C66]/10" : "border-border text-muted-foreground hover:border-[#262C66]/30"}`}
             >
               All
             </Link>
@@ -112,7 +112,7 @@ export default async function BlogPage({ searchParams }: { searchParams?: { cate
               <Link
                 key={cat}
                 href={`/blog?category=${encodeURIComponent(cat)}`}
-                className={`text-[10px] uppercase tracking-wider font-medium px-3 py-1.5 border transition-colors ${activeCategory === cat ? "border-[#c4956a] text-[#c4956a] bg-[#c4956a]/10" : "border-border text-muted-foreground hover:border-[#c4956a]/30"}`}
+                className={`text-[10px] uppercase tracking-wider font-medium px-3 py-1.5 border transition-colors ${activeCategory === cat ? "border-[#262C66] text-[#262C66] bg-[#262C66]/10" : "border-border text-muted-foreground hover:border-[#262C66]/30"}`}
               >
                 {cat}
               </Link>
@@ -126,7 +126,7 @@ export default async function BlogPage({ searchParams }: { searchParams?: { cate
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex gap-4 md:gap-5 p-5 md:p-6 border border-border hover:border-[#c4956a]/30 transition-all"
+              className="group flex gap-4 md:gap-5 p-5 md:p-6 border border-border hover:border-[#262C66]/30 transition-all"
             >
               {post.coverImage && (
                 <div className="relative hidden sm:block w-28 h-28 md:w-36 md:h-36 flex-shrink-0 overflow-hidden bg-card">
@@ -141,16 +141,16 @@ export default async function BlogPage({ searchParams }: { searchParams?: { cate
               )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 text-[10px] text-muted-foreground mb-2.5">
-                  <span className="px-2 py-0.5 bg-[#c4956a]/10 text-[#c4956a] font-medium uppercase tracking-wider">{post.category}</span>
+                  <span className="px-2 py-0.5 bg-[#262C66]/10 text-[#262C66] font-medium uppercase tracking-wider">{post.category}</span>
                   <span>{post.date}</span>
                   <span className="w-1 h-1 rounded-full bg-border" />
                   <span>{post.readTime} read</span>
                 </div>
-                <h2 className="text-base md:text-lg font-light tracking-tight text-foreground group-hover:text-[#c4956a] transition-colors leading-snug">
+                <h2 className="text-base md:text-lg font-light tracking-tight text-foreground group-hover:text-[#262C66] transition-colors leading-snug">
                   {post.title}
                 </h2>
                 <p className="text-sm text-muted-foreground mt-2 leading-relaxed line-clamp-2">{post.excerpt}</p>
-                <span className="inline-flex items-center gap-1 text-[10px] text-[#c4956a] font-medium mt-3 uppercase tracking-wider group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 text-[10px] text-[#262C66] font-medium mt-3 uppercase tracking-wider group-hover:gap-2 transition-all">
                   Read More <ArrowRight className="h-3 w-3" />
                 </span>
               </div>

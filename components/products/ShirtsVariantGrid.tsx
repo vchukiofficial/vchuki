@@ -88,8 +88,8 @@ function QuickAddVariant({ product, onSizeSelect }: { product: VariantProduct; o
                   outOfStock
                     ? "border-white/10 text-white/30 bg-black/20 cursor-not-allowed line-through"
                     : selectedSize === size
-                    ? "border-[#c4956a] bg-[#c4956a] text-white"
-                    : "border-white/40 text-white bg-black/30 backdrop-blur-sm hover:border-[#c4956a]/70"
+                    ? "border-[#262C66] bg-[#262C66] text-white"
+                    : "border-white/40 text-white bg-black/30 backdrop-blur-sm hover:border-[#262C66]/70"
                 }`}
               >
                 {size}
@@ -104,7 +104,7 @@ function QuickAddVariant({ product, onSizeSelect }: { product: VariantProduct; o
         className={`w-full py-2.5 text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-1.5 disabled:opacity-50 ${
           added
             ? "bg-emerald-600 text-white"
-            : "bg-[#2a1f14]/90 dark:bg-[#c4956a]/90 backdrop-blur-sm text-[#f5e6d3] dark:text-[#2a1f14] hover:bg-[#2a1f14] dark:hover:bg-[#c4956a]"
+            : "bg-[#262C66]/90 dark:bg-[#E2BC4F]/90 backdrop-blur-sm text-[#FFFFFF] dark:text-[#1A1608] hover:bg-[#262C66] dark:hover:bg-[#262C66]"
         }`}
       >
         {added ? <><Check className="h-3.5 w-3.5" /> Added to Bag</> : selectedSizeOutOfStock ? "Out of Stock" : <><ShoppingCart className="h-3.5 w-3.5" /> Add to Bag</>}
@@ -180,7 +180,7 @@ export function ShirtsVariantGrid({ products }: { products: VariantProduct[] }) 
         return (
           <div key={product._id} className="group">
             <Link href={productHref} className="block">
-              <div className="relative aspect-[3/4] bg-card overflow-hidden border border-border group-hover:border-[#c4956a]/30 transition-colors">
+              <div className="relative aspect-[3/4] bg-card overflow-hidden border border-border group-hover:border-[#262C66]/30 transition-colors">
                 {displayImage && (
                   <Image
                     src={displayImage}
@@ -204,10 +204,10 @@ export function ShirtsVariantGrid({ products }: { products: VariantProduct[] }) 
                 {/* Badges */}
                 <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
                   {product.tags?.includes("new-launch") && (
-                    <span className="text-[9px] uppercase tracking-[0.1em] bg-[#c4956a] text-white px-2 py-0.5 font-medium">New</span>
+                    <span className="text-[9px] uppercase tracking-[0.1em] bg-[#262C66] text-white px-2 py-0.5 font-medium">New</span>
                   )}
                   {product.tags?.includes("bestseller") && !product.tags?.includes("new-launch") && (
-                    <span className="text-[9px] uppercase tracking-[0.1em] bg-[#2a1f14] text-[#f5e6d3] px-2 py-0.5 font-medium">Bestseller</span>
+                    <span className="text-[9px] uppercase tracking-[0.1em] bg-[#262C66] text-[#FFFFFF] px-2 py-0.5 font-medium">Bestseller</span>
                   )}
                   {off >= 5 && (
                     <span className="text-[9px] uppercase tracking-[0.05em] bg-emerald-600 text-white px-2 py-0.5 font-semibold">{off}% Off</span>
@@ -299,7 +299,7 @@ export function ShirtsVariantGrid({ products }: { products: VariantProduct[] }) 
       {showLoginPrompt && (
         <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-foreground text-background px-4 py-3 text-xs font-medium shadow-xl animate-in fade-in slide-in-from-bottom-4 flex items-center gap-3">
           <Heart className="h-3.5 w-3.5" />
-          <span>Please <a href="/auth/login" className="underline text-[#c4956a]">sign in</a> to save items to wishlist</span>
+          <span>Please <a href="/auth/login" className="underline text-[#262C66]">sign in</a> to save items to wishlist</span>
         </div>
       )}
 

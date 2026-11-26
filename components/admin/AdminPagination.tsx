@@ -25,7 +25,7 @@ export function AdminPagination({ page, totalPages, total, perPage, onPageChange
         {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
           const p = totalPages <= 5 ? i + 1 : page <= 3 ? i + 1 : page >= totalPages - 2 ? totalPages - 4 + i : page - 2 + i
           return (
-            <button key={p} onClick={() => onPageChange(p)} className={`h-7 w-7 text-[10px] font-medium ${page === p ? "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14]" : "border border-border text-muted-foreground hover:text-foreground"}`}>
+            <button key={p} onClick={() => onPageChange(p)} className={`h-7 w-7 text-[10px] font-medium ${page === p ? "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608]" : "border border-border text-muted-foreground hover:text-foreground"}`}>
               {p}
             </button>
           )

@@ -112,7 +112,7 @@ export function Product360Viewer({ images, alt, className = "" }: ProductViewerP
             <button
               key={angle}
               onClick={() => setCurrentAngle(angle)}
-              className={`relative w-16 h-20 border overflow-hidden transition-colors ${currentAngle === angle ? "border-[#c4956a]" : "border-border hover:border-[#c4956a]/40"}`}
+              className={`relative w-16 h-20 border overflow-hidden transition-colors ${currentAngle === angle ? "border-[#262C66]" : "border-border hover:border-[#262C66]/40"}`}
             >
               <Image
                 src={images[angle]!}

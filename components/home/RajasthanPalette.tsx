@@ -25,8 +25,8 @@ const DEFAULT_SHADES: Omit<ShadeData, "image">[] = [
     mood: "Elegant. Timeless. Minimal.",
     story: "Inspired by warm sandstone palaces of Rajasthan",
     visual: "Golden desert sunlight, palace walls, warm beige atmosphere",
-    bg: "from-[#DCCEB8]/20 via-[#f5e6d3]/10 to-[#2a1f14]/5",
-    bgDark: "from-[#3d2e1a] via-[#2a1f14] to-[#1a1209]",
+    bg: "from-[#DCCEB8]/20 via-[#FFFFFF]/10 to-[#262C66]/5",
+    bgDark: "from-[#3d2e1a] via-[#262C66] to-[#0B0F2E]",
     accent: "#DCCEB8",
   },
   {
@@ -45,8 +45,8 @@ const DEFAULT_SHADES: Omit<ShadeData, "image">[] = [
     mood: "Warm. Creative. Stylish.",
     story: "Inspired by Rajasthan's golden desert horizon",
     visual: "Golden dunes, sunset glow, rich earthy fashion tone",
-    bg: "from-[#D8BF62]/15 via-[#c4956a]/10 to-[#2a1f14]/5",
-    bgDark: "from-[#3d3010] via-[#2a1f14] to-[#1a1209]",
+    bg: "from-[#D8BF62]/15 via-[#262C66]/10 to-[#262C66]/5",
+    bgDark: "from-[#3d3010] via-[#262C66] to-[#0B0F2E]",
     accent: "#D8BF62",
   },
   {
@@ -107,7 +107,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
           transition={{ duration: 0.6 }}
           className="text-center mb-16 md:mb-24"
         >
-          <p className="text-[10px] uppercase tracking-[0.4em] text-[#c4956a] font-medium mb-3">Crafted In Shades Of Heritage</p>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-[#262C66] font-medium mb-3">Crafted In Shades Of Heritage</p>
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight text-foreground">
             The Rajasthan<br />
             <span className="italic font-serif">Palette</span>
@@ -152,11 +152,11 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
                 {/* Mood */}
                 <div className="space-y-3">
                   <div>
-                    <p className="text-[9px] uppercase tracking-[0.25em] text-[#c4956a] font-medium mb-1">Mood</p>
+                    <p className="text-[9px] uppercase tracking-[0.25em] text-[#262C66] font-medium mb-1">Mood</p>
                     <p className="text-sm text-foreground font-medium tracking-wide">{shade.mood}</p>
                   </div>
                   <div>
-                    <p className="text-[9px] uppercase tracking-[0.25em] text-[#c4956a] font-medium mb-1">Visual Feel</p>
+                    <p className="text-[9px] uppercase tracking-[0.25em] text-[#262C66] font-medium mb-1">Visual Feel</p>
                     <p className="text-xs text-muted-foreground leading-relaxed">{shade.visual}</p>
                   </div>
                 </div>
@@ -164,7 +164,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
                 {/* CTA */}
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium text-[#c4956a] border-b border-[#c4956a]/30 pb-0.5 hover:border-[#c4956a] transition-colors mt-2"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium text-[#262C66] border-b border-[#262C66]/30 pb-0.5 hover:border-[#262C66] transition-colors mt-2"
                 >
                   Shop This Shade <ArrowRight className="h-3 w-3" />
                 </Link>
@@ -184,8 +184,8 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
                     <motion.div
                       className={`w-10 h-10 md:w-12 md:h-12 border-2 transition-all duration-300 ${
                         active === i
-                          ? "border-[#c4956a] scale-110 shadow-lg"
-                          : "border-border hover:border-[#c4956a]/40 hover:scale-105"
+                          ? "border-[#262C66] scale-110 shadow-lg"
+                          : "border-border hover:border-[#262C66]/40 hover:scale-105"
                       }`}
                       style={{ backgroundColor: s.hex }}
                       whileHover={{ y: -2 }}
@@ -195,7 +195,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
                     {active === i && (
                       <motion.div
                         layoutId="activeIndicator"
-                        className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#c4956a]"
+                        className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#262C66]"
                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                       />
                     )}
@@ -218,10 +218,10 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
             />
 
             {/* Corner frames */}
-            <div className="absolute top-0 left-0 w-12 h-12 border-t border-l border-[#c4956a]/30" />
-            <div className="absolute top-0 right-0 w-12 h-12 border-t border-r border-[#c4956a]/30" />
-            <div className="absolute bottom-0 left-0 w-12 h-12 border-b border-l border-[#c4956a]/30" />
-            <div className="absolute bottom-0 right-0 w-12 h-12 border-b border-r border-[#c4956a]/30" />
+            <div className="absolute top-0 left-0 w-12 h-12 border-t border-l border-[#262C66]/30" />
+            <div className="absolute top-0 right-0 w-12 h-12 border-t border-r border-[#262C66]/30" />
+            <div className="absolute bottom-0 left-0 w-12 h-12 border-b border-l border-[#262C66]/30" />
+            <div className="absolute bottom-0 right-0 w-12 h-12 border-b border-r border-[#262C66]/30" />
 
             {/* Product Image — full width, proper sizing */}
             <AnimatePresence mode="wait">
@@ -250,9 +250,9 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.4 }}
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-background/80 backdrop-blur-md border border-[#c4956a]/20"
+              className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-background/80 backdrop-blur-md border border-[#262C66]/20"
             >
-              <p className="text-[9px] uppercase tracking-[0.2em] text-[#c4956a] font-medium text-center">{shade.name}</p>
+              <p className="text-[9px] uppercase tracking-[0.2em] text-[#262C66] font-medium text-center">{shade.name}</p>
               <p className="text-[10px] text-muted-foreground text-center mt-0.5">Premium Linen Blend · ₹799</p>
             </motion.div>
           </div>
@@ -268,7 +268,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
         >
           <div className="flex items-center justify-between mb-6">
             <p className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground font-medium">All Shades</p>
-            <Link href="/shop" className="text-[10px] uppercase tracking-[0.15em] text-[#c4956a] font-medium hover:underline">
+            <Link href="/shop" className="text-[10px] uppercase tracking-[0.15em] text-[#262C66] font-medium hover:underline">
               View Collection
             </Link>
           </div>
@@ -278,7 +278,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
                 key={s.name}
                 onClick={() => setActive(i)}
                 className={`group relative aspect-[3/4] overflow-hidden border transition-all duration-300 ${
-                  active === i ? "border-[#c4956a] shadow-lg" : "border-border hover:border-[#c4956a]/30"
+                  active === i ? "border-[#262C66] shadow-lg" : "border-border hover:border-[#262C66]/30"
                 }`}
               >
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
@@ -299,7 +299,7 @@ export function RajasthanPalette({ colorImages = {} }: Props) {
                 {active === i && (
                   <motion.div
                     layoutId="activeBorder"
-                    className="absolute inset-0 border-2 border-[#c4956a]"
+                    className="absolute inset-0 border-2 border-[#262C66]"
                     transition={{ type: "spring", stiffness: 200, damping: 25 }}
                   />
                 )}

@@ -147,10 +147,10 @@ export default function AdminDeliveryPage() {
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
-          <button onClick={fetchOrders} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={fetchOrders} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <RefreshCw className="h-3 w-3" /> Refresh
           </button>
         </div>
@@ -169,8 +169,8 @@ export default function AdminDeliveryPage() {
       <div className="p-4 border border-border bg-card">
         <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-2">Pincode Serviceability Check</p>
         <div className="flex gap-2">
-          <input type="text" value={pincodeCheck} onChange={(e) => setPincodeCheck(e.target.value)} placeholder="Enter 6-digit pincode" maxLength={6} className="px-3 py-2 border border-border bg-background text-xs w-40 focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
-          <button onClick={checkPincode} className="px-3 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider">Check</button>
+          <input type="text" value={pincodeCheck} onChange={(e) => setPincodeCheck(e.target.value)} placeholder="Enter 6-digit pincode" maxLength={6} className="px-3 py-2 border border-border bg-background text-xs w-40 focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+          <button onClick={checkPincode} className="px-3 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider">Check</button>
         </div>
         {pincodeResult && <p className={`text-xs mt-2 ${pincodeResult.startsWith("✓") ? "text-emerald-600" : "text-red-500"}`}>{pincodeResult}</p>}
       </div>
@@ -178,7 +178,7 @@ export default function AdminDeliveryPage() {
       {/* Filter Tabs */}
       <div className="flex gap-0.5 overflow-x-auto no-scrollbar border-b">
         {["all", "pending", "confirmed", "packaging", "dispatched", "shipped", "out_for_delivery", "delivered", "cancelled"].map(s => (
-          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2 text-[10px] capitalize border-b-2 transition-colors font-medium whitespace-nowrap ${filter === s ? "border-[#c4956a] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2 text-[10px] capitalize border-b-2 transition-colors font-medium whitespace-nowrap ${filter === s ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
             {s.replace("_", " ")}
           </button>
         ))}
@@ -187,7 +187,7 @@ export default function AdminDeliveryPage() {
       {/* Select All */}
       {filtered.length > 0 && (
         <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
-          <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#c4956a]" />
+          <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#262C66]" />
           Select All ({filtered.length})
         </label>
       )}
@@ -204,10 +204,10 @@ export default function AdminDeliveryPage() {
           const awb = order.awb
 
           return (
-            <div key={order._id} className={`p-4 border bg-card transition-colors ${selected.has(order._id) ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border hover:border-[#c4956a]/20"}`}>
+            <div key={order._id} className={`p-4 border bg-card transition-colors ${selected.has(order._id) ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border hover:border-[#262C66]/20"}`}>
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div className="flex items-start md:items-center gap-3">
-                  <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#c4956a] mt-0.5 md:mt-0" />
+                  <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#262C66] mt-0.5 md:mt-0" />
                   <Icon className={`h-4 w-4 ${config.color} mt-0.5 md:mt-0 flex-shrink-0`} />
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -230,7 +230,7 @@ export default function AdminDeliveryPage() {
                   <select
                     value={order.shippingStatus}
                     onChange={e => updateStatus(order._id, e.target.value)}
-                    className="text-[10px] bg-background border border-border px-2 py-1.5 focus:outline-none focus:border-[#c4956a]/50 text-foreground flex-1 md:flex-none"
+                    className="text-[10px] bg-background border border-border px-2 py-1.5 focus:outline-none focus:border-[#262C66]/50 text-foreground flex-1 md:flex-none"
                   >
                     {Object.entries(STATUS_CONFIG).map(([key, val]) => (
                       <option key={key} value={key}>{val.label}</option>

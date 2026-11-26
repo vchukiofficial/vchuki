@@ -94,7 +94,7 @@ export function DealPageEditor({ id, title, value, onSaved }: { id: string; titl
         <label className="block">
           <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Products to show first</span>
           <textarea className={`${input} mt-1 h-20 py-2`} value={slugs} onChange={(e) => setSlugs(e.target.value)} placeholder={"sand-linen-shirt\nolive-short-kurta"} />
-          <span className="mt-1 block text-[11px] text-muted-foreground">One product slug per line (from vchuki.com/product/&lt;slug&gt;). The rest of the offer's category follows.</span>
+          <span className="mt-1 block text-[11px] text-muted-foreground">One product slug per line (from vchuki.com/product/&lt;slug&gt;). The rest of the offer&apos;s category follows.</span>
         </label>
         <div className="flex items-center gap-3">
           <button onClick={save} disabled={busy !== ""} className="flex h-9 items-center gap-2 rounded-md bg-[#262C66] px-4 text-sm font-semibold text-white disabled:opacity-50">

@@ -16,7 +16,7 @@ export function buildProductCarouselHtml(products: CarouselProduct[]): string {
         <a href="https://vchuki.com/product/${p.slug}" style="text-decoration:none;">
           <img src="${p.image}" width="140" style="width:100%;max-width:140px;height:auto;display:block;border:1px solid #eee;" />
           <p style="font-size:11px;color:#333;margin:8px 0 2px;line-height:1.3;">${p.name}</p>
-          <p style="font-size:13px;font-weight:bold;color:#2a1f14;margin:0;">₹${p.price.toLocaleString("en-IN")}</p>
+          <p style="font-size:13px;font-weight:bold;color:#262C66;margin:0;">₹${p.price.toLocaleString("en-IN")}</p>
         </a>
       </td>`
     )
@@ -24,7 +24,7 @@ export function buildProductCarouselHtml(products: CarouselProduct[]): string {
 
   return `
     <div style="margin:24px 0;">
-      <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#c4956a;font-weight:bold;margin:0 0 12px;">Just For You</p>
+      <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#262C66;font-weight:bold;margin:0 0 12px;">Just For You</p>
       <table style="width:100%;border-collapse:collapse;"><tr>${cells}</tr></table>
     </div>`
 }

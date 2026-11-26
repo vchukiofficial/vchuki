@@ -32,15 +32,15 @@ export default function AboutPage() {
 
       {/* Hero */}
       <section className="relative py-16 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-[#2a1f14]" />
+        <div className="absolute inset-0 bg-[#262C66]" />
         <div className="absolute inset-0 heritage-pattern opacity-20" />
         <div className="container relative z-10 text-center px-5">
-          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-[#c4956a] font-medium mb-4">Our Story</p>
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-[#f5e6d3] tracking-tight leading-[1.1]">
+          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-[#E2BC4F] font-medium mb-4">Our Story</p>
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-[#FFFFFF] tracking-tight leading-[1.1]">
             Born in Jodhpur.<br />
-            <span className="font-semibold text-[#c4956a]">Crafted for You.</span>
+            <span className="font-semibold text-[#E2BC4F]">Crafted for You.</span>
           </h1>
-          <p className="text-sm md:text-base text-[#f5e6d3]/50 mt-4 md:mt-6 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm md:text-base text-[#FFFFFF]/50 mt-4 md:mt-6 max-w-lg mx-auto leading-relaxed">
             Every VCHUKI shirt carries the heritage of Rajasthan&apos;s finest textile traditions — reimagined for the modern man.
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function AboutPage() {
 
           {/* Mission */}
           <div>
-            <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-3">The Mission</p>
+            <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-3">The Mission</p>
             <h2 className="text-xl md:text-2xl font-light tracking-tight text-foreground leading-snug">
               Premium linen shirts at honest prices — no middlemen, no markups.
             </h2>
@@ -71,7 +71,7 @@ export default function AboutPage() {
               answer engines an authoritative, on-site explanation of the brand name, distinct
               from unrelated similarly-spelled terms. */}
           <div id="why-vchuki">
-            <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-3">The Name</p>
+            <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-3">The Name</p>
             <h2 className="text-xl md:text-2xl font-light tracking-tight text-foreground leading-snug">
               Why we&apos;re called VCHUKI
             </h2>
@@ -93,7 +93,7 @@ export default function AboutPage() {
               { icon: Wind, label: "Breathable", sub: "All-day comfort" },
             ].map((item) => (
               <div key={item.label} className="text-center">
-                <item.icon className="h-5 w-5 text-[#c4956a] mx-auto" />
+                <item.icon className="h-5 w-5 text-[#262C66] mx-auto" />
                 <p className="text-[11px] font-semibold text-foreground mt-2 tracking-wide">{item.label}</p>
                 <p className="text-[10px] text-muted-foreground mt-0.5">{item.sub}</p>
               </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
 
           {/* Quality */}
           <div>
-            <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-3">Craftsmanship</p>
+            <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-3">Craftsmanship</p>
             <h2 className="text-xl md:text-2xl font-light tracking-tight text-foreground leading-snug">
               47 quality checks. Zero shortcuts.
             </h2>
@@ -118,8 +118,8 @@ export default function AboutPage() {
                 "Individual quality inspection before packaging",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm md:text-[15px] text-muted-foreground leading-relaxed">
-                  <span className="w-5 h-5 flex-shrink-0 border border-[#c4956a]/30 flex items-center justify-center mt-0.5">
-                    <span className="text-[9px] text-[#c4956a] font-medium">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="w-5 h-5 flex-shrink-0 border border-[#262C66]/30 flex items-center justify-center mt-0.5">
+                    <span className="text-[9px] text-[#262C66] font-medium">{String(i + 1).padStart(2, "0")}</span>
                   </span>
                   {item}
                 </li>
@@ -129,7 +129,7 @@ export default function AboutPage() {
 
           {/* Stats */}
           <div>
-            <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-3">By the Numbers</p>
+            <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-3">By the Numbers</p>
             <h2 className="text-xl md:text-2xl font-light tracking-tight text-foreground leading-snug mb-6">
               What sets us apart
             </h2>
@@ -142,8 +142,8 @@ export default function AboutPage() {
                 { stat: "Jodhpur", label: "Handcrafted" },
                 { stat: "COD", label: "Available" },
               ].map((item) => (
-                <div key={item.label} className="p-4 border border-border text-center hover:border-[#c4956a]/30 transition-colors">
-                  <p className="text-lg md:text-xl font-light text-[#c4956a]">{item.stat}</p>
+                <div key={item.label} className="p-4 border border-border text-center hover:border-[#262C66]/30 transition-colors">
+                  <p className="text-lg md:text-xl font-light text-[#262C66]">{item.stat}</p>
                   <p className="text-[10px] text-muted-foreground mt-1 uppercase tracking-wider">{item.label}</p>
                 </div>
               ))}
@@ -152,7 +152,7 @@ export default function AboutPage() {
 
           {/* Sustainability */}
           <div>
-            <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-3">Responsibility</p>
+            <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-3">Responsibility</p>
             <h2 className="text-xl md:text-2xl font-light tracking-tight text-foreground leading-snug">
               Premium fashion meets responsibility.
             </h2>
@@ -163,7 +163,7 @@ export default function AboutPage() {
 
           {/* Company Info */}
           <div className="border-t border-border pt-10">
-            <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-4">Company Information</p>
+            <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-4">Company Information</p>
             <div className="p-5 md:p-6 border border-border bg-card/50 space-y-2 text-sm text-muted-foreground">
               <p><span className="text-foreground font-medium">Registered Name:</span> {BUSINESS.legalName}</p>
               <p><span className="text-foreground font-medium">Address:</span> {BUSINESS.fullAddress}</p>
@@ -176,7 +176,7 @@ export default function AboutPage() {
           <div className="text-center pt-4">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
             >
               Shop the Collection <ArrowRight className="h-3.5 w-3.5" />
             </Link>

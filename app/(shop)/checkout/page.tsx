@@ -155,12 +155,12 @@ export default function CheckoutPage() {
   if (items.length === 0 && step !== "confirmation") {
     return (
       <div className="container py-20 text-center max-w-md mx-auto">
-        <div className="w-16 h-16 mx-auto mb-4 border border-[#c4956a]/20 rounded-full flex items-center justify-center">
-          <ShoppingBag className="h-7 w-7 text-[#c4956a]/40" />
+        <div className="w-16 h-16 mx-auto mb-4 border border-[#262C66]/20 rounded-full flex items-center justify-center">
+          <ShoppingBag className="h-7 w-7 text-[#262C66]/40" />
         </div>
         <h1 className="text-xl font-medium text-foreground mb-2">Your bag is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add some premium shirts to get started</p>
-        <Link href="/shop" className="inline-flex px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+        <Link href="/shop" className="inline-flex px-6 py-3 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
           Shop Collection
         </Link>
       </div>
@@ -282,8 +282,8 @@ export default function CheckoutPage() {
 
           {/* UPI Payment */}
           {paymentMethod === "upi" && orderId && (
-            <div className="p-4 border border-[#c4956a]/30 bg-[#c4956a]/5 space-y-3">
-              <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium">Complete Your Payment</p>
+            <div className="p-4 border border-[#262C66]/30 bg-[#262C66]/5 space-y-3">
+              <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium">Complete Your Payment</p>
               <p className="text-xs text-muted-foreground">Scan the QR code with any UPI app, or tap the button below on your phone.</p>
               <div className="flex justify-center">
                 <img
@@ -296,7 +296,7 @@ export default function CheckoutPage() {
               </div>
               <a
                 href={`upi://pay?pa=${encodeURIComponent(process.env.NEXT_PUBLIC_UPI_ID || "")}&pn=${encodeURIComponent(process.env.NEXT_PUBLIC_UPI_PAYEE_NAME || "VCHUKI")}&am=${confirmedTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(`VCHUKI Order ${orderId.slice(-8).toUpperCase()}`)}`}
-                className="flex items-center justify-center gap-2 w-full py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
+                className="flex items-center justify-center gap-2 w-full py-3 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
               >
                 <Smartphone className="h-3.5 w-3.5" /> Pay ₹{confirmedTotal.toLocaleString()} via UPI App
               </a>
@@ -306,7 +306,7 @@ export default function CheckoutPage() {
 
           {/* What happens next */}
           <div className="space-y-3">
-            <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium">What happens next</p>
+            <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium">What happens next</p>
             <div className="space-y-2.5">
               <div className="flex items-start gap-3">
                 <div className={`h-6 w-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${paymentMethod === "upi" ? "bg-amber-500/10" : "bg-emerald-500/10"}`}>
@@ -318,8 +318,8 @@ export default function CheckoutPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className={`h-6 w-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${paymentMethod === "upi" ? "bg-muted" : "bg-[#c4956a]/10"}`}>
-                  <Package className={`h-3 w-3 ${paymentMethod === "upi" ? "text-muted-foreground" : "text-[#c4956a]"}`} />
+                <div className={`h-6 w-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${paymentMethod === "upi" ? "bg-muted" : "bg-[#262C66]/10"}`}>
+                  <Package className={`h-3 w-3 ${paymentMethod === "upi" ? "text-muted-foreground" : "text-[#262C66]"}`} />
                 </div>
                 <div>
                   <p className="text-xs font-medium text-foreground">Packaging</p>
@@ -356,7 +356,7 @@ export default function CheckoutPage() {
 
           {/* Estimated delivery */}
           <div className="pt-3 border-t border-border flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5 text-[#c4956a]" />
+            <Clock className="h-3.5 w-3.5 text-[#262C66]" />
             <p className="text-xs text-foreground">Estimated delivery: <span className="font-medium">{new Date(Date.now() + 5 * 86400000).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span></p>
           </div>
         </div>
@@ -364,7 +364,7 @@ export default function CheckoutPage() {
         {/* Actions */}
         <div className="mt-6 flex flex-col gap-3">
           {session && (
-            <Link href="/account/orders" className="block w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-center text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+            <Link href="/account/orders" className="block w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-center text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
               Track Order
             </Link>
           )}
@@ -375,7 +375,7 @@ export default function CheckoutPage() {
 
         {/* Need help */}
         <p className="text-center text-[10px] text-muted-foreground mt-6">
-          Need help? <a href="https://wa.me/919252891189" target="_blank" rel="noopener noreferrer" className="text-[#c4956a] hover:underline">Chat with us on WhatsApp</a>
+          Need help? <a href="https://wa.me/919252891189" target="_blank" rel="noopener noreferrer" className="text-[#262C66] hover:underline">Chat with us on WhatsApp</a>
         </p>
       </div>
     )
@@ -386,16 +386,16 @@ export default function CheckoutPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <Link href="/cart" className="h-8 w-8 border border-border rounded-full flex items-center justify-center hover:border-[#c4956a]/30 transition-colors">
+          <Link href="/cart" className="h-8 w-8 border border-border rounded-full flex items-center justify-center hover:border-[#262C66]/30 transition-colors">
             <ArrowLeft className="h-3.5 w-3.5" />
           </Link>
           <h1 className="text-lg md:text-xl font-medium text-foreground">Checkout</h1>
         </div>
         {/* Step indicator */}
         <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider">
-          <span className={step === "details" ? "text-[#c4956a] font-medium" : "text-muted-foreground"}>Details</span>
+          <span className={step === "details" ? "text-[#262C66] font-medium" : "text-muted-foreground"}>Details</span>
           <span className="text-muted-foreground/30">→</span>
-          <span className={step === "payment" ? "text-[#c4956a] font-medium" : "text-muted-foreground"}>Payment</span>
+          <span className={step === "payment" ? "text-[#262C66] font-medium" : "text-muted-foreground"}>Payment</span>
         </div>
       </div>
 
@@ -407,7 +407,7 @@ export default function CheckoutPage() {
               {/* Contact Info */}
               <div>
                 <h2 className="text-sm font-medium text-foreground mb-4 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#c4956a]/10 text-[#c4956a] text-[10px] font-bold flex items-center justify-center">1</span>
+                  <span className="w-5 h-5 rounded-full bg-[#262C66]/10 text-[#262C66] text-[10px] font-bold flex items-center justify-center">1</span>
                   Contact Information
                 </h2>
                 {session ? (
@@ -424,7 +424,7 @@ export default function CheckoutPage() {
                         onChange={(e) => updateForm("email", e.target.value)}
                         required
                         placeholder="you@example.com"
-                        className="w-full mt-1 px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#c4956a]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
+                        className="w-full mt-1 px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#262C66]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
                       />
                     </div>
                     <div className="md:col-span-2">
@@ -439,7 +439,7 @@ export default function CheckoutPage() {
                           pattern="[0-9]{10}"
                           maxLength={10}
                           placeholder="9252891189"
-                          className="w-full px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#c4956a]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
+                          className="w-full px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#262C66]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
                         />
                       </div>
                     </div>
@@ -458,7 +458,7 @@ export default function CheckoutPage() {
                         pattern="[0-9]{10}"
                         maxLength={10}
                         placeholder="9252891189"
-                        className="w-full px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#c4956a]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
+                        className="w-full px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#262C66]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
                       />
                     </div>
                   </div>
@@ -468,7 +468,7 @@ export default function CheckoutPage() {
               {/* Shipping Address */}
               <div>
                 <h2 className="text-sm font-medium text-foreground mb-4 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#c4956a]/10 text-[#c4956a] text-[10px] font-bold flex items-center justify-center">2</span>
+                  <span className="w-5 h-5 rounded-full bg-[#262C66]/10 text-[#262C66] text-[10px] font-bold flex items-center justify-center">2</span>
                   Shipping Address
                 </h2>
 
@@ -478,7 +478,7 @@ export default function CheckoutPage() {
                       <label
                         key={addr._id}
                         className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
-                          selectedAddressId === addr._id ? "border-[#c4956a] bg-[#c4956a]/5" : "border-border hover:border-[#c4956a]/30"
+                          selectedAddressId === addr._id ? "border-[#262C66] bg-[#262C66]/5" : "border-border hover:border-[#262C66]/30"
                         }`}
                       >
                         <input
@@ -486,13 +486,13 @@ export default function CheckoutPage() {
                           name="savedAddress"
                           checked={selectedAddressId === addr._id}
                           onChange={() => selectSavedAddress(addr)}
-                          className="mt-1 accent-[#c4956a]"
+                          className="mt-1 accent-[#262C66]"
                         />
                         <div className="text-sm flex-1">
                           <div className="flex items-center gap-2">
                             <span className="font-medium text-foreground">{addr.name}</span>
                             {addr.isDefault && (
-                              <span className="text-[9px] uppercase tracking-wider text-[#c4956a] font-medium border border-[#c4956a]/30 px-1.5 py-0.5">Default</span>
+                              <span className="text-[9px] uppercase tracking-wider text-[#262C66] font-medium border border-[#262C66]/30 px-1.5 py-0.5">Default</span>
                             )}
                           </div>
                           <p className="text-muted-foreground text-xs mt-0.5">{addr.street}, {addr.city}, {addr.state} - {addr.zip}</p>
@@ -502,7 +502,7 @@ export default function CheckoutPage() {
                     <button
                       type="button"
                       onClick={() => { setShowNewAddressForm(true); setSelectedAddressId("") }}
-                      className="text-xs text-[#c4956a] font-medium hover:underline"
+                      className="text-xs text-[#262C66] font-medium hover:underline"
                     >
                       + Add a new address
                     </button>
@@ -525,7 +525,7 @@ export default function CheckoutPage() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
+                className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
               >
                 Continue to Payment
               </button>
@@ -542,7 +542,7 @@ export default function CheckoutPage() {
                     <p className="text-sm font-medium text-foreground mt-0.5">{form.name}</p>
                     <p className="text-xs text-muted-foreground">{form.street}, {form.city}, {form.state} - {form.zip}</p>
                   </div>
-                  <button onClick={() => setStep("details")} className="text-[10px] text-[#c4956a] uppercase tracking-wider font-medium hover:underline">
+                  <button onClick={() => setStep("details")} className="text-[10px] text-[#262C66] uppercase tracking-wider font-medium hover:underline">
                     Edit
                   </button>
                 </div>
@@ -551,12 +551,12 @@ export default function CheckoutPage() {
               {/* Payment Methods */}
               <div>
                 <h2 className="text-sm font-medium text-foreground mb-4 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#c4956a]/10 text-[#c4956a] text-[10px] font-bold flex items-center justify-center">3</span>
+                  <span className="w-5 h-5 rounded-full bg-[#262C66]/10 text-[#262C66] text-[10px] font-bold flex items-center justify-center">3</span>
                   Payment Method
                 </h2>
                 <div className="space-y-2">
-                  <label className={`flex items-center gap-3 p-4 border cursor-pointer transition-all ${paymentMethod === "upi" ? "border-[#c4956a] bg-[#c4956a]/5" : "border-border hover:border-[#c4956a]/30"}`}>
-                    <input type="radio" name="payment" checked={paymentMethod === "upi"} onChange={() => setPaymentMethod("upi")} className="accent-[#c4956a]" />
+                  <label className={`flex items-center gap-3 p-4 border cursor-pointer transition-all ${paymentMethod === "upi" ? "border-[#262C66] bg-[#262C66]/5" : "border-border hover:border-[#262C66]/30"}`}>
+                    <input type="radio" name="payment" checked={paymentMethod === "upi"} onChange={() => setPaymentMethod("upi")} className="accent-[#262C66]" />
                     <Smartphone className="h-4 w-4 text-muted-foreground" />
                     <div className="flex-1">
                       <span className="text-sm font-medium text-foreground">UPI / Google Pay</span>
@@ -565,8 +565,8 @@ export default function CheckoutPage() {
                     </div>
                     <span className="text-sm font-semibold text-foreground">₹{(subtotal - totalDiscount + shipping).toLocaleString()}</span>
                   </label>
-                  <label className={`flex items-center gap-3 p-4 border cursor-pointer transition-all ${paymentMethod === "cod" ? "border-[#c4956a] bg-[#c4956a]/5" : "border-border hover:border-[#c4956a]/30"}`}>
-                    <input type="radio" name="payment" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} className="accent-[#c4956a]" />
+                  <label className={`flex items-center gap-3 p-4 border cursor-pointer transition-all ${paymentMethod === "cod" ? "border-[#262C66] bg-[#262C66]/5" : "border-border hover:border-[#262C66]/30"}`}>
+                    <input type="radio" name="payment" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} className="accent-[#262C66]" />
                     <Banknote className="h-4 w-4 text-muted-foreground" />
                     <div className="flex-1">
                       <span className="text-sm font-medium text-foreground">Cash on Delivery</span>
@@ -580,7 +580,7 @@ export default function CheckoutPage() {
               <button
                 onClick={handlePlaceOrder}
                 disabled={loading}
-                className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 {loading ? "Placing Order..." : `Place Order — ₹${total.toLocaleString()}`}
               </button>
@@ -613,7 +613,7 @@ export default function CheckoutPage() {
                 <div key={item._id + item.sku} className="flex gap-3">
                   <div className="relative h-16 w-12 bg-secondary overflow-hidden flex-shrink-0 border border-border">
                     <Image src={item.images?.[0] || "/placeholder.jpg"} alt={item.name} fill className="object-cover" sizes="48px" />
-                    <span className="absolute -top-0.5 -right-0.5 h-4 w-4 bg-[#c4956a] text-white text-[8px] font-bold flex items-center justify-center rounded-full">
+                    <span className="absolute -top-0.5 -right-0.5 h-4 w-4 bg-[#262C66] text-white text-[8px] font-bold flex items-center justify-center rounded-full">
                       {item.quantity}
                     </span>
                   </div>
@@ -639,14 +639,14 @@ export default function CheckoutPage() {
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                         onKeyDown={(e) => e.key === "Enter" && handleApplyCoupon()}
-                        className="w-full pl-9 pr-3 py-2.5 border border-border bg-background text-xs font-mono uppercase focus:outline-none focus:border-[#c4956a]/50 text-foreground placeholder:text-muted-foreground/50 placeholder:normal-case"
+                        className="w-full pl-9 pr-3 py-2.5 border border-border bg-background text-xs font-mono uppercase focus:outline-none focus:border-[#262C66]/50 text-foreground placeholder:text-muted-foreground/50 placeholder:normal-case"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={handleApplyCoupon}
                       disabled={!couponInput || applyingCoupon}
-                      className="px-4 py-2.5 border border-[#c4956a]/30 text-[10px] font-medium uppercase tracking-wider text-[#c4956a] hover:bg-[#c4956a]/5 disabled:opacity-40 transition-colors"
+                      className="px-4 py-2.5 border border-[#262C66]/30 text-[10px] font-medium uppercase tracking-wider text-[#262C66] hover:bg-[#262C66]/5 disabled:opacity-40 transition-colors"
                     >
                       {applyingCoupon ? "..." : "Apply"}
                     </button>
@@ -712,15 +712,15 @@ export default function CheckoutPage() {
           {/* Trust badges */}
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
             <div className="p-2 border border-border">
-              <Shield className="h-3.5 w-3.5 mx-auto text-[#c4956a]" />
+              <Shield className="h-3.5 w-3.5 mx-auto text-[#262C66]" />
               <p className="text-[9px] text-muted-foreground mt-1">Secure</p>
             </div>
             <div className="p-2 border border-border">
-              <Truck className="h-3.5 w-3.5 mx-auto text-[#c4956a]" />
+              <Truck className="h-3.5 w-3.5 mx-auto text-[#262C66]" />
               <p className="text-[9px] text-muted-foreground mt-1">{DELIVERY_DAYS} Days</p>
             </div>
             <div className="p-2 border border-border">
-              <Check className="h-3.5 w-3.5 mx-auto text-[#c4956a]" />
+              <Check className="h-3.5 w-3.5 mx-auto text-[#262C66]" />
               <p className="text-[9px] text-muted-foreground mt-1">Genuine</p>
             </div>
           </div>

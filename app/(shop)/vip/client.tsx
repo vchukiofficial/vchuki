@@ -47,7 +47,7 @@ export function EarlyAccessClient() {
           <Image src="/marko.png" alt="VCHUKI" width={36} height={36} className="dark:invert" />
           <div>
             <span className="text-sm font-bold tracking-[0.3em] block leading-none text-foreground">VCHUKI</span>
-            <span className="text-[7px] tracking-[0.15em] text-[#c4956a] block mt-0.5">PREMIUM MENSWEAR</span>
+            <span className="text-[7px] tracking-[0.15em] text-[#262C66] block mt-0.5">PREMIUM MENSWEAR</span>
           </div>
         </div>
       </header>
@@ -60,7 +60,7 @@ export function EarlyAccessClient() {
         >
           {/* Headline */}
           <h1 className="text-3xl md:text-4xl font-light tracking-tight text-foreground">
-            The Archive Debut — <span className="font-semibold text-[#c4956a]">Unique Styles</span>
+            The Archive Debut — <span className="font-semibold text-[#262C66]">Unique Styles</span>
           </h1>
 
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
@@ -88,10 +88,10 @@ export function EarlyAccessClient() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="p-6 border border-[#c4956a]/30 bg-[#c4956a]/5 text-center"
+                className="p-6 border border-[#262C66]/30 bg-[#262C66]/5 text-center"
               >
-                <Check className="h-8 w-8 text-[#c4956a] mx-auto mb-3" />
-                <p className="text-sm text-[#c4956a] font-medium">{response?.message}</p>
+                <Check className="h-8 w-8 text-[#262C66] mx-auto mb-3" />
+                <p className="text-sm text-[#262C66] font-medium">{response?.message}</p>
                 {response?.position && (
                   <p className="text-[11px] text-muted-foreground mt-2">Your position: #{response.position}</p>
                 )}
@@ -112,18 +112,18 @@ export function EarlyAccessClient() {
                   placeholder="Enter your email address"
                   required
                   autoFocus
-                  className="w-full px-4 py-4 bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-[#c4956a] transition-colors"
+                  className="w-full px-4 py-4 bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-[#262C66] transition-colors"
                 />
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="WhatsApp number (optional, for order updates)"
-                  className="w-full px-4 py-4 bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-[#c4956a] transition-colors"
+                  className="w-full px-4 py-4 bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-[#262C66] transition-colors"
                 />
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-sm font-bold tracking-wider hover:opacity-90 transition-opacity"
+                  className="w-full py-4 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-sm font-bold tracking-wider hover:opacity-90 transition-opacity"
                 >
                   JOIN THE VIP CLUB
                 </button>
@@ -139,14 +139,14 @@ export function EarlyAccessClient() {
               transition={{ delay: 0.4 }}
               className="mt-8 space-y-2.5 text-left"
             >
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4956a] font-medium text-center mb-3">What VIP members get</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#262C66] font-medium text-center mb-3">What VIP members get</p>
               {[
                 "10% off your first order (first 100 only)",
                 "Early access to new drops and restocks",
                 "Free shipping on your first order",
               ].map((perk, i) => (
-                <div key={i} className="flex items-center gap-3 px-4 py-2.5 border border-[#c4956a]/10 bg-[#c4956a]/5">
-                  <Check className="h-3.5 w-3.5 text-[#c4956a] flex-shrink-0" />
+                <div key={i} className="flex items-center gap-3 px-4 py-2.5 border border-[#262C66]/10 bg-[#262C66]/5">
+                  <Check className="h-3.5 w-3.5 text-[#262C66] flex-shrink-0" />
                   <span className="text-[11px] text-muted-foreground">{perk}</span>
                 </div>
               ))}
@@ -161,7 +161,7 @@ export function EarlyAccessClient() {
               { icon: ClipboardCheck, label: "47 QC Checks" },
             ].map((item) => (
               <div key={item.label} className="flex flex-col items-center gap-1">
-                <item.icon className="h-4 w-4 text-[#c4956a]/60" />
+                <item.icon className="h-4 w-4 text-[#262C66]/60" />
                 <p className="text-[9px] uppercase tracking-wider text-muted-foreground">{item.label}</p>
               </div>
             ))}

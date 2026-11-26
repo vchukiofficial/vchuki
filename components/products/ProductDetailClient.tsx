@@ -190,16 +190,16 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                   <button
                     key={i}
                     onClick={() => setActiveImageIndex(i)}
-                    className={`w-1.5 h-1.5 rounded-full transition-all ${activeImageIndex === i ? "bg-[#c4956a] w-4" : "bg-white/50"}`}
+                    className={`w-1.5 h-1.5 rounded-full transition-all ${activeImageIndex === i ? "bg-[#262C66] w-4" : "bg-white/50"}`}
                   />
                 ))}
               </div>
             )}
-            <div className="absolute bottom-3 right-3 bg-[#2a1f14]/70 backdrop-blur-sm text-[#f5e6d3] text-[10px] px-2 py-1 hidden md:block">
+            <div className="absolute bottom-3 right-3 bg-[#262C66]/70 backdrop-blur-sm text-[#FFFFFF] text-[10px] px-2 py-1 hidden md:block">
               {activeImageIndex + 1} / {displayImages.length}
             </div>
-            <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-[#c4956a]/30" />
-            <div className="absolute bottom-3 left-3 w-5 h-5 border-b border-l border-[#c4956a]/30 hidden md:block" />
+            <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-[#262C66]/30" />
+            <div className="absolute bottom-3 left-3 w-5 h-5 border-b border-l border-[#262C66]/30 hidden md:block" />
           </div>
 
           {/* Thumbnails - hidden on mobile, vertical rail on the left on desktop */}
@@ -211,12 +211,12 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                   onClick={() => setActiveImageIndex(i)}
                   onMouseEnter={() => setActiveImageIndex(i)}
                   className={`relative h-20 w-20 flex-shrink-0 overflow-hidden border transition-all ${
-                    activeImageIndex === i ? "border-[#c4956a] ring-1 ring-[#c4956a]/30 scale-105" : "border-border opacity-60 hover:opacity-100"
+                    activeImageIndex === i ? "border-[#262C66] ring-1 ring-[#262C66]/30 scale-105" : "border-border opacity-60 hover:opacity-100"
                   }`}
                 >
                   {img.match(/\.(mp4|webm|mov)$/i) ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-muted">
-                      <span className="text-[10px] text-[#c4956a] font-bold">▶</span>
+                      <span className="text-[10px] text-[#262C66] font-bold">▶</span>
                     </div>
                   ) : (
                     <Image src={img} alt="" fill className="object-cover" sizes="80px" />
@@ -230,13 +230,13 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
         {/* Product Info */}
         <div className="space-y-5 md:sticky md:top-20 md:self-start">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4956a] font-medium">{categoryDef?.name ?? product.category}</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#262C66] font-medium">{categoryDef?.name ?? product.category}</p>
             <h1 className="text-xl md:text-2xl font-medium mt-1 tracking-tight text-foreground">{product.name}</h1>
             {reviews.length > 0 && (
               <div className="flex items-center gap-2 mt-2">
                 <div className="flex">
                   {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} className={`h-3.5 w-3.5 ${i < Math.round(avgRating) ? "fill-[#c4956a] text-[#c4956a]" : "text-muted-foreground/20"}`} />
+                    <Star key={i} className={`h-3.5 w-3.5 ${i < Math.round(avgRating) ? "fill-[#E2BC4F] text-[#262C66]" : "text-muted-foreground/20"}`} />
                   ))}
                 </div>
                 <span className="text-xs text-muted-foreground">({reviews.length} reviews)</span>
@@ -262,7 +262,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
           {(colors.length > 0 || siblingColors.length > 0) && (
             <div>
               <p className="text-xs font-medium mb-2.5 text-foreground">
-                Color: <span className="text-[#c4956a] font-normal">{selectedColor}</span>
+                Color: <span className="text-[#262C66] font-normal">{selectedColor}</span>
               </p>
               <div className="flex gap-2.5 flex-wrap">
                 {/* Current product's colors */}
@@ -271,12 +271,12 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                     key={color.name}
                     onClick={() => handleColorChange(color.name)}
                     className={`h-9 w-9 rounded-full transition-all relative ${
-                      selectedColor === color.name ? "ring-2 ring-[#c4956a] ring-offset-2 ring-offset-background scale-110" : "hover:scale-105"
+                      selectedColor === color.name ? "ring-2 ring-[#262C66] ring-offset-2 ring-offset-background scale-110" : "hover:scale-105"
                     }`}
                     style={{ backgroundColor: color.hex }}
                     title={color.name}
                   >
-                    {(color.hex === "#FFFFFF" || color.hex === "#F5E6D3" || color.hex === "#f5e6d3" || color.hex === "#F5F3EE") && (
+                    {(color.hex === "#FFFFFF" || color.hex === "#FFFFFF" || color.hex === "#FFFFFF" || color.hex === "#F5F3EE") && (
                       <span className="absolute inset-0 rounded-full border border-border" />
                     )}
                   </button>
@@ -286,7 +286,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                   <Link
                     key={sib.slug}
                     href={`/product/${sib.slug}?color=${encodeURIComponent(sib.name)}&size=${selectedSize}`}
-                    className="h-9 w-9 rounded-full transition-all relative hover:scale-105 border-2 border-border hover:border-[#c4956a]/50"
+                    className="h-9 w-9 rounded-full transition-all relative hover:scale-105 border-2 border-border hover:border-[#262C66]/50"
                     style={{ backgroundColor: sib.hex }}
                     title={sib.name}
                   >
@@ -306,7 +306,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                 <p className="text-xs font-medium text-foreground">
                   Size: <span className="text-muted-foreground font-normal">{selectedSize}</span>
                 </p>
-                <button onClick={() => setSizeGuideOpen(true)} className="text-[10px] text-[#c4956a] underline underline-offset-2">Size Guide</button>
+                <button onClick={() => setSizeGuideOpen(true)} className="text-[10px] text-[#262C66] underline underline-offset-2">Size Guide</button>
               </div>
               <div className="flex gap-2 flex-wrap">
                 {sizes.map((size) => {
@@ -322,9 +322,9 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                       title={!available ? "Out of stock" : lowStock ? `Only ${stock} left` : undefined}
                       className={`relative h-10 min-w-[3rem] px-3 border text-xs font-medium transition-all ${
                         selectedSize === size
-                          ? "border-[#c4956a] bg-[#c4956a] text-white"
+                          ? "border-[#262C66] bg-[#262C66] text-white"
                           : available
-                          ? "border-border text-foreground hover:border-[#c4956a]/50"
+                          ? "border-border text-foreground hover:border-[#262C66]/50"
                           : "border-border/30 text-muted-foreground/30 cursor-not-allowed line-through"
                       }`}
                     >
@@ -354,7 +354,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
               className={`flex-1 h-12 flex items-center justify-center gap-2 text-xs font-medium tracking-wider uppercase transition-all ${
                 added
                   ? "bg-emerald-600 text-white"
-                  : "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] hover:opacity-90"
+                  : "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] hover:opacity-90"
               } disabled:opacity-40 disabled:cursor-not-allowed`}
             >
               {added ? <><Check className="h-4 w-4" /> Added to Bag</> : <><ShoppingCart className="h-4 w-4" /> Add to Bag</>}
@@ -364,7 +364,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
               className={`h-12 w-12 border flex items-center justify-center transition-colors ${
                 wishlistItems.includes(product._id)
                   ? "border-red-500/50 bg-red-500/5"
-                  : "border-border hover:border-[#c4956a]/50"
+                  : "border-border hover:border-[#262C66]/50"
               }`}
             >
               <Heart className={`h-4 w-4 ${
@@ -391,7 +391,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
           {/* Delivery promise — dates computed on the client so server and browser agree */}
           {deliveryWindow && (
             <div className="flex items-start gap-2 px-3 py-2.5 border border-border bg-card/50 text-xs">
-              <Truck className="h-4 w-4 text-[#c4956a] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <Truck className="h-4 w-4 text-[#262C66] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
                 <p className="text-foreground">Get it by <span className="font-semibold">{deliveryWindow}</span></p>
                 <p className="text-[10px] text-muted-foreground mt-0.5">
@@ -404,17 +404,17 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
           {/* Trust Badges */}
           <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border">
             <div className="text-center">
-              <Truck className="h-4 w-4 mx-auto text-[#c4956a]" strokeWidth={1.5} />
+              <Truck className="h-4 w-4 mx-auto text-[#262C66]" strokeWidth={1.5} />
               <p className="text-[10px] text-foreground mt-1.5 font-medium">Free Shipping</p>
               <p className="text-[9px] text-muted-foreground">Above ₹1,599</p>
             </div>
             <div className="text-center">
-              <RotateCcw className="h-4 w-4 mx-auto text-[#c4956a]" strokeWidth={1.5} />
+              <RotateCcw className="h-4 w-4 mx-auto text-[#262C66]" strokeWidth={1.5} />
               <p className="text-[10px] text-foreground mt-1.5 font-medium">Easy Returns</p>
               <p className="text-[9px] text-muted-foreground">7 days · Original condition</p>
             </div>
             <div className="text-center">
-              <Shield className="h-4 w-4 mx-auto text-[#c4956a]" strokeWidth={1.5} />
+              <Shield className="h-4 w-4 mx-auto text-[#262C66]" strokeWidth={1.5} />
               <p className="text-[10px] text-foreground mt-1.5 font-medium">Secure Payment</p>
               <p className="text-[9px] text-muted-foreground">SSL Encrypted</p>
             </div>
@@ -458,11 +458,11 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
           <h2 className="text-lg font-medium mb-6 text-foreground">Customer Reviews ({reviews.length})</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {reviews.map((review: any) => (
-              <div key={review._id} className="p-4 border border-border hover:border-[#c4956a]/20 transition-colors">
+              <div key={review._id} className="p-4 border border-border hover:border-[#262C66]/20 transition-colors">
                 <div className="flex items-center gap-2">
                   <div className="flex">
                     {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} className={`h-3 w-3 ${i < review.rating ? "fill-[#c4956a] text-[#c4956a]" : "text-muted-foreground/20"}`} />
+                      <Star key={i} className={`h-3 w-3 ${i < review.rating ? "fill-[#E2BC4F] text-[#262C66]" : "text-muted-foreground/20"}`} />
                     ))}
                   </div>
                   <span className="text-xs font-medium text-foreground">{review.user?.name || "Customer"}</span>
@@ -498,7 +498,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
             disabled={!inStock || added}
             onClick={handleAddToCart}
             className={`px-6 py-3 text-xs font-medium tracking-wider uppercase disabled:opacity-40 transition-all ${
-              added ? "bg-emerald-600 text-white" : "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14]"
+              added ? "bg-emerald-600 text-white" : "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608]"
             }`}
           >
             {added ? "Added ✓" : "Add to Bag"}
@@ -528,7 +528,7 @@ export default function ProductDetailClient({ product, variants, reviews, siblin
                 disabled={!inStock || added}
                 onClick={handleAddToCart}
                 className={`px-6 py-2.5 text-xs font-medium tracking-wider uppercase disabled:opacity-40 transition-all flex items-center gap-2 ${
-                  added ? "bg-emerald-600 text-white" : "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] hover:opacity-90"
+                  added ? "bg-emerald-600 text-white" : "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] hover:opacity-90"
                 }`}
               >
                 {added ? <><Check className="h-3.5 w-3.5" /> Added</> : <><ShoppingCart className="h-3.5 w-3.5" /> Add to Bag</>}

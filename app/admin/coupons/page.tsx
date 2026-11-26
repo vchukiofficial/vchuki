@@ -89,7 +89,7 @@ export default function AdminCouponsPage() {
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
           <Button size="sm" onClick={() => setShowForm(!showForm)} className="text-xs h-8"><Plus className="h-3.5 w-3.5 mr-1" /> Create</Button>
@@ -112,9 +112,9 @@ export default function AdminCouponsPage() {
       {/* Coupons - mobile cards */}
       <div className="md:hidden space-y-2">
         {coupons.map(c => (
-          <div key={c._id} className={`border p-3 ${selected.has(c._id) ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border"}`}>
+          <div key={c._id} className={`border p-3 ${selected.has(c._id) ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border"}`}>
             <div className="flex items-start gap-2.5">
-              <input type="checkbox" checked={selected.has(c._id)} onChange={() => toggleSelect(c._id)} className="accent-[#c4956a] mt-1" />
+              <input type="checkbox" checked={selected.has(c._id)} onChange={() => toggleSelect(c._id)} className="accent-[#262C66] mt-1" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-mono font-medium text-foreground">{c.code}</p>
                 <p className="text-[10px] text-muted-foreground capitalize mt-0.5">{c.type} · {c.type === "percentage" ? `${c.value}%` : `₹${c.value}`} off</p>
@@ -136,7 +136,7 @@ export default function AdminCouponsPage() {
         <table className="w-full text-xs">
           <thead className="bg-card">
             <tr className="text-left text-muted-foreground border-b border-border">
-              <th className="p-3 w-8"><input type="checkbox" checked={selected.size === coupons.length && coupons.length > 0} onChange={toggleAll} className="accent-[#c4956a]" /></th>
+              <th className="p-3 w-8"><input type="checkbox" checked={selected.size === coupons.length && coupons.length > 0} onChange={toggleAll} className="accent-[#262C66]" /></th>
               <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Code</th>
               <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Type</th>
               <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Value</th>
@@ -148,8 +148,8 @@ export default function AdminCouponsPage() {
           </thead>
           <tbody className="divide-y divide-border">
             {coupons.map(c => (
-              <tr key={c._id} className={`transition-colors ${selected.has(c._id) ? "bg-[#c4956a]/5" : "hover:bg-card/50"}`}>
-                <td className="p-3"><input type="checkbox" checked={selected.has(c._id)} onChange={() => toggleSelect(c._id)} className="accent-[#c4956a]" /></td>
+              <tr key={c._id} className={`transition-colors ${selected.has(c._id) ? "bg-[#262C66]/5" : "hover:bg-card/50"}`}>
+                <td className="p-3"><input type="checkbox" checked={selected.has(c._id)} onChange={() => toggleSelect(c._id)} className="accent-[#262C66]" /></td>
                 <td className="p-3 font-mono font-medium text-foreground">{c.code}</td>
                 <td className="p-3 capitalize text-foreground">{c.type}</td>
                 <td className="p-3 text-foreground">{c.type === "percentage" ? `${c.value}%` : `₹${c.value}`}</td>

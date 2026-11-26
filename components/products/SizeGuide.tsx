@@ -34,7 +34,7 @@ export function SizeGuide({ isOpen, onClose, category }: SizeGuideProps) {
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
-                <Ruler className="h-4 w-4 text-[#c4956a]" />
+                <Ruler className="h-4 w-4 text-[#262C66]" />
                 <h2 className="text-sm font-medium text-foreground">{chart.title} Size Guide</h2>
               </div>
               <button onClick={onClose} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
@@ -44,14 +44,14 @@ export function SizeGuide({ isOpen, onClose, category }: SizeGuideProps) {
 
             {/* Size Chart */}
             <div className="p-4 space-y-4">
-              <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium">Finished Garment Measurements (Inches)</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium">Finished Garment Measurements (Inches)</p>
               <div className="border border-border overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="bg-[#2a1f14] dark:bg-[#c4956a]/20">
-                      <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-[#f5e6d3] dark:text-[#c4956a] font-medium">Size</th>
+                    <tr className="bg-[#262C66] dark:bg-[#E2BC4F]/20">
+                      <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-[#FFFFFF] dark:text-[#E2BC4F] font-medium">Size</th>
                       {chart.columns.map((col) => (
-                        <th key={col.key} className="p-2.5 text-center text-[10px] uppercase tracking-wider text-[#f5e6d3] dark:text-[#c4956a] font-medium">{col.label}</th>
+                        <th key={col.key} className="p-2.5 text-center text-[10px] uppercase tracking-wider text-[#FFFFFF] dark:text-[#E2BC4F] font-medium">{col.label}</th>
                       ))}
                     </tr>
                   </thead>
@@ -68,8 +68,8 @@ export function SizeGuide({ isOpen, onClose, category }: SizeGuideProps) {
                 </table>
               </div>
 
-              <div className="p-3 bg-[#c4956a]/5 border border-[#c4956a]/20 space-y-1">
-                <p className="text-[10px] font-medium text-foreground flex items-center gap-1.5"><Info className="h-3 w-3 text-[#c4956a]" /> Note</p>
+              <div className="p-3 bg-[#262C66]/5 border border-[#262C66]/20 space-y-1">
+                <p className="text-[10px] font-medium text-foreground flex items-center gap-1.5"><Info className="h-3 w-3 text-[#262C66]" /> Note</p>
                 <p className="text-[10px] text-muted-foreground">{chart.note}</p>
               </div>
             </div>

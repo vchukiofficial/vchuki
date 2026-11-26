@@ -13,16 +13,16 @@ import { exportToExcel } from "@/lib/admin/exportExcel"
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog"
 
 const PRESET_COLORS = [
-  { name: "Desert Sand", hex: "#D4A574" },
+  { name: "Desert Sand", hex: "#E2BC4F" },
   { name: "Royal Indigo", hex: "#3D5A80" },
   { name: "Sage", hex: "#6B7C5E" },
   { name: "Rust Earth", hex: "#8B4513" },
-  { name: "Ivory Cream", hex: "#F5E6D3" },
+  { name: "Ivory Cream", hex: "#FFFFFF" },
   { name: "Midnight Black", hex: "#1A1A1A" },
   { name: "Charcoal", hex: "#36454F" },
   { name: "Ocean Blue", hex: "#4A90D9" },
   { name: "Olive", hex: "#556B2F" },
-  { name: "Heritage Gold", hex: "#C4956A" },
+  { name: "Heritage Gold", hex: "#262C66" },
   { name: "White", hex: "#FFFFFF" },
   { name: "Navy", hex: "#1B2A4A" },
   { name: "Maroon", hex: "#800000" },
@@ -230,7 +230,7 @@ export default function AdminProductsPage() {
                 <Trash2 className="h-3 w-3" /> Delete ({selected.size})
               </button>
             )}
-            <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium uppercase tracking-wider hover:border-[#c4956a]/30 transition-colors text-foreground h-8">
+            <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium uppercase tracking-wider hover:border-[#262C66]/30 transition-colors text-foreground h-8">
               <Download className="h-3 w-3" /> Export Excel
             </button>
             <Button size="sm" onClick={() => setShowForm(!showForm)} className="text-xs h-8 gap-1.5">
@@ -246,7 +246,7 @@ export default function AdminProductsPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input placeholder="Search by name..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9 h-9 text-xs" />
         </div>
-        <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="h-9 px-3 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50">
+        <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="h-9 px-3 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50">
           <option value="all">All Categories</option>
           {GROUPS.map((g) => (
                     <optgroup key={g.slug} label={g.label}>
@@ -268,7 +268,7 @@ export default function AdminProductsPage() {
 
           {/* Basic Info */}
           <div>
-            <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium mb-3">Basic Information</p>
+            <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium mb-3">Basic Information</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="md:col-span-2">
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Product Name *</label>
@@ -276,7 +276,7 @@ export default function AdminProductsPage() {
               </div>
               <div className="md:col-span-2">
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Description *</label>
-                <textarea name="description" required className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs resize-none h-20 focus:outline-none focus:border-[#c4956a]/50 text-foreground" placeholder="Crafted from premium linen..." />
+                <textarea name="description" required className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs resize-none h-20 focus:outline-none focus:border-[#262C66]/50 text-foreground" placeholder="Crafted from premium linen..." />
               </div>
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Price (₹) *</label>
@@ -284,7 +284,7 @@ export default function AdminProductsPage() {
               </div>
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Category *</label>
-                <select name="category" required className="w-full h-9 mt-1 border border-border bg-background px-3 text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50">
+                <select name="category" required className="w-full h-9 mt-1 border border-border bg-background px-3 text-xs text-foreground focus:outline-none focus:border-[#262C66]/50">
                   {GROUPS.map((g) => (
                     <optgroup key={g.slug} label={g.label}>
                       {categoriesInGroup(g.slug).map((c) => (
@@ -322,7 +322,7 @@ export default function AdminProductsPage() {
                 <Input name="tags" className="h-9 text-xs mt-1" placeholder="linen, summer, bestseller, new-launch" />
               </div>
               <div className="flex items-center gap-2 pt-5">
-                <input type="checkbox" name="isFeatured" id="feat" className="accent-[#c4956a]" />
+                <input type="checkbox" name="isFeatured" id="feat" className="accent-[#262C66]" />
                 <label htmlFor="feat" className="text-xs text-foreground">Featured / Bestseller</label>
               </div>
             </div>
@@ -330,7 +330,7 @@ export default function AdminProductsPage() {
 
           {/* Images */}
           <div>
-            <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium mb-3 flex items-center gap-1.5"><ImageIcon className="h-3 w-3" /> Product Images</p>
+            <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium mb-3 flex items-center gap-1.5"><ImageIcon className="h-3 w-3" /> Product Images</p>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Main Image URL *</label>
@@ -338,7 +338,7 @@ export default function AdminProductsPage() {
                 {mainImage && (
                   <div className="mt-2 relative h-32 w-24 border border-border overflow-hidden">
                     <Image src={mainImage} alt="Main" fill className="object-cover" />
-                    <span className="absolute top-1 left-1 text-[8px] bg-[#c4956a] text-white px-1">MAIN</span>
+                    <span className="absolute top-1 left-1 text-[8px] bg-[#262C66] text-white px-1">MAIN</span>
                   </div>
                 )}
               </div>
@@ -355,8 +355,8 @@ export default function AdminProductsPage() {
           {/* Color Variants */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium flex items-center gap-1.5"><Palette className="h-3 w-3" /> Color Variants & Stock</p>
-              <button type="button" onClick={addVariant} className="flex items-center gap-1 text-[10px] font-medium text-[#c4956a] hover:underline">
+              <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium flex items-center gap-1.5"><Palette className="h-3 w-3" /> Color Variants & Stock</p>
+              <button type="button" onClick={addVariant} className="flex items-center gap-1 text-[10px] font-medium text-[#262C66] hover:underline">
                 <Plus className="h-3 w-3" /> Add Color
               </button>
             </div>
@@ -365,7 +365,7 @@ export default function AdminProductsPage() {
               <div className="p-4 border border-dashed border-border text-center">
                 <Palette className="h-5 w-5 mx-auto text-muted-foreground/30 mb-1" />
                 <p className="text-[10px] text-muted-foreground">No color variants added yet</p>
-                <button type="button" onClick={addVariant} className="text-[10px] text-[#c4956a] mt-1 hover:underline">+ Add first color variant</button>
+                <button type="button" onClick={addVariant} className="text-[10px] text-[#262C66] mt-1 hover:underline">+ Add first color variant</button>
               </div>
             )}
 
@@ -402,7 +402,7 @@ export default function AdminProductsPage() {
                       key={preset.name}
                       type="button"
                       onClick={() => selectPresetColor(vi, preset)}
-                      className={`h-5 w-5 rounded-full border-2 transition-transform hover:scale-110 ${variant.hex === preset.hex ? "border-[#c4956a] scale-110" : "border-border"}`}
+                      className={`h-5 w-5 rounded-full border-2 transition-transform hover:scale-110 ${variant.hex === preset.hex ? "border-[#262C66] scale-110" : "border-border"}`}
                       style={{ backgroundColor: preset.hex }}
                       title={preset.name}
                     />
@@ -420,7 +420,7 @@ export default function AdminProductsPage() {
                         <button
                           type="button"
                           onClick={() => toggleVariantSize(vi, size)}
-                          className={`h-8 w-10 border text-[10px] font-medium transition-colors ${isActive ? "border-[#c4956a] bg-[#c4956a]/10 text-foreground" : "border-border text-muted-foreground/40"}`}
+                          className={`h-8 w-10 border text-[10px] font-medium transition-colors ${isActive ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground/40"}`}
                         >
                           {size}
                         </button>
@@ -472,14 +472,14 @@ export default function AdminProductsPage() {
         <>
         <div className="md:hidden space-y-2">
           {filtered.slice(0, 40).map((product) => (
-            <div key={product._id} className={`border p-3 ${selected.has(product._id) ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border"}`}>
+            <div key={product._id} className={`border p-3 ${selected.has(product._id) ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border"}`}>
               <div className="flex items-start gap-2.5">
-                <input type="checkbox" checked={selected.has(product._id)} onChange={() => toggleSelect(product._id)} className="accent-[#c4956a] mt-1" />
+                <input type="checkbox" checked={selected.has(product._id)} onChange={() => toggleSelect(product._id)} className="accent-[#262C66] mt-1" />
                 <div className="h-11 w-11 bg-card border border-border overflow-hidden relative flex-shrink-0">
                   <Image src={product.images?.[0] || "/placeholder-product.svg"} alt="" fill className="object-contain p-0.5" sizes="44px" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <Link href={`/admin/products/${product._id}`} className="text-xs font-medium truncate text-foreground hover:text-[#c4956a] transition-colors block">{product.name}</Link>
+                  <Link href={`/admin/products/${product._id}`} className="text-xs font-medium truncate text-foreground hover:text-[#262C66] transition-colors block">{product.name}</Link>
                   <p className="text-[10px] text-muted-foreground truncate">{product.slug}</p>
                   <div className="flex items-center gap-2 mt-1.5">
                     <p className="text-xs font-medium text-foreground">₹{product.basePrice?.toLocaleString()}</p>
@@ -495,9 +495,9 @@ export default function AdminProductsPage() {
               </div>
               <div className="flex items-center justify-end gap-4 mt-2.5 pt-2.5 border-t border-border">
                 <button onClick={() => updateProduct(product._id, { isFeatured: !product.isFeatured })} className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                  <Star className={`h-3.5 w-3.5 transition-colors ${product.isFeatured ? "fill-[#c4956a] text-[#c4956a]" : "text-muted-foreground/30"}`} /> Featured
+                  <Star className={`h-3.5 w-3.5 transition-colors ${product.isFeatured ? "fill-[#E2BC4F] text-[#262C66]" : "text-muted-foreground/30"}`} /> Featured
                 </button>
-                <Link href={`/admin/products/${product._id}`} className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-[#c4956a] transition-colors">
+                <Link href={`/admin/products/${product._id}`} className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-[#262C66] transition-colors">
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </Link>
                 <button onClick={() => setDeleteDialog({ open: true, type: "single", id: product._id })} className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-red-500 transition-colors">
@@ -518,7 +518,7 @@ export default function AdminProductsPage() {
           <table className="w-full text-xs">
             <thead className="bg-card">
               <tr className="text-left text-muted-foreground border-b border-border">
-                <th className="p-3 w-8"><input type="checkbox" checked={selected.size === filtered.slice(0, 40).length && filtered.length > 0} onChange={toggleAll} className="accent-[#c4956a]" /></th>
+                <th className="p-3 w-8"><input type="checkbox" checked={selected.size === filtered.slice(0, 40).length && filtered.length > 0} onChange={toggleAll} className="accent-[#262C66]" /></th>
                 <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Product</th>
                 <th className="p-3 font-medium text-[10px] uppercase tracking-wider">Price / MRP</th>
                 <th className="p-3 font-medium text-[10px] uppercase tracking-wider hidden md:table-cell">Category</th>
@@ -530,15 +530,15 @@ export default function AdminProductsPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {filtered.slice(0, 40).map((product) => (
-                <tr key={product._id} className={`transition-colors ${selected.has(product._id) ? "bg-[#c4956a]/5" : "hover:bg-card/50"}`}>
-                  <td className="p-3"><input type="checkbox" checked={selected.has(product._id)} onChange={() => toggleSelect(product._id)} className="accent-[#c4956a]" /></td>
+                <tr key={product._id} className={`transition-colors ${selected.has(product._id) ? "bg-[#262C66]/5" : "hover:bg-card/50"}`}>
+                  <td className="p-3"><input type="checkbox" checked={selected.has(product._id)} onChange={() => toggleSelect(product._id)} className="accent-[#262C66]" /></td>
                   <td className="p-3">
                     <div className="flex items-center gap-2.5">
                       <div className="h-9 w-9 bg-card border border-border overflow-hidden relative flex-shrink-0">
                         <Image src={product.images?.[0] || "/placeholder-product.svg"} alt="" fill className="object-contain p-0.5" sizes="36px" />
                       </div>
                       <div className="min-w-0">
-                        <Link href={`/admin/products/${product._id}`} className="font-medium truncate max-w-[180px] text-foreground hover:text-[#c4956a] transition-colors block">{product.name}</Link>
+                        <Link href={`/admin/products/${product._id}`} className="font-medium truncate max-w-[180px] text-foreground hover:text-[#262C66] transition-colors block">{product.name}</Link>
                         <p className="text-[10px] text-muted-foreground truncate">{product.slug}</p>
                       </div>
                     </div>
@@ -555,11 +555,11 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="p-3">
                     <button onClick={() => updateProduct(product._id, { isFeatured: !product.isFeatured })}>
-                      <Star className={`h-3.5 w-3.5 transition-colors ${product.isFeatured ? "fill-[#c4956a] text-[#c4956a]" : "text-muted-foreground/30 hover:text-[#c4956a]"}`} />
+                      <Star className={`h-3.5 w-3.5 transition-colors ${product.isFeatured ? "fill-[#E2BC4F] text-[#262C66]" : "text-muted-foreground/30 hover:text-[#262C66]"}`} />
                     </button>
                   </td>
                   <td className="p-3">
-                    <Link href={`/admin/products/${product._id}`} className="text-muted-foreground hover:text-[#c4956a] transition-colors">
+                    <Link href={`/admin/products/${product._id}`} className="text-muted-foreground hover:text-[#262C66] transition-colors">
                       <Pencil className="h-3.5 w-3.5" />
                     </Link>
                   </td>

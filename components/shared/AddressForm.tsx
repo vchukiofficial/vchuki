@@ -106,7 +106,7 @@ export function AddressForm({ value, onChange, showPhone = true }: AddressFormPr
   }
 
   const fieldClass =
-    "w-full mt-1 px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#c4956a]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
+    "w-full mt-1 px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#262C66]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
 
   return (
     <div className="space-y-3">
@@ -114,7 +114,7 @@ export function AddressForm({ value, onChange, showPhone = true }: AddressFormPr
         type="button"
         onClick={useMyLocation}
         disabled={geoState === "loading"}
-        className="flex items-center gap-1.5 text-xs text-[#c4956a] font-medium hover:underline disabled:opacity-50"
+        className="flex items-center gap-1.5 text-xs text-[#262C66] font-medium hover:underline disabled:opacity-50"
       >
         {geoState === "loading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Navigation className="h-3.5 w-3.5" />}
         {geoState === "loading" ? "Detecting your location…" : "Use my current location"}
@@ -198,7 +198,7 @@ export function AddressForm({ value, onChange, showPhone = true }: AddressFormPr
                 pattern="[0-9]{10}"
                 maxLength={10}
                 placeholder="9252891189"
-                className="w-full px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#c4956a]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
+                className="w-full px-4 py-3 border border-border bg-background text-sm focus:outline-none focus:border-[#262C66]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
               />
             </div>
           </div>

@@ -52,7 +52,7 @@ export default function PushNotificationsSettingsPage() {
             <span className={`w-2 h-2 rounded-full ${config.isActive ? "bg-emerald-500 animate-pulse" : "bg-red-500"}`} />
             {config.isActive ? "Active" : "Inactive"}
           </span>
-          <button onClick={handleEnable} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleEnable} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             {config.isActive ? "Disable" : "Enable"}
           </button>
         </div>
@@ -64,18 +64,18 @@ export default function PushNotificationsSettingsPage() {
         <div className="grid md:grid-cols-2 gap-3">
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Project ID *</label>
-            <input value={config.projectId} onChange={e => setConfig({ ...config, projectId: e.target.value })} placeholder="vchuki-app" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.projectId} onChange={e => setConfig({ ...config, projectId: e.target.value })} placeholder="vchuki-app" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Server Key (FCM) *</label>
-            <input type="password" value={config.serverKey} onChange={e => setConfig({ ...config, serverKey: e.target.value })} placeholder="AAAA..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input type="password" value={config.serverKey} onChange={e => setConfig({ ...config, serverKey: e.target.value })} placeholder="AAAA..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div className="md:col-span-2">
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">VAPID Key (Web Push)</label>
-            <input value={config.vapidKey} onChange={e => setConfig({ ...config, vapidKey: e.target.value })} placeholder="BN..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.vapidKey} onChange={e => setConfig({ ...config, vapidKey: e.target.value })} placeholder="BN..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
         </div>
-        <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+        <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
           {saving ? "Saving..." : "Save Configuration"}
         </button>
       </div>

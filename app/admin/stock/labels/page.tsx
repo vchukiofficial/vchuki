@@ -55,9 +55,9 @@ export default function PrintLabelsPage() {
             <option value="a4">A4 sticker sheet — 3 × 8</option>
           </select>
           <label className="flex items-center gap-1.5 text-[10px] text-foreground">
-            <input type="checkbox" checked={showPrice} onChange={e => setShowPrice(e.target.checked)} className="accent-[#c4956a]" /> Show price
+            <input type="checkbox" checked={showPrice} onChange={e => setShowPrice(e.target.checked)} className="accent-[#262C66]" /> Show price
           </label>
-          <button onClick={() => window.print()} disabled={!labels.length} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium disabled:opacity-30">
+          <button onClick={() => window.print()} disabled={!labels.length} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium disabled:opacity-30">
             <Printer className="h-3 w-3" /> Print {labels.length} label{labels.length === 1 ? "" : "s"}
           </button>
         </div>
@@ -74,8 +74,8 @@ export default function PrintLabelsPage() {
           <Search className="h-4 w-4 text-muted-foreground" />
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search product, colour, size" className="flex-1 h-9 text-xs bg-background text-foreground focus:outline-none" />
         </div>
-        <button onClick={oneEach} className="px-3 py-2 border border-border text-[10px] font-medium text-foreground hover:border-[#c4956a]/30">One per unit in stock</button>
-        <button onClick={() => setCounts({})} className="px-3 py-2 border border-border text-[10px] font-medium text-foreground hover:border-[#c4956a]/30">Clear</button>
+        <button onClick={oneEach} className="px-3 py-2 border border-border text-[10px] font-medium text-foreground hover:border-[#262C66]/30">One per unit in stock</button>
+        <button onClick={() => setCounts({})} className="px-3 py-2 border border-border text-[10px] font-medium text-foreground hover:border-[#262C66]/30">Clear</button>
       </div>
 
       <div className="border border-border">
@@ -92,7 +92,7 @@ export default function PrintLabelsPage() {
               placeholder="0"
               onChange={e => setCount(i._id, Number(e.target.value))}
               disabled={!i.barcode}
-              className="w-16 h-7 px-2 text-[10px] border border-border bg-background text-foreground text-center focus:outline-none focus:border-[#c4956a]/50 disabled:opacity-30"
+              className="w-16 h-7 px-2 text-[10px] border border-border bg-background text-foreground text-center focus:outline-none focus:border-[#262C66]/50 disabled:opacity-30"
             />
           </div>
         ))}

@@ -129,19 +129,19 @@ export default function AdminStockPage() {
           <p className="text-xs text-muted-foreground mt-0.5">Every size and colour, shared by the website and the shop</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/admin/pos" className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium">
+          <Link href="/admin/pos" className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium">
             <ScanBarcode className="h-3 w-3" /> Shop Billing
           </Link>
-          <Link href="/admin/stock/labels" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <Link href="/admin/stock/labels" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <Printer className="h-3 w-3" /> Print Labels
           </Link>
-          <button onClick={() => openHistory()} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={() => openHistory()} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <History className="h-3 w-3" /> History
           </button>
-          <button onClick={() => exportToExcel({ title: "Stock Report", sheetName: "Stock", filename: "VCHUKI_Stock", columns: [{ header: "Product", key: "product", width: 30 }, { header: "Color", key: "color", width: 14 }, { header: "Size", key: "size", width: 8 }, { header: "Stock", key: "stock", width: 8 }, { header: "Price", key: "price", width: 10 }, { header: "Barcode", key: "barcode", width: 14 }, { header: "SKU", key: "sku", width: 30 }], data: items.map(i => ({ product: i.product, color: i.color, size: i.size, stock: i.stock, price: i.price, barcode: i.barcode, sku: i.sku })) })} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={() => exportToExcel({ title: "Stock Report", sheetName: "Stock", filename: "VCHUKI_Stock", columns: [{ header: "Product", key: "product", width: 30 }, { header: "Color", key: "color", width: 14 }, { header: "Size", key: "size", width: 8 }, { header: "Stock", key: "stock", width: 8 }, { header: "Price", key: "price", width: 10 }, { header: "Barcode", key: "barcode", width: 14 }, { header: "SKU", key: "sku", width: 30 }], data: items.map(i => ({ product: i.product, color: i.color, size: i.size, stock: i.stock, price: i.price, barcode: i.barcode, sku: i.sku })) })} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <Download className="h-3 w-3" /> Export
           </button>
-          <button onClick={fetchStock} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={fetchStock} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <RefreshCw className="h-3 w-3" /> Refresh
           </button>
         </div>
@@ -174,7 +174,7 @@ export default function AdminStockPage() {
       {stats.missingBarcodes > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 p-3 border border-amber-500/30 bg-amber-500/5">
           <p className="text-xs text-amber-700 dark:text-amber-400">{stats.missingBarcodes} item{stats.missingBarcodes === 1 ? " has" : "s have"} no barcode yet — they can&apos;t be scanned at the shop.</p>
-          <button onClick={generateBarcodes} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium">
+          <button onClick={generateBarcodes} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium">
             <BarcodeIcon className="h-3 w-3" /> Generate barcodes
           </button>
         </div>
@@ -182,14 +182,14 @@ export default function AdminStockPage() {
 
       {/* Scan to receive + search */}
       <div className="grid md:grid-cols-2 gap-3">
-        <form onSubmit={onScan} className="flex items-center gap-2 p-3 border border-[#c4956a]/40 bg-[#c4956a]/5">
-          <ScanBarcode className="h-4 w-4 text-[#c4956a] flex-shrink-0" />
+        <form onSubmit={onScan} className="flex items-center gap-2 p-3 border border-[#262C66]/40 bg-[#262C66]/5">
+          <ScanBarcode className="h-4 w-4 text-[#262C66] flex-shrink-0" />
           <input
             ref={scanRef}
             value={scan}
             onChange={e => setScan(e.target.value)}
             placeholder="Receiving stock? Scan a label here — each scan adds 1"
-            className="flex-1 h-8 px-2 text-xs border border-border bg-background text-foreground focus:outline-none focus:border-[#c4956a]/50"
+            className="flex-1 h-8 px-2 text-xs border border-border bg-background text-foreground focus:outline-none focus:border-[#262C66]/50"
           />
         </form>
         <div className="flex items-center gap-2 p-3 border border-border">
@@ -198,7 +198,7 @@ export default function AdminStockPage() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search product, colour, size or barcode"
-            className="flex-1 h-8 px-2 text-xs border border-border bg-background text-foreground focus:outline-none focus:border-[#c4956a]/50"
+            className="flex-1 h-8 px-2 text-xs border border-border bg-background text-foreground focus:outline-none focus:border-[#262C66]/50"
           />
         </div>
       </div>
@@ -261,12 +261,12 @@ function StockRow({ item, highlighted, onAdjust, onHistory }: {
     setBusy(false)
   }
 
-  const btn = "h-7 px-2 text-[9px] font-medium uppercase border border-border text-foreground hover:border-[#c4956a]/50 disabled:opacity-30"
+  const btn = "h-7 px-2 text-[9px] font-medium uppercase border border-border text-foreground hover:border-[#262C66]/50 disabled:opacity-30"
 
   return (
     <div className={`grid grid-cols-2 md:grid-cols-[1fr_120px_90px_70px_300px] gap-2 md:gap-3 items-center px-3 py-2 border-b border-border last:border-b-0 ${highlighted ? "bg-emerald-500/10" : ""}`}>
       <div className="col-span-2 md:col-span-1 min-w-0">
-        <Link href={`/admin/products/${item.productId}`} className="text-xs font-medium text-foreground hover:text-[#c4956a] transition-colors">{item.product}</Link>
+        <Link href={`/admin/products/${item.productId}`} className="text-xs font-medium text-foreground hover:text-[#262C66] transition-colors">{item.product}</Link>
         <p className="text-[10px] text-muted-foreground">{item.color} · {item.size}</p>
       </div>
       <span className="text-[10px] font-mono text-muted-foreground">{item.barcode || "—"}</span>
@@ -281,7 +281,7 @@ function StockRow({ item, highlighted, onAdjust, onHistory }: {
           onChange={e => setQty(e.target.value)}
           placeholder="Qty"
           min={0}
-          className="w-14 h-7 px-2 text-[10px] border border-border bg-background text-foreground text-center focus:outline-none focus:border-[#c4956a]/50"
+          className="w-14 h-7 px-2 text-[10px] border border-border bg-background text-foreground text-center focus:outline-none focus:border-[#262C66]/50"
         />
         <button onClick={() => run("add")} disabled={busy || qty === ""} className={btn}>+ Add</button>
         <button onClick={() => run("remove")} disabled={busy || qty === ""} className={btn}>− Remove</button>

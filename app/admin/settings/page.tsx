@@ -33,9 +33,9 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* System Overview */}
-      <div className="p-4 border border-[#c4956a]/20 bg-[#c4956a]/5">
+      <div className="p-4 border border-[#262C66]/20 bg-[#262C66]/5">
         <div className="flex items-center gap-2 mb-3">
-          <Database className="h-4 w-4 text-[#c4956a]" />
+          <Database className="h-4 w-4 text-[#262C66]" />
           <h2 className="text-sm font-medium text-foreground">System Content Overview</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -63,7 +63,7 @@ export default function AdminSettingsPage() {
         <h2 className="text-sm font-medium text-foreground mb-3">Integrations</h2>
         <div className="grid md:grid-cols-2 gap-3">
           {integrations.map(item => (
-            <Link key={item.label} href={item.href} className="p-4 border border-border bg-card hover:border-[#c4956a]/20 transition-colors flex items-center justify-between group">
+            <Link key={item.label} href={item.href} className="p-4 border border-border bg-card hover:border-[#262C66]/20 transition-colors flex items-center justify-between group">
               <div className="flex items-center gap-3">
                 <div className={`h-9 w-9 rounded-full ${item.bg} flex items-center justify-center`}>
                   <item.icon className={`h-4 w-4 ${item.color}`} />
@@ -82,7 +82,7 @@ export default function AdminSettingsPage() {
       {/* Business Info + Store Settings */}
       <div className="grid md:grid-cols-2 gap-4">
         <div className="p-4 border border-border bg-card space-y-3">
-          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Store className="h-3.5 w-3.5 text-[#c4956a]" /> Business Information</h3>
+          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Store className="h-3.5 w-3.5 text-[#262C66]" /> Business Information</h3>
           <div className="space-y-2 text-xs">
             <Row label="Legal Name" value={BUSINESS.legalName} />
             <Row label="Brand Name" value={BUSINESS.name} />
@@ -101,7 +101,7 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="p-4 border border-border bg-card space-y-3">
-          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Settings2 className="h-3.5 w-3.5 text-[#c4956a]" /> Store Configuration</h3>
+          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Settings2 className="h-3.5 w-3.5 text-[#262C66]" /> Store Configuration</h3>
           <div className="space-y-2 text-xs">
             <Row label="Currency" value="INR (₹)" />
             <Row label="Free Shipping Above" value="₹1,599" />
@@ -121,7 +121,7 @@ export default function AdminSettingsPage() {
 
       {/* Content Pages & Policies */}
       <div className="p-4 border border-border bg-card space-y-3">
-        <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><FileText className="h-3.5 w-3.5 text-[#c4956a]" /> Content Pages & Policies</h3>
+        <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><FileText className="h-3.5 w-3.5 text-[#262C66]" /> Content Pages & Policies</h3>
         <div className="grid md:grid-cols-3 gap-2">
           {[
             { name: "Homepage", path: "/", status: "live" },
@@ -137,7 +137,7 @@ export default function AdminSettingsPage() {
             { name: "Shipping Policy", path: "/shipping-policy", status: "live" },
             { name: "Blog", path: "/blog", status: "live" },
           ].map(page => (
-            <div key={page.path} className="flex items-center justify-between p-2 border border-border hover:border-[#c4956a]/20 transition-colors">
+            <div key={page.path} className="flex items-center justify-between p-2 border border-border hover:border-[#262C66]/20 transition-colors">
               <div>
                 <p className="text-xs font-medium text-foreground">{page.name}</p>
                 <p className="text-[9px] text-muted-foreground font-mono">{page.path}</p>
@@ -150,7 +150,7 @@ export default function AdminSettingsPage() {
 
       {/* Social Media */}
       <div className="p-4 border border-border bg-card space-y-3">
-        <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Globe className="h-3.5 w-3.5 text-[#c4956a]" /> Social Media Links</h3>
+        <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Globe className="h-3.5 w-3.5 text-[#262C66]" /> Social Media Links</h3>
         <div className="space-y-2 text-xs">
           {Object.entries(BUSINESS.social).map(([platform, url]) => (
             <Row key={platform} label={platform.charAt(0).toUpperCase() + platform.slice(1)} value={url} />
@@ -161,7 +161,7 @@ export default function AdminSettingsPage() {
       {/* SEO & Tech */}
       <div className="grid md:grid-cols-2 gap-4">
         <div className="p-4 border border-border bg-card space-y-3">
-          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Server className="h-3.5 w-3.5 text-[#c4956a]" /> SEO & Performance</h3>
+          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Server className="h-3.5 w-3.5 text-[#262C66]" /> SEO & Performance</h3>
           <div className="space-y-2 text-xs">
             <Row label="Sitemap" value="Active" status="active" />
             <Row label="Robots.txt" value="Active" status="active" />
@@ -177,7 +177,7 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="p-4 border border-border bg-card space-y-3">
-          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Shield className="h-3.5 w-3.5 text-[#c4956a]" /> Security & Tech Stack</h3>
+          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Shield className="h-3.5 w-3.5 text-[#262C66]" /> Security & Tech Stack</h3>
           <div className="space-y-2 text-xs">
             <Row label="SSL/HTTPS" value="Enabled" status="active" />
             <Row label="Auth Strategy" value="NextAuth + JWT" />
@@ -197,7 +197,7 @@ export default function AdminSettingsPage() {
 
       {/* Product Categories in System */}
       <div className="p-4 border border-border bg-card space-y-3">
-        <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Palette className="h-3.5 w-3.5 text-[#c4956a]" /> Product Categories & Taxonomy</h3>
+        <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Palette className="h-3.5 w-3.5 text-[#262C66]" /> Product Categories & Taxonomy</h3>
         <div className="flex flex-wrap gap-2">
           {["Full Sleeve Shirt", "Half Sleeve Shirt", "Full Sleeve Kurta", "Half Sleeve Kurta", "Linen", "Premium Collection", "New Arrivals", "Best Sellers"].map(cat => (
             <span key={cat} className="text-[10px] px-2.5 py-1 border border-border text-foreground">{cat}</span>

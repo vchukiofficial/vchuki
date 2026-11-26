@@ -15,7 +15,7 @@ export function AnnouncementBar() {
   }, [])
 
   return (
-    <div className="bg-[#2a1f14] text-[#f5e6d3] h-8 flex items-center justify-center overflow-hidden px-4" aria-live="polite">
+    <div className="bg-[#262C66] text-[#FFFFFF] h-8 flex items-center justify-center overflow-hidden px-4" aria-live="polite">
       <AnimatePresence mode="wait">
         <motion.p
           key={index}

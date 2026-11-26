@@ -230,7 +230,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           const qs = filterParams.toString() ? `?${filterParams.toString()}` : ""
           const pillClass = (active: boolean) =>
             `px-4 py-2 text-[10px] uppercase tracking-wider font-medium border whitespace-nowrap transition-colors ${
-              active ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a]" : "border-border text-muted-foreground hover:border-[#c4956a]/40 hover:text-foreground"
+              active ? "border-[#262C66] bg-[#262C66]/10 text-[#262C66]" : "border-border text-muted-foreground hover:border-[#262C66]/40 hover:text-foreground"
             }`
           const siblings = categoriesInGroup(target.groupSlug)
           const otherGroups = GROUPS.filter((g) => g.slug !== target.groupSlug)
@@ -250,7 +250,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               {otherGroups.map((g) => (
                 <Link key={g.slug} href={`/shop/${g.slug}${qs}`} className={pillClass(false)}>
                   {g.label}
-                  {g.isNew && <span className="ml-1.5 text-[8px] text-[#c4956a]">New</span>}
+                  {g.isNew && <span className="ml-1.5 text-[8px] text-[#262C66]">New</span>}
                 </Link>
               ))}
             </>
@@ -269,18 +269,18 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <ShirtsVariantGrid products={serialized} />
 
           {serialized.length === 0 && !target.launched && (
-            <div className="text-center py-16 px-6 border border-[#c4956a]/30 bg-[#c4956a]/5">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#c4956a] font-medium">Dropping soon</p>
+            <div className="text-center py-16 px-6 border border-[#262C66]/30 bg-[#262C66]/5">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#262C66] font-medium">Dropping soon</p>
               <p className="text-base text-foreground mt-2">{meta.h1} are on their way.</p>
               <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">Follow @vchukiofficial on Instagram for the first look. Meanwhile, explore what&apos;s in stock.</p>
-              <Link href="/shop" className="text-xs text-[#c4956a] mt-4 inline-block hover:underline">Shop the collection →</Link>
+              <Link href="/shop" className="text-xs text-[#262C66] mt-4 inline-block hover:underline">Shop the collection →</Link>
             </div>
           )}
 
           {serialized.length === 0 && target.launched && (
             <div className="text-center py-16 border border-border">
               <p className="text-muted-foreground text-sm">No products match your filters.</p>
-              <Link href={`/shop/${target.slug}`} className="text-xs text-[#c4956a] mt-2 inline-block hover:underline">Clear filters →</Link>
+              <Link href={`/shop/${target.slug}`} className="text-xs text-[#262C66] mt-2 inline-block hover:underline">Clear filters →</Link>
             </div>
           )}
         </div>

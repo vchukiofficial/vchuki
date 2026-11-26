@@ -6,7 +6,7 @@ import { Truck, RotateCcw, Shield, CheckCircle } from "lucide-react"
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#c4956a]/15 bg-[#2a1f14] text-[#f5e6d3] pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-6">
+    <footer className="border-t border-[#262C66]/15 bg-[#262C66] text-[#FFFFFF] pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-6">
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
           {/* Brand */}
@@ -15,15 +15,15 @@ export default function Footer() {
               <Image src="/marko.png" alt="VCHUKI" width={36} height={36} className="invert" />
               <div>
                 <span className="text-sm font-bold tracking-[0.2em] block leading-none">VCHUKI</span>
-                <span className="text-[7px] tracking-[0.12em] text-[#c4956a] block mt-0.5">PREMIUM MENSWEAR</span>
+                <span className="text-[7px] tracking-[0.12em] text-[#E2BC4F] block mt-0.5">PREMIUM MENSWEAR</span>
               </div>
             </div>
-            <p className="text-xs text-[#f5e6d3]/50 leading-relaxed">{BUSINESS.tagline}</p>
-            <p className="text-[10px] text-[#f5e6d3]/30 mt-2">Crafted with love in Jodhpur, Rajasthan</p>
+            <p className="text-xs text-[#FFFFFF]/50 leading-relaxed">{BUSINESS.tagline}</p>
+            <p className="text-[10px] text-[#FFFFFF]/30 mt-2">Crafted with love in Jodhpur, Rajasthan</p>
             {/* Social */}
             <div className="flex gap-4 mt-5">
               {Object.entries(BUSINESS.social).map(([platform, url]) => (
-                <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="text-[#f5e6d3]/40 hover:text-[#c4956a] transition-colors" aria-label={platform}>
+                <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="text-[#FFFFFF]/40 hover:text-[#E2BC4F] transition-colors" aria-label={platform}>
                   <span className="text-xs font-medium">{platform === "instagram" ? "Instagram · @vchukiofficial" : platform.charAt(0).toUpperCase() + platform.slice(1)}</span>
                 </a>
               ))}
@@ -32,49 +32,49 @@ export default function Footer() {
 
           {/* Shop */}
           <div>
-            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#c4956a]">Shop</h4>
+            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#E2BC4F]">Shop</h4>
             <div className="space-y-2.5 text-sm">
-              <Link href="/shop" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Shop All</Link>
+              <Link href="/shop" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Shop All</Link>
               {/* Only launched categories — unlaunched pages are noindex until products go live */}
               {CATEGORIES.filter((c) => c.launched).map((c) => (
-                <Link key={c.slug} href={`/shop/${c.slug}`} className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">{c.name}</Link>
+                <Link key={c.slug} href={`/shop/${c.slug}`} className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">{c.name}</Link>
               ))}
             </div>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#c4956a]">Company</h4>
+            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#E2BC4F]">Company</h4>
             <div className="space-y-2.5 text-sm">
-              <Link href="/about" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Our Story</Link>
-              <Link href="/contact" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Contact</Link>
-              <Link href="/blog" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Journal</Link>
+              <Link href="/about" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Our Story</Link>
+              <Link href="/contact" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Contact</Link>
+              <Link href="/blog" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Journal</Link>
             </div>
           </div>
 
           {/* Policies */}
           <div>
-            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#c4956a]">Policies</h4>
+            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#E2BC4F]">Policies</h4>
             <div className="space-y-2.5 text-sm">
-              <Link href="/privacy-policy" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Privacy</Link>
-              <Link href="/terms-and-conditions" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Terms</Link>
-              <Link href="/refund-policy" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Refunds</Link>
-              <Link href="/shipping-policy" className="block text-[#f5e6d3]/60 hover:text-[#f5e6d3] transition-colors">Shipping</Link>
+              <Link href="/privacy-policy" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Privacy</Link>
+              <Link href="/terms-and-conditions" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Terms</Link>
+              <Link href="/refund-policy" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Refunds</Link>
+              <Link href="/shipping-policy" className="block text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">Shipping</Link>
             </div>
           </div>
 
           {/* Support */}
           <div>
-            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#c4956a]">Support</h4>
-            <div className="space-y-2.5 text-sm text-[#f5e6d3]/60">
+            <h4 className="font-semibold mb-4 text-[10px] uppercase tracking-[0.2em] text-[#E2BC4F]">Support</h4>
+            <div className="space-y-2.5 text-sm text-[#FFFFFF]/60">
               <p>{BUSINESS.email.support}</p>
-              <p className="text-xs text-[#f5e6d3]/40">{BUSINESS.hours}</p>
+              <p className="text-xs text-[#FFFFFF]/40">{BUSINESS.hours}</p>
             </div>
           </div>
         </div>
 
         {/* Trust Badges */}
-        <div className="mt-10 pt-6 border-t border-[#f5e6d3]/10 flex flex-wrap items-center justify-center gap-5 md:gap-8 text-[10px] md:text-xs text-[#f5e6d3]/40">
+        <div className="mt-10 pt-6 border-t border-[#FFFFFF]/10 flex flex-wrap items-center justify-center gap-5 md:gap-8 text-[10px] md:text-xs text-[#FFFFFF]/40">
           <span className="flex items-center gap-1.5"><Shield className="h-3 w-3" /> Secure Payments</span>
           <span className="flex items-center gap-1.5"><Truck className="h-3 w-3" /> Free Shipping ₹1,599+</span>
           <span className="flex items-center gap-1.5"><RotateCcw className="h-3 w-3" /> 7-Day Returns</span>
@@ -82,11 +82,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-6 pt-4 border-t border-[#f5e6d3]/10 flex flex-col md:flex-row items-center justify-between gap-2 text-[10px] text-[#f5e6d3]/30">
+        <div className="mt-6 pt-4 border-t border-[#FFFFFF]/10 flex flex-col md:flex-row items-center justify-between gap-2 text-[10px] text-[#FFFFFF]/30">
           <div className="text-center md:text-left">
             <p>© 2026 {BUSINESS.legalName}. All rights reserved.</p>
           </div>
-          <div className="flex items-center gap-4 text-[#f5e6d3]/40">
+          <div className="flex items-center gap-4 text-[#FFFFFF]/40">
             <span>Cash on Delivery</span>
             <span>UPI</span>
           </div>

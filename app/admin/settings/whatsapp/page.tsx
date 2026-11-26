@@ -139,7 +139,7 @@ export default function WhatsAppSettingsPage() {
               }
             }
             saveConfig({ isActive: !config.isActive })
-          }} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          }} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             {config.isActive ? "Disable" : "Enable"}
           </button>
         </div>
@@ -168,7 +168,7 @@ export default function WhatsAppSettingsPage() {
       {/* Tabs */}
       <div className="flex gap-0.5 border-b border-border">
         {(["config", "templates", "flows", "analytics"] as const).map(tab => (
-          <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2.5 text-[10px] uppercase tracking-wider font-medium border-b-2 transition-colors ${activeTab === tab ? "border-[#c4956a] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+          <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2.5 text-[10px] uppercase tracking-wider font-medium border-b-2 transition-colors ${activeTab === tab ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
             {tab === "config" ? "API Config" : tab === "templates" ? "Templates" : tab === "flows" ? "Automation" : "Analytics"}
           </button>
         ))}
@@ -178,14 +178,14 @@ export default function WhatsAppSettingsPage() {
       {activeTab === "config" && (
         <div className="space-y-4">
           <div className="p-4 border border-border bg-card space-y-4">
-            <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Settings className="h-4 w-4 text-[#c4956a]" /> WhatsApp Cloud API Credentials</h3>
+            <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Settings className="h-4 w-4 text-[#262C66]" /> WhatsApp Cloud API Credentials</h3>
             <div className="grid md:grid-cols-2 gap-3">
               <Field label="Business ID (WABA ID)" value={config.businessId} onChange={v => setConfig({ ...config, businessId: v })} placeholder="Enter WhatsApp Business Account ID" />
               <Field label="Phone Number ID" value={config.phoneNumberId} onChange={v => setConfig({ ...config, phoneNumberId: v })} placeholder="Enter Phone Number ID" />
               <Field label="Permanent Access Token" value={config.accessToken} onChange={v => setConfig({ ...config, accessToken: v })} placeholder="Enter access token" type="password" />
               <Field label="Business Display Name" value={config.businessName} onChange={v => setConfig({ ...config, businessName: v })} placeholder="VCHUKI" />
             </div>
-            <button onClick={() => saveConfig({ businessId: config.businessId, phoneNumberId: config.phoneNumberId, accessToken: config.accessToken, businessName: config.businessName })} disabled={saving} className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+            <button onClick={() => saveConfig({ businessId: config.businessId, phoneNumberId: config.phoneNumberId, accessToken: config.accessToken, businessName: config.businessName })} disabled={saving} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
               {saving ? "Saving..." : "Save Credentials"}
             </button>
           </div>
@@ -206,7 +206,7 @@ export default function WhatsAppSettingsPage() {
                 <li>Subscribe to: messages, message_templates, messaging_postbacks</li>
               </ol>
             </div>
-            <button onClick={() => saveConfig({ webhookUrl: config.webhookUrl, webhookVerifyToken: config.webhookVerifyToken })} disabled={saving} className="px-4 py-2 border border-border text-[10px] font-medium uppercase tracking-wider hover:border-[#c4956a]/30 text-foreground">
+            <button onClick={() => saveConfig({ webhookUrl: config.webhookUrl, webhookVerifyToken: config.webhookVerifyToken })} disabled={saving} className="px-4 py-2 border border-border text-[10px] font-medium uppercase tracking-wider hover:border-[#262C66]/30 text-foreground">
               Save Webhook Config
             </button>
           </div>
@@ -215,7 +215,7 @@ export default function WhatsAppSettingsPage() {
           <div className="p-4 border border-border bg-card space-y-3">
             <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Send className="h-4 w-4 text-emerald-500" /> Send Test Message</h3>
             <div className="flex gap-2">
-              <input type="tel" value={testPhone} onChange={e => setTestPhone(e.target.value)} placeholder="+91 98765 43210" className="flex-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+              <input type="tel" value={testPhone} onChange={e => setTestPhone(e.target.value)} placeholder="+91 98765 43210" className="flex-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
               <button onClick={sendTestMessage} disabled={!testPhone} className="px-4 py-2 bg-emerald-600 text-white text-[10px] font-medium uppercase tracking-wider hover:bg-emerald-700 disabled:opacity-40">
                 Send Test
               </button>
@@ -229,7 +229,7 @@ export default function WhatsAppSettingsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-foreground">{config.templates.length} Templates</p>
-            <button onClick={() => setShowAddTemplate(!showAddTemplate)} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider">
+            <button onClick={() => setShowAddTemplate(!showAddTemplate)} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider">
               <Plus className="h-3 w-3" /> Add Template
             </button>
           </div>
@@ -284,7 +284,7 @@ export default function WhatsAppSettingsPage() {
       {/* Automation Flows */}
       {activeTab === "flows" && (
         <div className="space-y-4">
-          <div className="p-3 bg-[#c4956a]/5 border border-[#c4956a]/20 text-xs text-foreground">
+          <div className="p-3 bg-[#262C66]/5 border border-[#262C66]/20 text-xs text-foreground">
             <p className="font-medium">Automation Flows</p>
             <p className="text-muted-foreground mt-0.5">Enable/disable automated WhatsApp messages triggered by user actions. Each flow uses a template you&apos;ve created above.</p>
           </div>
@@ -382,7 +382,7 @@ function Field({ label, value, onChange, placeholder, type = "text" }: { label: 
   return (
     <div>
       <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">{label}</label>
-      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50" />
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50" />
     </div>
   )
 }
@@ -390,7 +390,7 @@ function Field({ label, value, onChange, placeholder, type = "text" }: { label: 
 function FlowDesc({ trigger, desc }: { trigger: string; desc: string }) {
   return (
     <div className="flex gap-2">
-      <span className="font-mono text-[#c4956a] w-32 flex-shrink-0">{trigger}</span>
+      <span className="font-mono text-[#262C66] w-32 flex-shrink-0">{trigger}</span>
       <span className="text-muted-foreground">{desc}</span>
     </div>
   )
@@ -413,7 +413,7 @@ function AddTemplateForm({ onAdd, onCancel }: { onAdd: (t: any) => void; onCance
   }
 
   return (
-    <form onSubmit={handleSubmit} className="p-4 border border-[#c4956a]/20 bg-[#c4956a]/5 space-y-3">
+    <form onSubmit={handleSubmit} className="p-4 border border-[#262C66]/20 bg-[#262C66]/5 space-y-3">
       <p className="text-sm font-medium text-foreground">New Template</p>
       <div className="grid md:grid-cols-3 gap-3">
         <div>
@@ -452,7 +452,7 @@ function AddTemplateForm({ onAdd, onCancel }: { onAdd: (t: any) => void; onCance
         </div>
       </div>
       <div className="flex gap-2">
-        <button type="submit" className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider">Create Template</button>
+        <button type="submit" className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider">Create Template</button>
         <button type="button" onClick={onCancel} className="px-4 py-2 border border-border text-[10px] font-medium text-foreground">Cancel</button>
       </div>
     </form>

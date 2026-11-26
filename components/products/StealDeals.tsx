@@ -87,9 +87,9 @@ export function StealDeals({ currentProductId, currentCategory }: Props) {
   if (loading || deals.length === 0) return null
 
   return (
-    <div className="border border-[#c4956a]/30 bg-gradient-to-r from-[#c4956a]/5 to-transparent p-4">
+    <div className="border border-[#262C66]/30 bg-gradient-to-r from-[#262C66]/5 to-transparent p-4">
       <div className="flex items-center gap-2 mb-3">
-        <Zap className="h-4 w-4 text-[#c4956a] fill-[#c4956a]" />
+        <Zap className="h-4 w-4 text-[#262C66] fill-[#E2BC4F]" />
         <div>
           <p className="text-xs font-semibold text-foreground">STEAL DEALS</p>
           <p className="text-[10px] text-muted-foreground">More from this collection</p>
@@ -103,7 +103,7 @@ export function StealDeals({ currentProductId, currentCategory }: Props) {
           const isAdded = addedId === deal._id
 
           return (
-            <div key={deal._id} className="flex gap-2 p-2 bg-background border border-border hover:border-[#c4956a]/30 transition-colors">
+            <div key={deal._id} className="flex gap-2 p-2 bg-background border border-border hover:border-[#262C66]/30 transition-colors">
               <Link href={`/product/${deal.slug}`} className="relative w-12 h-14 flex-shrink-0 bg-card overflow-hidden border border-border">
                 {img && <Image src={img} alt={deal.name} fill className="object-cover" sizes="48px" />}
               </Link>
@@ -119,7 +119,7 @@ export function StealDeals({ currentProductId, currentCategory }: Props) {
                   className={`mt-1 px-2 py-1 text-[9px] font-medium uppercase tracking-wider transition-all ${
                     isAdded
                       ? "bg-emerald-600 text-white"
-                      : "bg-[#c4956a]/10 text-[#c4956a] border border-[#c4956a]/30 hover:bg-[#c4956a]/20"
+                      : "bg-[#262C66]/10 text-[#262C66] border border-[#262C66]/30 hover:bg-[#262C66]/20"
                   }`}
                 >
                   {isAdded ? <span className="flex items-center gap-0.5"><Check className="h-2.5 w-2.5" /> Added</span> : "+ Add"}

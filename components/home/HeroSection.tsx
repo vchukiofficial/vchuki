@@ -65,7 +65,7 @@ export function HeroSection({ videoUrl }: Props) {
       {/* Video Background - Full Bleed */}
       <div className="absolute inset-0 z-0">
         {/* Poster/Fallback gradient while video loads */}
-        <div className={`absolute inset-0 bg-gradient-to-br from-[#1a1209] via-[#2a1f14] to-[#0f0a06] transition-opacity duration-1000 ${videoLoaded ? 'opacity-0' : 'opacity-100'}`} />
+        <div className={`absolute inset-0 bg-gradient-to-br from-[#0B0F2E] via-[#262C66] to-[#04071C] transition-opacity duration-1000 ${videoLoaded ? 'opacity-0' : 'opacity-100'}`} />
         <video
           ref={videoRef}
           autoPlay
@@ -89,10 +89,10 @@ export function HeroSection({ videoUrl }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-[#c4956a]/30 bg-[#c4956a]/5 backdrop-blur-sm mb-8"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-[#262C66]/30 bg-[#262C66]/5 backdrop-blur-sm mb-8"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c4956a] animate-pulse" />
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium">Handcrafted in Jodhpur</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#262C66] animate-pulse" />
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#262C66] font-medium">Handcrafted in Jodhpur</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -111,7 +111,7 @@ export function HeroSection({ videoUrl }: Props) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4 }}
-                  className="font-semibold text-[#c4956a] inline-block"
+                  className="font-semibold text-[#262C66] inline-block"
                 >
                   {current.label}
                 </motion.span>
@@ -142,8 +142,8 @@ export function HeroSection({ videoUrl }: Props) {
                 onClick={() => { setActiveCategory(idx); setPaused(true); setTimeout(() => setPaused(false), 10000) }}
                 className={`px-3 md:px-4 py-2 md:py-2.5 text-[9px] md:text-[10px] uppercase tracking-[0.12em] md:tracking-[0.15em] font-medium border transition-all duration-300 backdrop-blur-sm ${
                   activeCategory === idx
-                    ? "border-[#c4956a] bg-[#c4956a]/15 text-[#c4956a]"
-                    : "border-white/15 text-white/50 hover:border-[#c4956a]/40 hover:text-white/80"
+                    ? "border-[#262C66] bg-[#262C66]/15 text-[#262C66]"
+                    : "border-white/15 text-white/50 hover:border-[#262C66]/40 hover:text-white/80"
                 }`}
               >
                 {cat.label}
@@ -163,7 +163,7 @@ export function HeroSection({ videoUrl }: Props) {
                 <div className="absolute inset-0 bg-white/20 rounded-full" />
                 {activeCategory === idx && (
                   <motion.div
-                    className="absolute inset-0 bg-[#c4956a] rounded-full origin-left"
+                    className="absolute inset-0 bg-[#262C66] rounded-full origin-left"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 5, ease: "linear" }}
@@ -188,7 +188,7 @@ export function HeroSection({ videoUrl }: Props) {
               { icon: CheckCircle, label: "47 Quality Checks" },
             ].map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <item.icon className="h-3.5 w-3.5 text-[#c4956a]" />
+                <item.icon className="h-3.5 w-3.5 text-[#262C66]" />
                 <span className="text-[10px] uppercase tracking-wide text-white/60 font-medium">{item.label}</span>
               </div>
             ))}
@@ -202,7 +202,7 @@ export function HeroSection({ videoUrl }: Props) {
             className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 md:gap-6"
           >
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-[#c4956a] mb-1">Starting at</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#262C66] mb-1">Starting at</p>
               <div className="flex items-center gap-3">
                 <AnimatePresence mode="wait">
                   <motion.p
@@ -229,7 +229,7 @@ export function HeroSection({ videoUrl }: Props) {
 
             <Link
               href={`/shop/${current.slug}`}
-              className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-[#c4956a] text-[#1a1209] text-xs md:text-sm font-bold tracking-wider uppercase hover:bg-[#d4a574] transition-all duration-300 shadow-lg shadow-[#c4956a]/20"
+              className="group inline-flex items-center gap-3 px-6 md:px-8 py-3.5 md:py-4 bg-[#262C66] text-[#0B0F2E] text-xs md:text-sm font-bold tracking-wider uppercase hover:bg-[#E2BC4F] transition-all duration-300 shadow-lg shadow-[#262C66]/20"
             >
               Shop Now
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -271,7 +271,7 @@ export function HeroSection({ videoUrl }: Props) {
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
           className="w-5 h-8 border border-white/20 rounded-full flex items-start justify-center p-1"
         >
-          <div className="w-1 h-2 bg-[#c4956a]/60 rounded-full" />
+          <div className="w-1 h-2 bg-[#262C66]/60 rounded-full" />
         </motion.div>
       </motion.div>
     </section>

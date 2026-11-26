@@ -153,7 +153,7 @@ export default function AdminOrdersPage() {
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium uppercase tracking-wider hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium uppercase tracking-wider hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
         </div>
@@ -168,7 +168,7 @@ export default function AdminOrdersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by order ID, product, customer name, phone or email..."
-            className="w-full pl-9 pr-4 py-2.5 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
+            className="w-full pl-9 pr-4 py-2.5 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 transition-colors text-foreground placeholder:text-muted-foreground/50"
           />
         </div>
         <div className="flex border border-border">
@@ -176,7 +176,7 @@ export default function AdminOrdersPage() {
             <button
               key={value}
               onClick={() => setChannel(value)}
-              className={`px-3 text-[10px] font-medium uppercase tracking-wider transition-colors ${channel === value ? "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14]" : "text-muted-foreground hover:text-foreground"}`}
+              className={`px-3 text-[10px] font-medium uppercase tracking-wider transition-colors ${channel === value ? "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608]" : "text-muted-foreground hover:text-foreground"}`}
             >
               {label}
             </button>
@@ -187,7 +187,7 @@ export default function AdminOrdersPage() {
       {/* Status Tabs */}
       <div className="flex gap-0.5 overflow-x-auto no-scrollbar border-b">
         {["all", "pending", "confirmed", "packaging", "dispatched", "shipped", "delivered", "cancelled"].map(s => (
-          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2.5 text-[10px] capitalize border-b-2 transition-colors font-medium whitespace-nowrap ${filter === s ? "border-[#c4956a] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2.5 text-[10px] capitalize border-b-2 transition-colors font-medium whitespace-nowrap ${filter === s ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
             {s} {counts[s] ? <span className="text-muted-foreground/60">({counts[s]})</span> : null}
           </button>
         ))}
@@ -196,7 +196,7 @@ export default function AdminOrdersPage() {
       {/* Select All */}
       {filtered.length > 0 && (
         <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
-          <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#c4956a]" />
+          <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#262C66]" />
           Select All ({filtered.length})
         </label>
       )}
@@ -208,18 +208,18 @@ export default function AdminOrdersPage() {
           {filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((order) => {
             const isExpanded = expandedOrder === order._id
             return (
-              <div key={order._id} className={`border overflow-hidden transition-colors ${selected.has(order._id) ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border hover:border-[#c4956a]/20"}`}>
+              <div key={order._id} className={`border overflow-hidden transition-colors ${selected.has(order._id) ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border hover:border-[#262C66]/20"}`}>
                 {/* Order Row */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 p-4">
                   <div className="flex items-start md:items-center gap-3 min-w-0">
-                    <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#c4956a] mt-1 md:mt-0" />
+                    <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#262C66] mt-1 md:mt-0" />
                     <div className="h-8 w-8 rounded-full bg-card border border-border flex items-center justify-center cursor-pointer flex-shrink-0" onClick={() => setExpandedOrder(isExpanded ? null : order._id)}>
                       <Package className="h-3.5 w-3.5 text-muted-foreground" />
                     </div>
                     <div className="cursor-pointer min-w-0" onClick={() => setExpandedOrder(isExpanded ? null : order._id)}>
                       <p className="text-xs font-medium font-mono text-foreground">
                         #{order._id?.slice(-8).toUpperCase()}
-                        {isStore(order) && <span className="ml-2 align-middle font-sans text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-[#c4956a]/15 text-[#c4956a]">Shop</span>}
+                        {isStore(order) && <span className="ml-2 align-middle font-sans text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-[#262C66]/15 text-[#262C66]">Shop</span>}
                       </p>
                       <p className="text-[10px] text-muted-foreground truncate">
                         {(order as any).shippingAddress?.name || (order as any).user?.name || "Guest"}
@@ -298,7 +298,7 @@ export default function AdminOrdersPage() {
                       <select
                         value={order.shippingStatus}
                         onChange={(e) => handleStatusUpdate(order._id, e.target.value)}
-                        className="text-[11px] bg-background border border-border px-3 py-1.5 focus:outline-none focus:border-[#c4956a]/50 text-foreground"
+                        className="text-[11px] bg-background border border-border px-3 py-1.5 focus:outline-none focus:border-[#262C66]/50 text-foreground"
                       >
                         {STATUSES.map(s => <option key={s} value={s} className="capitalize">{s.replace("_", " ")}</option>)}
                       </select>
@@ -308,13 +308,13 @@ export default function AdminOrdersPage() {
                           {assigningCourier === order._id ? (
                             <div className="flex gap-1.5">
                               {COURIERS.map(c => (
-                                <button key={c} onClick={() => handleAssignCourier(order._id, c)} className="text-[10px] px-2.5 py-1.5 border border-border hover:border-[#c4956a]/40 hover:bg-[#c4956a]/5 transition-colors text-foreground">
+                                <button key={c} onClick={() => handleAssignCourier(order._id, c)} className="text-[10px] px-2.5 py-1.5 border border-border hover:border-[#262C66]/40 hover:bg-[#262C66]/5 transition-colors text-foreground">
                                   {c}
                                 </button>
                               ))}
                             </div>
                           ) : (
-                            <button onClick={() => setAssigningCourier(order._id)} className="flex items-center gap-1 text-[10px] px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] font-medium uppercase tracking-wider hover:opacity-90 transition-opacity">
+                            <button onClick={() => setAssigningCourier(order._id)} className="flex items-center gap-1 text-[10px] px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] font-medium uppercase tracking-wider hover:opacity-90 transition-opacity">
                               <Truck className="h-3 w-3" /> Assign Courier
                             </button>
                           )}
@@ -325,10 +325,10 @@ export default function AdminOrdersPage() {
                     {(order as any).timeline?.length > 0 && (
                       <div>
                         <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-2">Timeline</p>
-                        <div className="space-y-1.5 pl-3 border-l-2 border-[#c4956a]/20">
+                        <div className="space-y-1.5 pl-3 border-l-2 border-[#262C66]/20">
                           {(order as any).timeline.map((event: any, i: number) => (
                             <div key={i} className="relative">
-                              <div className="absolute -left-[13px] top-1 h-2 w-2 rounded-full bg-[#c4956a]" />
+                              <div className="absolute -left-[13px] top-1 h-2 w-2 rounded-full bg-[#262C66]" />
                               <p className="text-xs text-foreground pl-2">{event.event}</p>
                               <p className="text-[10px] text-muted-foreground pl-2">{new Date(event.timestamp).toLocaleString("en-IN")}</p>
                             </div>

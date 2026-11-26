@@ -89,7 +89,7 @@ export default function FAQPage() {
 
       <div className="container py-10 md:py-16 max-w-4xl">
         <div className="text-center mb-10">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-2">Help Center</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-2">Help Center</p>
           <h1 className="text-3xl md:text-4xl font-light tracking-tight text-foreground">Frequently Asked Questions</h1>
           <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto">
             Everything you need to know about VCHUKI — India&apos;s premium cotton linen blend menswear brand, handcrafted in Jodhpur.
@@ -102,10 +102,10 @@ export default function FAQPage() {
               <h2 className="text-lg font-medium text-foreground mb-4 pb-2 border-b border-border">{section.title}</h2>
               <div className="space-y-4">
                 {section.faqs.map((faq) => (
-                  <details key={faq.q} className="group border border-border p-4 hover:border-[#c4956a]/30 transition-colors">
+                  <details key={faq.q} className="group border border-border p-4 hover:border-[#262C66]/30 transition-colors">
                     <summary className="text-sm font-medium text-foreground cursor-pointer list-none flex items-center justify-between">
                       {faq.q}
-                      <span className="text-[#c4956a] group-open:rotate-45 transition-transform text-lg">+</span>
+                      <span className="text-[#262C66] group-open:rotate-45 transition-transform text-lg">+</span>
                     </summary>
                     <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{faq.a}</p>
                   </details>
@@ -117,13 +117,13 @@ export default function FAQPage() {
 
         {/* Internal Links for SEO */}
         <div className="mt-12 p-6 border border-border bg-card/50 text-center">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium mb-3">Explore VCHUKI</p>
+          <p className="text-[10px] uppercase tracking-[0.25em] text-[#262C66] font-medium mb-3">Explore VCHUKI</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/shop/linen-full-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Full Sleeve Shirts</Link>
-            <Link href="/shop/linen-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Half Sleeve Shirts</Link>
-            <Link href="/shop/kurta-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Short Kurtas</Link>
-            <Link href="/about" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">About Us</Link>
-            <Link href="/contact" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#c4956a]/30 transition-colors">Contact</Link>
+            <Link href="/shop/linen-full-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#262C66]/30 transition-colors">Full Sleeve Shirts</Link>
+            <Link href="/shop/linen-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#262C66]/30 transition-colors">Half Sleeve Shirts</Link>
+            <Link href="/shop/kurta-half-sleeve" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#262C66]/30 transition-colors">Short Kurtas</Link>
+            <Link href="/about" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#262C66]/30 transition-colors">About Us</Link>
+            <Link href="/contact" className="text-xs text-muted-foreground hover:text-foreground border border-border px-3 py-1.5 hover:border-[#262C66]/30 transition-colors">Contact</Link>
           </div>
         </div>
       </div>

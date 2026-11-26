@@ -96,18 +96,18 @@ export default function ShippingSettingsPage() {
                 <div className="grid md:grid-cols-2 gap-3">
                   <div>
                     <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">API Key *</label>
-                    <input value={partner.apiKey} onChange={e => updatePartner(partner.id, "apiKey", e.target.value)} placeholder="Enter API key" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+                    <input value={partner.apiKey} onChange={e => updatePartner(partner.id, "apiKey", e.target.value)} placeholder="Enter API key" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
                   </div>
                   <div>
                     <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">API Secret / Token *</label>
-                    <input type="password" value={partner.apiSecret} onChange={e => updatePartner(partner.id, "apiSecret", e.target.value)} placeholder="Enter API secret" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+                    <input type="password" value={partner.apiSecret} onChange={e => updatePartner(partner.id, "apiSecret", e.target.value)} placeholder="Enter API secret" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
                   </div>
                   <div className="md:col-span-2">
                     <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Webhook URL</label>
-                    <input value={partner.webhookUrl || `${typeof window !== "undefined" ? window.location.origin : ""}/api/webhook/${partner.id}`} onChange={e => updatePartner(partner.id, "webhookUrl", e.target.value)} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+                    <input value={partner.webhookUrl || `${typeof window !== "undefined" ? window.location.origin : ""}/api/webhook/${partner.id}`} onChange={e => updatePartner(partner.id, "webhookUrl", e.target.value)} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
                   </div>
                 </div>
-                <button onClick={() => handleSave(partner.id)} disabled={saving} className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+                <button onClick={() => handleSave(partner.id)} disabled={saving} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
                   {saving ? "Saving..." : "Save Configuration"}
                 </button>
               </div>

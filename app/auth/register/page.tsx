@@ -162,7 +162,7 @@ export default function RegisterPage() {
               <Image src="/marko.png" alt="VCHUKI" width={36} height={36} className="dark:invert" />
               <div>
                 <span className="text-sm font-bold tracking-[0.3em] text-foreground block leading-none">VCHUKI</span>
-                <span className="text-[7px] tracking-[0.12em] text-[#c4956a] block mt-0.5">PREMIUM MENSWEAR</span>
+                <span className="text-[7px] tracking-[0.12em] text-[#262C66] block mt-0.5">PREMIUM MENSWEAR</span>
               </div>
             </div>
             <div className="w-9" />
@@ -186,7 +186,7 @@ export default function RegisterPage() {
                     value={name}
                     onChange={e => setName(e.target.value)}
                     required
-                    className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50"
+                    className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50"
                     placeholder="Your name"
                   />
                 </div>
@@ -198,7 +198,7 @@ export default function RegisterPage() {
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     required
-                    className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50"
+                    className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -212,7 +212,7 @@ export default function RegisterPage() {
                       onChange={e => setPassword(e.target.value)}
                       required
                       minLength={6}
-                      className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50 pr-10"
+                      className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50 pr-10"
                       placeholder="Min 6 characters"
                     />
                     <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 mt-0.5 text-muted-foreground hover:text-foreground transition-colors">
@@ -224,7 +224,7 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                   {loading ? "Sending verification..." : "Continue"}
                 </button>
@@ -239,7 +239,7 @@ export default function RegisterPage() {
               <div className="mt-6 text-center">
                 <p className="text-xs text-muted-foreground">
                   Already have an account?{" "}
-                  <Link href="/auth/login" className="text-[#c4956a] font-medium hover:underline">Sign in</Link>
+                  <Link href="/auth/login" className="text-[#262C66] font-medium hover:underline">Sign in</Link>
                 </p>
               </div>
             </>
@@ -269,7 +269,7 @@ export default function RegisterPage() {
                       value={digit}
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
-                      className="w-14 h-16 text-center text-2xl font-semibold border border-border bg-background text-foreground focus:outline-none focus:border-[#c4956a] transition-colors"
+                      className="w-14 h-16 text-center text-2xl font-semibold border border-border bg-background text-foreground focus:outline-none focus:border-[#262C66] transition-colors"
                       autoFocus={i === 0}
                     />
                   ))}
@@ -278,7 +278,7 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                   {loading ? "Creating account..." : "Verify & Create Account"}
                 </button>
@@ -288,7 +288,7 @@ export default function RegisterPage() {
                 <button
                   onClick={handleResendOtp}
                   disabled={loading}
-                  className="text-xs text-muted-foreground hover:text-[#c4956a] transition-colors disabled:opacity-50"
+                  className="text-xs text-muted-foreground hover:text-[#262C66] transition-colors disabled:opacity-50"
                 >
                   Resend OTP
                 </button>

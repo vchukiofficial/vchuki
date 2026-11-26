@@ -27,9 +27,9 @@ const config: Config = {
         accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
         popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
-        gold: { DEFAULT: "hsl(38 60% 52%)", light: "hsl(42 70% 62%)", dark: "hsl(35 55% 42%)" },
-        sand: { DEFAULT: "hsl(36 35% 88%)", light: "hsl(36 30% 95%)", dark: "hsl(33 25% 80%)" },
-        heritage: { DEFAULT: "hsl(25 30% 22%)", light: "hsl(25 20% 35%)", dark: "hsl(25 35% 12%)" },
+        gold: { DEFAULT: "hsl(44 72% 60%)", light: "hsl(44 80% 70%)", dark: "hsl(42 62% 40%)" },
+        sand: { DEFAULT: "hsl(240 14% 95%)", light: "hsl(240 14% 98%)", dark: "hsl(240 13% 88%)" },
+        heritage: { DEFAULT: "hsl(233 45% 22%)", light: "hsl(234 46% 32%)", dark: "hsl(233 50% 10%)" },
       },
       borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 2px)", sm: "calc(var(--radius) - 4px)" },
       fontFamily: {

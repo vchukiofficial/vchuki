@@ -66,7 +66,7 @@ export default function ProductFilters() {
               onClick={() => { applyFilter("sort", opt.value === "newest" ? "" : opt.value); setSheet(null) }}
               className={`w-full text-left px-3 py-2 text-xs transition-colors ${
                 (currentSort === opt.value || (!currentSort && opt.value === "newest"))
-                  ? "bg-[#c4956a]/10 text-[#c4956a] font-medium border-l-2 border-[#c4956a]"
+                  ? "bg-[#262C66]/10 text-[#262C66] font-medium border-l-2 border-[#262C66]"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               }`}
             >
@@ -89,7 +89,7 @@ export default function ProductFilters() {
               onClick={() => applyFilter("tag", currentTag === tag.value ? "" : tag.value)}
               className={`w-full text-left px-3 py-2 text-xs transition-colors ${
                 currentTag === tag.value
-                  ? "bg-[#c4956a]/10 text-[#c4956a] font-medium border-l-2 border-[#c4956a]"
+                  ? "bg-[#262C66]/10 text-[#262C66] font-medium border-l-2 border-[#262C66]"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               }`}
             >
@@ -111,7 +111,7 @@ export default function ProductFilters() {
                 onClick={() => applyFilter("price", currentPrice === value ? "" : value)}
                 className={`w-full text-left px-3 py-2 text-xs transition-colors ${
                   currentPrice === value
-                    ? "bg-[#c4956a]/10 text-[#c4956a] font-medium border-l-2 border-[#c4956a]"
+                    ? "bg-[#262C66]/10 text-[#262C66] font-medium border-l-2 border-[#262C66]"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 }`}
               >
@@ -132,8 +132,8 @@ export default function ProductFilters() {
               onClick={() => applyFilter("size", currentSize === size ? "" : size)}
               className={`h-9 w-11 border text-xs font-medium transition-colors ${
                 currentSize === size
-                  ? "border-[#c4956a] bg-[#c4956a] text-white"
-                  : "border-border text-muted-foreground hover:border-[#c4956a]/50 hover:text-foreground"
+                  ? "border-[#262C66] bg-[#262C66] text-white"
+                  : "border-border text-muted-foreground hover:border-[#262C66]/50 hover:text-foreground"
               }`}
             >
               {size}
@@ -169,13 +169,13 @@ export default function ProductFilters() {
         <button onClick={() => setSheet("sort")} className="flex items-center justify-center gap-2 text-xs font-medium text-foreground border-r border-border">
           <ArrowUpDown className="h-4 w-4" />
           Sort
-          {currentSort !== "newest" && <span className="h-1.5 w-1.5 rounded-full bg-[#c4956a]" />}
+          {currentSort !== "newest" && <span className="h-1.5 w-1.5 rounded-full bg-[#262C66]" />}
         </button>
         <button onClick={() => setSheet("filter")} className="flex items-center justify-center gap-2 text-xs font-medium text-foreground">
           <SlidersHorizontal className="h-4 w-4" />
           Filter
           {activeFilterCount > 0 && (
-            <span className="h-4 min-w-4 px-1 rounded-full bg-[#c4956a] text-white text-[9px] font-bold flex items-center justify-center">{activeFilterCount}</span>
+            <span className="h-4 min-w-4 px-1 rounded-full bg-[#262C66] text-white text-[9px] font-bold flex items-center justify-center">{activeFilterCount}</span>
           )}
         </button>
       </div>
@@ -197,7 +197,7 @@ export default function ProductFilters() {
                 {filterContent}
                 <button
                   onClick={() => setSheet(null)}
-                  className="mt-6 w-full py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase"
+                  className="mt-6 w-full py-3 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase"
                 >
                   Show Results
                 </button>

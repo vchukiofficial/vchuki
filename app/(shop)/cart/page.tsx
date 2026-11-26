@@ -82,12 +82,12 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="container py-20 text-center max-w-md mx-auto">
-        <div className="w-16 h-16 mx-auto mb-4 border border-[#c4956a]/20 rounded-full flex items-center justify-center">
-          <ShoppingBag className="h-7 w-7 text-[#c4956a]/40" />
+        <div className="w-16 h-16 mx-auto mb-4 border border-[#262C66]/20 rounded-full flex items-center justify-center">
+          <ShoppingBag className="h-7 w-7 text-[#262C66]/40" />
         </div>
         <h1 className="text-xl font-medium text-foreground mb-2">Your bag is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add some premium shirts to get started</p>
-        <Link href="/shop" className="inline-flex items-center gap-2 px-6 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+        <Link href="/shop" className="inline-flex items-center gap-2 px-6 py-3 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
           Shop Collection <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
@@ -108,7 +108,7 @@ export default function CartPage() {
             const itemVariants = variants[productId] || []
 
             return (
-              <div key={itemKey} className="border border-border bg-card hover:border-[#c4956a]/20 transition-colors">
+              <div key={itemKey} className="border border-border bg-card hover:border-[#262C66]/20 transition-colors">
                 {/* Main item row */}
                 <div className="flex gap-4 p-4">
                   <Link href={`/product/${item.slug}`} className="relative h-32 w-24 md:h-36 md:w-28 overflow-hidden bg-secondary flex-shrink-0 border border-border">
@@ -116,7 +116,7 @@ export default function CartPage() {
                   </Link>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <Link href={`/product/${item.slug}`} className="text-sm font-medium text-foreground hover:text-[#c4956a] transition-colors line-clamp-2">{item.name}</Link>
+                      <Link href={`/product/${item.slug}`} className="text-sm font-medium text-foreground hover:text-[#262C66] transition-colors line-clamp-2">{item.name}</Link>
                       <button onClick={() => removeItem(item._id)} className="text-muted-foreground hover:text-red-500 transition-colors flex-shrink-0 p-1">
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -135,7 +135,7 @@ export default function CartPage() {
                     {/* Edit size/color button */}
                     <button
                       onClick={() => handleEditItem(item)}
-                      className="mt-2 text-[10px] text-[#c4956a] uppercase tracking-wider font-medium hover:underline flex items-center gap-1"
+                      className="mt-2 text-[10px] text-[#262C66] uppercase tracking-wider font-medium hover:underline flex items-center gap-1"
                     >
                       Change Size/Color <ChevronDown className={`h-3 w-3 transition-transform ${isEditing ? "rotate-180" : ""}`} />
                     </button>
@@ -143,11 +143,11 @@ export default function CartPage() {
                     {/* Price and quantity */}
                     <div className="flex items-center justify-between mt-3">
                       <div className="flex items-center gap-1.5">
-                        <button onClick={() => updateQuantity(item._id, item.quantity - 1)} className="h-7 w-7 border border-border flex items-center justify-center hover:border-[#c4956a]/30 transition-colors">
+                        <button onClick={() => updateQuantity(item._id, item.quantity - 1)} className="h-7 w-7 border border-border flex items-center justify-center hover:border-[#262C66]/30 transition-colors">
                           <Minus className="h-3 w-3" />
                         </button>
                         <span className="text-xs w-7 text-center font-medium text-foreground">{item.quantity}</span>
-                        <button onClick={() => updateQuantity(item._id, item.quantity + 1)} className="h-7 w-7 border border-border flex items-center justify-center hover:border-[#c4956a]/30 transition-colors">
+                        <button onClick={() => updateQuantity(item._id, item.quantity + 1)} className="h-7 w-7 border border-border flex items-center justify-center hover:border-[#262C66]/30 transition-colors">
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
@@ -170,7 +170,7 @@ export default function CartPage() {
                             {[...new Set(itemVariants.map(v => v.size))].map(size => (
                               <button
                                 key={size}
-                                className={`px-3 py-1.5 text-xs border transition-colors ${item.size === size ? "border-[#c4956a] bg-[#c4956a]/10 text-[#c4956a] font-medium" : "border-border hover:border-[#c4956a]/30 text-foreground"}`}
+                                className={`px-3 py-1.5 text-xs border transition-colors ${item.size === size ? "border-[#262C66] bg-[#262C66]/10 text-[#262C66] font-medium" : "border-border hover:border-[#262C66]/30 text-foreground"}`}
                                 onClick={() => {
                                   const match = itemVariants.find(v => v.size === size && v.color?.name === item.color) || itemVariants.find(v => v.size === size)
                                   if (match) handleVariantChange(item, match)
@@ -188,7 +188,7 @@ export default function CartPage() {
                             {[...new Map(itemVariants.map(v => [v.color?.name, v.color])).values()].filter(Boolean).map((color: any) => (
                               <button
                                 key={color.name}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs border transition-colors ${item.color === color.name ? "border-[#c4956a] bg-[#c4956a]/10 font-medium" : "border-border hover:border-[#c4956a]/30"}`}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs border transition-colors ${item.color === color.name ? "border-[#262C66] bg-[#262C66]/10 font-medium" : "border-border hover:border-[#262C66]/30"}`}
                                 onClick={() => {
                                   const match = itemVariants.find(v => v.color?.name === color.name && v.size === item.size) || itemVariants.find(v => v.color?.name === color.name)
                                   if (match) handleVariantChange(item, match)
@@ -207,8 +207,8 @@ export default function CartPage() {
 
                 {/* Item-level delivery & return info */}
                 <div className="px-4 pb-3 flex items-center gap-4 text-[10px] text-muted-foreground">
-                  <span className="flex items-center gap-1"><Truck className="h-3 w-3 text-[#c4956a]" /> Delivery in 3-5 days</span>
-                  <span className="flex items-center gap-1"><RotateCcw className="h-3 w-3 text-[#c4956a]" /> 7-day easy returns</span>
+                  <span className="flex items-center gap-1"><Truck className="h-3 w-3 text-[#262C66]" /> Delivery in 3-5 days</span>
+                  <span className="flex items-center gap-1"><RotateCcw className="h-3 w-3 text-[#262C66]" /> 7-day easy returns</span>
                 </div>
               </div>
             )
@@ -232,10 +232,10 @@ export default function CartPage() {
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
                       onKeyDown={(e) => e.key === "Enter" && handleApplyCoupon()}
-                      className="w-full pl-9 pr-3 py-2.5 border border-border bg-background text-xs font-mono uppercase focus:outline-none focus:border-[#c4956a]/50 text-foreground placeholder:text-muted-foreground/50 placeholder:normal-case"
+                      className="w-full pl-9 pr-3 py-2.5 border border-border bg-background text-xs font-mono uppercase focus:outline-none focus:border-[#262C66]/50 text-foreground placeholder:text-muted-foreground/50 placeholder:normal-case"
                     />
                   </div>
-                  <button onClick={handleApplyCoupon} disabled={!code || applying} className="px-4 py-2.5 border border-[#c4956a]/30 text-[10px] font-medium uppercase tracking-wider text-[#c4956a] hover:bg-[#c4956a]/5 disabled:opacity-40 transition-colors">
+                  <button onClick={handleApplyCoupon} disabled={!code || applying} className="px-4 py-2.5 border border-[#262C66]/30 text-[10px] font-medium uppercase tracking-wider text-[#262C66] hover:bg-[#262C66]/5 disabled:opacity-40 transition-colors">
                     {applying ? "..." : "Apply"}
                   </button>
                 </div>
@@ -273,7 +273,7 @@ export default function CartPage() {
             </div>
 
             {shipping > 0 && (
-              <p className="text-[10px] text-[#c4956a] mt-2">Add ₹{(1599 - subtotal).toLocaleString()} more for free shipping</p>
+              <p className="text-[10px] text-[#262C66] mt-2">Add ₹{(1599 - subtotal).toLocaleString()} more for free shipping</p>
             )}
 
             <div className="border-t border-border mt-4 pt-4 flex justify-between font-semibold text-base">
@@ -285,7 +285,7 @@ export default function CartPage() {
               <p className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-1">You&apos;re saving ₹{discount.toLocaleString()} on this order</p>
             )}
 
-            <Link href="/checkout" className="block w-full mt-5 py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-center text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+            <Link href="/checkout" className="block w-full mt-5 py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-center text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
               Proceed to Checkout
             </Link>
           </div>
@@ -293,22 +293,22 @@ export default function CartPage() {
           {/* Trust */}
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="p-2.5 border border-border">
-              <Truck className="h-3.5 w-3.5 mx-auto text-[#c4956a]" />
+              <Truck className="h-3.5 w-3.5 mx-auto text-[#262C66]" />
               <p className="text-[9px] text-muted-foreground mt-1">Free Shipping ₹1,599+</p>
             </div>
             <div className="p-2.5 border border-border">
-              <RotateCcw className="h-3.5 w-3.5 mx-auto text-[#c4956a]" />
+              <RotateCcw className="h-3.5 w-3.5 mx-auto text-[#262C66]" />
               <p className="text-[9px] text-muted-foreground mt-1">7-Day Returns</p>
             </div>
             <div className="p-2.5 border border-border">
-              <Shield className="h-3.5 w-3.5 mx-auto text-[#c4956a]" />
+              <Shield className="h-3.5 w-3.5 mx-auto text-[#262C66]" />
               <p className="text-[9px] text-muted-foreground mt-1">Secure Checkout</p>
             </div>
           </div>
 
           {/* Return Policy Summary */}
           <div className="p-4 border border-border bg-card/50">
-            <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium mb-2">Return & Exchange Policy</p>
+            <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium mb-2">Return & Exchange Policy</p>
             <ul className="space-y-1.5 text-[11px] text-muted-foreground">
               <li className="flex items-start gap-2"><span className="text-emerald-500 mt-0.5">✓</span> 7-day hassle-free returns</li>
               <li className="flex items-start gap-2"><span className="text-emerald-500 mt-0.5">✓</span> Free exchange on size issues</li>
@@ -325,13 +325,13 @@ export default function CartPage() {
           <h2 className="text-sm font-medium text-foreground mb-5 uppercase tracking-wider">You May Also Like</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {recommendations.map((product: any) => (
-              <Link key={product._id} href={`/product/${product.slug}`} className="group border border-border hover:border-[#c4956a]/20 transition-colors">
+              <Link key={product._id} href={`/product/${product.slug}`} className="group border border-border hover:border-[#262C66]/20 transition-colors">
                 <div className="relative aspect-[3/4] bg-secondary overflow-hidden">
                   <Image src={product.images?.[0] || "/placeholder.jpg"} alt={product.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:768px) 50vw, 25vw" />
                 </div>
                 <div className="p-3">
                   <p className="text-xs font-medium text-foreground line-clamp-1">{product.name}</p>
-                  <p className="text-xs text-[#c4956a] font-semibold mt-1">₹{product.basePrice?.toLocaleString()}</p>
+                  <p className="text-xs text-[#262C66] font-semibold mt-1">₹{product.basePrice?.toLocaleString()}</p>
                 </div>
               </Link>
             ))}

@@ -165,7 +165,7 @@ Don't wait - the best sizes sell out fast!`)
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-xl font-medium tracking-tight text-foreground flex items-center gap-2">
-            <Crown className="h-5 w-5 text-[#c4956a]" /> VIP Waitlist
+            <Crown className="h-5 w-5 text-[#262C66]" /> VIP Waitlist
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">{entries.length} signups · Manage early access members</p>
         </div>
@@ -176,7 +176,7 @@ Don't wait - the best sizes sell out fast!`)
           <button onClick={openLaunchEmail} className="flex items-center gap-1.5 px-3 py-1.5 border border-emerald-600/40 text-emerald-600 text-[10px] font-medium uppercase tracking-wider hover:bg-emerald-600/10 transition-colors">
             <Mail className="h-3 w-3" /> Custom Launch Email
           </button>
-          <button onClick={openBulkEmail} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider">
+          <button onClick={openBulkEmail} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider">
             <Mail className="h-3 w-3" /> Email All
           </button>
           <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium text-foreground hover:bg-muted/50 transition-colors">
@@ -188,7 +188,7 @@ Don't wait - the best sizes sell out fast!`)
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3">
         <div className="p-3 border border-border bg-card">
-          <div className="flex items-center gap-2"><Users className="h-3.5 w-3.5 text-[#c4956a]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</span></div>
+          <div className="flex items-center gap-2"><Users className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</span></div>
           <p className="text-xl font-light text-foreground mt-1">{entries.length}</p>
         </div>
         <div className="p-3 border border-border bg-card">
@@ -216,7 +216,7 @@ Don't wait - the best sizes sell out fast!`)
                 <p className="text-[10px] text-muted-foreground mt-0.5">{entry.phone || "No phone"} · {new Date(entry.createdAt).toLocaleDateString("en-IN")}</p>
               </div>
               <div className="flex items-center gap-1 flex-shrink-0">
-                <button onClick={() => openSingleEmail(entry.email)} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-[#c4956a] hover:border-[#c4956a]/30 transition-colors">
+                <button onClick={() => openSingleEmail(entry.email)} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-[#262C66] hover:border-[#262C66]/30 transition-colors">
                   <Mail className="h-3.5 w-3.5" />
                 </button>
                 <button onClick={() => setDeleteConfirm(entry._id)} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-red-500 hover:border-red-500/30 transition-colors">
@@ -254,7 +254,7 @@ Don't wait - the best sizes sell out fast!`)
                 <td className="p-2.5 text-muted-foreground">{new Date(entry.createdAt).toLocaleDateString("en-IN")}</td>
                 <td className="p-2.5 text-right">
                   <div className="flex items-center justify-end gap-1">
-                    <button onClick={() => openSingleEmail(entry.email)} className="h-6 w-6 border border-border flex items-center justify-center text-muted-foreground hover:text-[#c4956a] hover:border-[#c4956a]/30 transition-colors" title="Send Email">
+                    <button onClick={() => openSingleEmail(entry.email)} className="h-6 w-6 border border-border flex items-center justify-center text-muted-foreground hover:text-[#262C66] hover:border-[#262C66]/30 transition-colors" title="Send Email">
                       <Mail className="h-3 w-3" />
                     </button>
                     <button onClick={() => setDeleteConfirm(entry._id)} className="h-6 w-6 border border-border flex items-center justify-center text-muted-foreground hover:text-red-500 hover:border-red-500/30 transition-colors" title="Delete">
@@ -277,7 +277,7 @@ Don't wait - the best sizes sell out fast!`)
             {/* Modal Header */}
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
-                {emailModal.type === "launch" ? <Zap className="h-4 w-4 text-emerald-500" /> : <Mail className="h-4 w-4 text-[#c4956a]" />}
+                {emailModal.type === "launch" ? <Zap className="h-4 w-4 text-emerald-500" /> : <Mail className="h-4 w-4 text-[#262C66]" />}
                 <h2 className="text-sm font-medium text-foreground">
                   {emailModal.type === "launch" ? "Send Launch Day Access" : emailModal.type === "bulk" ? `Email All (${entries.length} members)` : `Email ${emailModal.email}`}
                 </h2>
@@ -301,7 +301,7 @@ Don't wait - the best sizes sell out fast!`)
                   type="text"
                   value={emailSubject}
                   onChange={(e) => setEmailSubject(e.target.value)}
-                  className="w-full mt-1.5 px-3 py-2.5 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors"
+                  className="w-full mt-1.5 px-3 py-2.5 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors"
                 />
               </div>
 
@@ -311,12 +311,12 @@ Don't wait - the best sizes sell out fast!`)
                   value={emailMessage}
                   onChange={(e) => setEmailMessage(e.target.value)}
                   rows={emailModal.type === "launch" ? 12 : 5}
-                  className="w-full mt-1.5 px-3 py-2.5 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors resize-none"
+                  className="w-full mt-1.5 px-3 py-2.5 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors resize-none"
                 />
               </div>
 
               <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-                <input type="checkbox" checked={includeCarousel} onChange={(e) => setIncludeCarousel(e.target.checked)} className="accent-[#c4956a]" />
+                <input type="checkbox" checked={includeCarousel} onChange={(e) => setIncludeCarousel(e.target.checked)} className="accent-[#262C66]" />
                 Include a product carousel (4 random featured products, picked fresh at send time)
               </label>
             </div>
@@ -333,7 +333,7 @@ Don't wait - the best sizes sell out fast!`)
               <button
                 onClick={handleSendEmail}
                 disabled={sending || !emailSubject || !emailMessage}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase disabled:opacity-50 transition-opacity"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase disabled:opacity-50 transition-opacity"
               >
                 <Send className="h-3 w-3" />
                 {sending ? "Sending..." : emailModal.type === "single" ? "Send Email" : `Send to ${entries.length} Members`}

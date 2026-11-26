@@ -119,7 +119,7 @@ export default function ProductRecommendations({ currentProductId, currentCatego
       {/* Section Header */}
       <div className="flex items-end justify-between mb-6 md:mb-8">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium">Complete Your Look</p>
+          <p className="text-[10px] uppercase tracking-[0.25em] text-[#262C66] font-medium">Complete Your Look</p>
           <h2 className="text-xl md:text-2xl font-light tracking-tight mt-1 text-foreground">You May Also Like</h2>
         </div>
         <Link href="/shop" className="group flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
@@ -142,7 +142,7 @@ export default function ProductRecommendations({ currentProductId, currentCatego
           return (
             <div key={product._id} className="group">
               <Link href={`/product/${product.slug}`} className="block">
-                <div className="relative aspect-[3/4] bg-card overflow-hidden border border-border group-hover:border-[#c4956a]/30 transition-colors mb-2">
+                <div className="relative aspect-[3/4] bg-card overflow-hidden border border-border group-hover:border-[#262C66]/30 transition-colors mb-2">
                   {displayImage && (
                     <Image
                       src={displayImage}
@@ -211,7 +211,7 @@ export default function ProductRecommendations({ currentProductId, currentCatego
                 className={`mt-2 w-full py-2 flex items-center justify-center gap-1.5 text-[10px] font-medium tracking-wider uppercase border transition-all ${
                   addedId === `${product._id}-${firstVariant.sku}`
                     ? "bg-emerald-600 text-white border-emerald-600"
-                    : "border-border text-foreground hover:border-[#c4956a] hover:bg-[#c4956a]/5"
+                    : "border-border text-foreground hover:border-[#262C66] hover:bg-[#262C66]/5"
                 }`}
               >
                 {addedId === `${product._id}-${firstVariant.sku}` ? (
@@ -227,13 +227,13 @@ export default function ProductRecommendations({ currentProductId, currentCatego
 
       {/* Engaging content */}
       <div className="mt-10 p-6 md:p-8 bg-card/50 border border-border text-center">
-        <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium mb-2">Customers Also Prefer</p>
+        <p className="text-[10px] uppercase tracking-[0.25em] text-[#262C66] font-medium mb-2">Customers Also Prefer</p>
         <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
           Pair your selection with pieces from our other collections. Our customers love mixing kurtas with linen shirts for a versatile wardrobe that transitions effortlessly from casual to semi-formal.
         </p>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 mt-4 text-xs uppercase tracking-wider font-medium text-[#c4956a] border-b border-[#c4956a]/30 pb-0.5 hover:border-[#c4956a] transition-colors"
+          className="inline-flex items-center gap-2 mt-4 text-xs uppercase tracking-wider font-medium text-[#262C66] border-b border-[#262C66]/30 pb-0.5 hover:border-[#262C66] transition-colors"
         >
           Explore Full Collection <ArrowRight className="h-3 w-3" />
         </Link>

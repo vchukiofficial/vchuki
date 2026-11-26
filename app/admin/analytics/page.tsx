@@ -56,7 +56,7 @@ export default function AdminAnalyticsPage() {
             <option value={30}>Last 30 days</option>
             <option value={90}>Last 90 days</option>
           </select>
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export
           </button>
         </div>
@@ -74,7 +74,7 @@ export default function AdminAnalyticsPage() {
       <div className="grid lg:grid-cols-2 gap-4">
         {/* Top Pages */}
         <div className="p-4 border border-border bg-card">
-          <h3 className="text-sm font-medium text-foreground mb-4 flex items-center gap-2"><Activity className="h-3.5 w-3.5 text-[#c4956a]" /> Top Pages</h3>
+          <h3 className="text-sm font-medium text-foreground mb-4 flex items-center gap-2"><Activity className="h-3.5 w-3.5 text-[#262C66]" /> Top Pages</h3>
           {tracking?.pageBreakdown?.length > 0 ? (
             <div className="space-y-2">
               {tracking.pageBreakdown.slice(0, 10).map((page: any, i: number) => {
@@ -94,7 +94,7 @@ export default function AdminAnalyticsPage() {
                       </div>
                     </div>
                     <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-[#c4956a]/60 rounded-full transition-all" style={{ width: `${barWidth}%` }} />
+                      <div className="h-full bg-[#262C66]/60 rounded-full transition-all" style={{ width: `${barWidth}%` }} />
                     </div>
                   </div>
                 )
@@ -110,7 +110,7 @@ export default function AdminAnalyticsPage() {
           <h3 className="text-sm font-medium text-foreground mb-4">Device Breakdown</h3>
           <div className="grid grid-cols-3 gap-3 text-center mb-4">
             <div className="p-3 border border-border">
-              <Smartphone className="h-4 w-4 mx-auto text-[#c4956a]" />
+              <Smartphone className="h-4 w-4 mx-auto text-[#262C66]" />
               <p className="text-lg font-light text-foreground mt-1">{Math.round(((deviceMap.mobile || 0) / totalDevices) * 100)}%</p>
               <p className="text-[9px] text-muted-foreground">Mobile ({deviceMap.mobile || 0})</p>
             </div>
@@ -167,7 +167,7 @@ export default function AdminAnalyticsPage() {
 
       {/* Identified Visitors — logged-in users, for remarketing */}
       <div className="p-4 border border-border bg-card">
-        <h3 className="text-sm font-medium text-foreground mb-1 flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-[#c4956a]" /> Identified Visitors</h3>
+        <h3 className="text-sm font-medium text-foreground mb-1 flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-[#262C66]" /> Identified Visitors</h3>
         <p className="text-[10px] text-muted-foreground mb-4">Logged-in customers browsing the site in this period — reach out to convert them</p>
         {tracking?.identifiedVisitors?.length > 0 ? (
           <div className="overflow-x-auto">
@@ -185,7 +185,7 @@ export default function AdminAnalyticsPage() {
                   <tr key={v._id}>
                     <td className="p-2">
                       <p className="font-medium text-foreground">{v.name || "—"}</p>
-                      <a href={`mailto:${v.email}`} className="text-[#c4956a] hover:underline">{v.email}</a>
+                      <a href={`mailto:${v.email}`} className="text-[#262C66] hover:underline">{v.email}</a>
                     </td>
                     <td className="p-2 text-foreground">{v.pageCount}</td>
                     <td className="p-2 text-foreground">{v.views}</td>
@@ -213,8 +213,8 @@ export default function AdminAnalyticsPage() {
                 const height = (count / max) * 100
                 return (
                   <div key={h} className="flex-1 flex flex-col items-center gap-0.5" title={`${h}:00 — ${count} views`}>
-                    <div className="w-full bg-[#c4956a]/20 rounded-t relative" style={{ height: `${Math.max(height, 2)}%` }}>
-                      <div className="absolute inset-0 bg-[#c4956a]/60 rounded-t" style={{ height: `${height}%` }} />
+                    <div className="w-full bg-[#262C66]/20 rounded-t relative" style={{ height: `${Math.max(height, 2)}%` }}>
+                      <div className="absolute inset-0 bg-[#262C66]/60 rounded-t" style={{ height: `${height}%` }} />
                     </div>
                     {h % 4 === 0 && <span className="text-[7px] text-muted-foreground">{h}h</span>}
                   </div>

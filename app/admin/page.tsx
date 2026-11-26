@@ -156,7 +156,7 @@ function TodayTile({ href, label, value, sub, tone }: { href: string; label: str
     ? "border-amber-500/30 bg-amber-500/5"
     : "bg-card hover:shadow-sm"
   return (
-    <Link href={href} className={`p-4 rounded-lg border transition-all hover:border-[#c4956a]/40 ${toneClass}`}>
+    <Link href={href} className={`p-4 rounded-lg border transition-all hover:border-[#262C66]/40 ${toneClass}`}>
       <p className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground font-medium">{label}</p>
       <p className={`text-2xl font-semibold mt-1 tracking-tight ${tone === "red" ? "text-red-600" : tone === "amber" ? "text-amber-600" : ""}`}>{value}</p>
       <p className="text-[10px] text-muted-foreground mt-0.5">{sub}</p>

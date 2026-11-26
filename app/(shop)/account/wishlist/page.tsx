@@ -71,14 +71,14 @@ export default function WishlistPage() {
         <div className="text-center py-16 border border-border">
           <Heart className="h-8 w-8 mx-auto text-muted-foreground/30 mb-3" />
           <p className="text-sm text-muted-foreground mb-4">Your wishlist is empty</p>
-          <Link href="/shop" className="inline-block px-6 py-2.5 border border-[#c4956a] text-[#c4956a] text-xs font-medium uppercase tracking-wider hover:bg-[#c4956a]/5 transition-colors">
+          <Link href="/shop" className="inline-block px-6 py-2.5 border border-[#262C66] text-[#262C66] text-xs font-medium uppercase tracking-wider hover:bg-[#262C66]/5 transition-colors">
             Browse Collection
           </Link>
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {products.map((product) => (
-            <div key={product._id} className="group border border-border hover:border-[#c4956a]/20 transition-colors">
+            <div key={product._id} className="group border border-border hover:border-[#262C66]/20 transition-colors">
               <Link href={`/product/${product.slug}`} className="block">
                 <div className="relative aspect-[3/4] bg-card overflow-hidden">
                   {product.images?.[0] && (
@@ -110,7 +110,7 @@ export default function WishlistPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleAddToCart(product)}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 transition-opacity"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 transition-opacity"
                   >
                     <ShoppingCart className="h-3 w-3" /> Add to Bag
                   </button>

@@ -105,7 +105,7 @@ export default function AdminReturnsPage() {
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
         </div>
@@ -115,14 +115,14 @@ export default function AdminReturnsPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><RotateCcw className="h-3.5 w-3.5 text-amber-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Returns</span></div><p className="text-xl font-light text-foreground mt-1">{returns.length}</p></div>
         <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><XCircle className="h-3.5 w-3.5 text-red-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Cancelled</span></div><p className="text-xl font-light text-foreground mt-1">{cancelled.length}</p></div>
-        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><IndianRupee className="h-3.5 w-3.5 text-[#c4956a]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Refund Value</span></div><p className="text-xl font-light text-foreground mt-1">₹{totalRefund.toLocaleString()}</p></div>
+        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><IndianRupee className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Refund Value</span></div><p className="text-xl font-light text-foreground mt-1">₹{totalRefund.toLocaleString()}</p></div>
         <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-emerald-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Return Rate</span></div><p className="text-xl font-light text-foreground mt-1">{orders.length > 0 ? ((allReturns.length / orders.length) * 100).toFixed(1) : 0}%</p></div>
       </div>
 
       {/* Select All */}
       {allReturns.length > 0 && (
         <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
-          <input type="checkbox" checked={selected.size === allReturns.length && allReturns.length > 0} onChange={toggleAll} className="accent-[#c4956a]" />
+          <input type="checkbox" checked={selected.size === allReturns.length && allReturns.length > 0} onChange={toggleAll} className="accent-[#262C66]" />
           Select All ({allReturns.length})
         </label>
       )}
@@ -136,10 +136,10 @@ export default function AdminReturnsPage() {
       ) : (
         <div className="space-y-2">
           {allReturns.map(order => (
-            <div key={order._id} className={`p-4 border bg-card transition-colors ${selected.has(order._id) ? "border-[#c4956a]/30 bg-[#c4956a]/5" : "border-border"}`}>
+            <div key={order._id} className={`p-4 border bg-card transition-colors ${selected.has(order._id) ? "border-[#262C66]/30 bg-[#262C66]/5" : "border-border"}`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#c4956a]" />
+                  <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#262C66]" />
                   <div className={`h-8 w-8 rounded-full flex items-center justify-center ${order.shippingStatus === "returned" ? "bg-amber-500/10" : "bg-red-500/10"}`}>
                     {order.shippingStatus === "returned" ? <RotateCcw className="h-3.5 w-3.5 text-amber-500" /> : <XCircle className="h-3.5 w-3.5 text-red-500" />}
                   </div>

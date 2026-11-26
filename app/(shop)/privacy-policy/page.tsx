@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
           <p className="mt-2">If you encounter such activity, immediately:</p>
           <ul className="list-disc pl-5 space-y-1 mt-1">
             <li>Report to the National Cyber Crime Helpline: <strong>1930</strong></li>
-            <li>File a complaint at: <a href="https://cybercrime.gov.in" className="text-[#c4956a] underline">cybercrime.gov.in</a></li>
+            <li>File a complaint at: <a href="https://cybercrime.gov.in" className="text-[#262C66] underline">cybercrime.gov.in</a></li>
             <li>Contact us at {BUSINESS.email.support} with details</li>
           </ul>
         </div>

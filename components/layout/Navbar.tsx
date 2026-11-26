@@ -92,7 +92,7 @@ export default function Navbar() {
                     className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors font-medium inline-flex items-center gap-0.5"
                   >
                     {cat.label}
-                    {cat.isNew && <span className="ml-1 px-1 py-px text-[7px] leading-none tracking-wider bg-[#c4956a] text-white">NEW</span>}
+                    {cat.isNew && <span className="ml-1 px-1 py-px text-[7px] leading-none tracking-wider bg-[#262C66] text-white">NEW</span>}
                     <ChevronDown className={`h-3 w-3 transition-transform ${activeDropdown === cat.slug ? "rotate-180" : ""}`} />
                   </button>
 
@@ -112,7 +112,7 @@ export default function Navbar() {
                         <div className={`grid ${cat.subcategories.length > 1 ? "grid-cols-2" : "grid-cols-1 max-w-[170px] mx-auto"} gap-3 mb-4`}>
                           {cat.subcategories.map((sub) => (
                             <Link key={sub.slug} href={`/shop/${sub.slug}`} className="group block">
-                              <div className="relative aspect-[3/4] bg-gradient-to-b from-card/50 to-background border border-border overflow-hidden group-hover:border-[#c4956a]/40 transition-colors">
+                              <div className="relative aspect-[3/4] bg-gradient-to-b from-card/50 to-background border border-border overflow-hidden group-hover:border-[#262C66]/40 transition-colors">
                                 <Image
                                   src={sub.image}
                                   alt={sub.name}
@@ -121,7 +121,7 @@ export default function Navbar() {
                                   sizes="160px"
                                 />
                                 {!sub.launched && (
-                                  <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[8px] uppercase tracking-wider bg-[#2a1f14] text-[#f5e6d3]">Soon</span>
+                                  <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[8px] uppercase tracking-wider bg-[#262C66] text-[#FFFFFF]">Soon</span>
                                 )}
                               </div>
                               <p className="text-[10px] uppercase tracking-wider text-center mt-2 font-medium text-muted-foreground group-hover:text-foreground transition-colors">{sub.name}</p>
@@ -138,7 +138,7 @@ export default function Navbar() {
                               <button
                                 key={color.name}
                                 onMouseEnter={() => setSelectedColor((p) => ({ ...p, [cat.slug]: idx }))}
-                                className={`w-5 h-5 rounded-full border-2 transition-transform hover:scale-125 ${(selectedColor[cat.slug] || 0) === idx ? "border-[#c4956a] scale-110" : "border-border"}`}
+                                className={`w-5 h-5 rounded-full border-2 transition-transform hover:scale-125 ${(selectedColor[cat.slug] || 0) === idx ? "border-[#262C66] scale-110" : "border-border"}`}
                                 style={{ backgroundColor: color.hex }}
                                 title={color.name}
                               />
@@ -150,7 +150,7 @@ export default function Navbar() {
                         {/* CTA */}
                         <Link
                           href={`/shop/${cat.slug}`}
-                          className="block w-full py-2.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-center text-[10px] font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
+                          className="block w-full py-2.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-center text-[10px] font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
                         >
                           View All {cat.label}
                         </Link>
@@ -181,7 +181,7 @@ export default function Navbar() {
               <Heart className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
             </Link>
             {session?.user?.role === "admin" && (
-              <Link href="/admin" className="hidden md:block text-[11px] uppercase tracking-[0.1em] text-[#c4956a] hover:text-[#d4a574] transition-colors font-medium">
+              <Link href="/admin" className="hidden md:block text-[11px] uppercase tracking-[0.1em] text-[#262C66] hover:text-[#E2BC4F] transition-colors font-medium">
                 Admin
               </Link>
             )}
@@ -197,7 +197,7 @@ export default function Navbar() {
             <button onClick={toggleCart} className="relative" aria-label="Cart">
               <ShoppingCart className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
               {items.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#c4956a] text-white text-[8px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#262C66] text-white text-[8px] font-bold flex items-center justify-center">
                   {items.length}
                 </span>
               )}
@@ -222,18 +222,18 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 220 }}
-              className="absolute left-0 top-0 h-full w-[85vw] max-w-[320px] bg-[#2a1f14] overflow-y-auto"
+              className="absolute left-0 top-0 h-full w-[85vw] max-w-[320px] bg-[#262C66] overflow-y-auto"
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-5 border-b border-[#c4956a]/15">
+              <div className="flex items-center justify-between p-5 border-b border-[#262C66]/15">
                 <div className="flex items-center gap-2.5">
                   <Image src="/marko.png" alt="VCHUKI" width={32} height={32} className="invert" />
                   <div>
-                    <span className="text-[11px] font-bold tracking-[0.25em] text-[#f5e6d3] block leading-none">VCHUKI</span>
-                    <span className="text-[7px] tracking-[0.12em] text-[#c4956a] block mt-0.5">PREMIUM MENSWEAR</span>
+                    <span className="text-[11px] font-bold tracking-[0.25em] text-[#FFFFFF] block leading-none">VCHUKI</span>
+                    <span className="text-[7px] tracking-[0.12em] text-[#262C66] block mt-0.5">PREMIUM MENSWEAR</span>
                   </div>
                 </div>
-                <button onClick={() => setMobileOpen(false)} className="h-8 w-8 flex items-center justify-center border border-[#f5e6d3]/10 text-[#f5e6d3]/60 hover:text-[#f5e6d3]">
+                <button onClick={() => setMobileOpen(false)} className="h-8 w-8 flex items-center justify-center border border-[#FFFFFF]/10 text-[#FFFFFF]/60 hover:text-[#FFFFFF]">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -245,10 +245,10 @@ export default function Navbar() {
                   <Link
                     href="/shop"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-3.5 px-4 text-[#f5e6d3] text-sm font-medium tracking-wide hover:bg-[#c4956a]/10 transition-colors"
+                    className="flex items-center justify-between py-3.5 px-4 text-[#FFFFFF] text-sm font-medium tracking-wide hover:bg-[#262C66]/10 transition-colors"
                   >
                     Shop All
-                    <ChevronDown className="h-3.5 w-3.5 text-[#c4956a] -rotate-90" />
+                    <ChevronDown className="h-3.5 w-3.5 text-[#262C66] -rotate-90" />
                   </Link>
 
                   {CATEGORIES.map((cat, i) => (
@@ -259,9 +259,9 @@ export default function Navbar() {
                       transition={{ delay: 0.05 + i * 0.04 }}
                     >
                       <div className="py-3 px-4">
-                        <Link href={`/shop/${cat.slug}`} onClick={() => setMobileOpen(false)} className="flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-[#c4956a] font-medium mb-2">
+                        <Link href={`/shop/${cat.slug}`} onClick={() => setMobileOpen(false)} className="flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-[#262C66] font-medium mb-2">
                           {cat.label}
-                          {cat.isNew && <span className="px-1 py-px text-[7px] leading-none bg-[#c4956a] text-[#2a1f14]">NEW</span>}
+                          {cat.isNew && <span className="px-1 py-px text-[7px] leading-none bg-[#E2BC4F] text-[#1A1608]">NEW</span>}
                         </Link>
                         <div className="space-y-0.5">
                           {cat.subcategories.map((sub) => (
@@ -269,13 +269,13 @@ export default function Navbar() {
                               key={sub.slug}
                               href={`/shop/${sub.slug}`}
                               onClick={() => setMobileOpen(false)}
-                              className="flex items-center gap-3 py-2.5 px-3 text-[#f5e6d3]/70 text-[13px] hover:text-[#f5e6d3] hover:bg-[#c4956a]/5 transition-colors rounded"
+                              className="flex items-center gap-3 py-2.5 px-3 text-[#FFFFFF]/70 text-[13px] hover:text-[#FFFFFF] hover:bg-[#262C66]/5 transition-colors rounded"
                             >
-                              <div className="w-8 h-8 rounded border border-[#c4956a]/20 overflow-hidden flex-shrink-0">
+                              <div className="w-8 h-8 rounded border border-[#262C66]/20 overflow-hidden flex-shrink-0">
                                 <Image src={sub.image} alt={sub.name} width={32} height={32} className="object-contain" />
                               </div>
                               {sub.name}
-                              {!sub.launched && <span className="ml-auto text-[8px] uppercase tracking-wider text-[#c4956a]/70">Soon</span>}
+                              {!sub.launched && <span className="ml-auto text-[8px] uppercase tracking-wider text-[#262C66]/70">Soon</span>}
                             </Link>
                           ))}
                         </div>
@@ -283,7 +283,7 @@ export default function Navbar() {
                         {cat.colors.length > 0 && (
                         <div className="flex gap-1.5 mt-2 px-3">
                           {cat.colors.slice(0, 5).map((c) => (
-                            <div key={c.name} className="w-4 h-4 rounded-full border border-[#f5e6d3]/10" style={{ backgroundColor: c.hex }} title={c.name} />
+                            <div key={c.name} className="w-4 h-4 rounded-full border border-[#FFFFFF]/10" style={{ backgroundColor: c.hex }} title={c.name} />
                           ))}
                         </div>
                         )}
@@ -293,7 +293,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Divider */}
-                <div className="my-5 border-t border-[#c4956a]/15" />
+                <div className="my-5 border-t border-[#262C66]/15" />
 
                 {/* Secondary Links */}
                 <div className="space-y-0.5">
@@ -306,34 +306,34 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block py-2.5 px-4 text-[12px] uppercase tracking-[0.12em] text-[#f5e6d3]/40 hover:text-[#f5e6d3]/80 transition-colors"
+                      className="block py-2.5 px-4 text-[12px] uppercase tracking-[0.12em] text-[#FFFFFF]/40 hover:text-[#FFFFFF]/80 transition-colors"
                     >
                       {link.label}
                     </Link>
                   ))}
                   {session?.user?.role === "admin" && (
-                    <Link href="/admin" onClick={() => setMobileOpen(false)} className="block py-2.5 px-4 text-[12px] uppercase tracking-[0.12em] text-[#c4956a] font-medium">
+                    <Link href="/admin" onClick={() => setMobileOpen(false)} className="block py-2.5 px-4 text-[12px] uppercase tracking-[0.12em] text-[#262C66] font-medium">
                       Admin Panel
                     </Link>
                   )}
                 </div>
 
                 {/* Divider */}
-                <div className="my-5 border-t border-[#c4956a]/15" />
+                <div className="my-5 border-t border-[#262C66]/15" />
 
                 {/* CTA */}
                 <Link
                   href="/shop"
                   onClick={() => setMobileOpen(false)}
-                  className="block w-full py-3 text-center bg-[#c4956a] text-[#2a1f14] text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-[#d4a574] transition-colors"
+                  className="block w-full py-3 text-center bg-[#E2BC4F] text-[#1A1608] text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-[#E2BC4F] transition-colors"
                 >
                   Shop Collection
                 </Link>
 
                 {/* Trust */}
-                <div className="mt-6 flex items-center justify-center gap-3 text-[9px] text-[#f5e6d3]/25">
+                <div className="mt-6 flex items-center justify-center gap-3 text-[9px] text-[#FFFFFF]/25">
                   <span>Free Shipping ₹1,599+</span>
-                  <span className="w-1 h-1 rounded-full bg-[#f5e6d3]/15" />
+                  <span className="w-1 h-1 rounded-full bg-[#FFFFFF]/15" />
                   <span>COD Available</span>
                 </div>
               </div>

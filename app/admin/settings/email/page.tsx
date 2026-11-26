@@ -63,7 +63,7 @@ export default function EmailSettingsPage() {
             <span className={`w-2 h-2 rounded-full ${config.isActive ? "bg-emerald-500 animate-pulse" : "bg-red-500"}`} />
             {config.isActive ? "Active" : "Inactive"}
           </span>
-          <button onClick={handleEnable} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleEnable} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             {config.isActive ? "Disable" : "Enable"}
           </button>
         </div>
@@ -75,22 +75,22 @@ export default function EmailSettingsPage() {
         <div className="grid md:grid-cols-2 gap-3">
           <div className="md:col-span-2">
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">API Key *</label>
-            <input type="password" value={config.apiKey} onChange={e => setConfig({ ...config, apiKey: e.target.value })} placeholder="re_..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input type="password" value={config.apiKey} onChange={e => setConfig({ ...config, apiKey: e.target.value })} placeholder="re_..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">From Email</label>
-            <input value={config.fromEmail} onChange={e => setConfig({ ...config, fromEmail: e.target.value })} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.fromEmail} onChange={e => setConfig({ ...config, fromEmail: e.target.value })} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">From Name</label>
-            <input value={config.fromName} onChange={e => setConfig({ ...config, fromName: e.target.value })} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.fromName} onChange={e => setConfig({ ...config, fromName: e.target.value })} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Reply-To Email</label>
-            <input value={config.replyTo} onChange={e => setConfig({ ...config, replyTo: e.target.value })} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.replyTo} onChange={e => setConfig({ ...config, replyTo: e.target.value })} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
         </div>
-        <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+        <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
           {saving ? "Saving..." : "Save Configuration"}
         </button>
         {testResult && !testResult.startsWith("✓") && <p className="text-xs text-foreground">{testResult}</p>}
@@ -100,7 +100,7 @@ export default function EmailSettingsPage() {
       <div className="p-4 border border-border bg-card space-y-3">
         <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Send className="h-4 w-4 text-purple-500" /> Send Test Email</h3>
         <div className="flex gap-2">
-          <input type="email" value={testEmail} onChange={e => setTestEmail(e.target.value)} placeholder="test@example.com" className="flex-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+          <input type="email" value={testEmail} onChange={e => setTestEmail(e.target.value)} placeholder="test@example.com" className="flex-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           <button onClick={handleTestEmail} disabled={!testEmail} className="px-4 py-2 bg-purple-600 text-white text-[10px] font-medium uppercase tracking-wider hover:bg-purple-700 disabled:opacity-40">Send Test</button>
         </div>
         {testResult?.startsWith("✓") && <p className="text-xs text-emerald-600">{testResult}</p>}

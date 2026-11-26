@@ -138,7 +138,7 @@ export function QuickViewModal({ product, siblings = [], onClose, onSelectSiblin
                       <button
                         key={i}
                         onClick={() => setActiveImg(i)}
-                        className={`h-1.5 rounded-full transition-all ${i === activeImg ? "w-4 bg-[#c4956a]" : "w-1.5 bg-white/60"}`}
+                        className={`h-1.5 rounded-full transition-all ${i === activeImg ? "w-4 bg-[#262C66]" : "w-1.5 bg-white/60"}`}
                       />
                     ))}
                   </div>
@@ -166,7 +166,7 @@ export function QuickViewModal({ product, siblings = [], onClose, onSelectSiblin
                           onClick={() => onSelectSibling?.(sib)}
                           title={sib.variantColor?.name}
                           className={`w-7 h-7 rounded-full border-2 transition-all ${
-                            sib._id === product._id ? "border-[#c4956a]" : "border-border hover:border-[#c4956a]/50"
+                            sib._id === product._id ? "border-[#262C66]" : "border-border hover:border-[#262C66]/50"
                           }`}
                           style={{ backgroundColor: sib.variantColor?.hex }}
                         />
@@ -191,8 +191,8 @@ export function QuickViewModal({ product, siblings = [], onClose, onSelectSiblin
                               outOfStock
                                 ? "border-border text-muted-foreground/40 line-through cursor-not-allowed"
                                 : activeSize === size
-                                ? "border-[#c4956a] bg-[#c4956a] text-white"
-                                : "border-border text-foreground hover:border-[#c4956a]/60"
+                                ? "border-[#262C66] bg-[#262C66] text-white"
+                                : "border-border text-foreground hover:border-[#262C66]/60"
                             }`}
                           >
                             {size}
@@ -207,13 +207,13 @@ export function QuickViewModal({ product, siblings = [], onClose, onSelectSiblin
                   onClick={handleAdd}
                   disabled={added || activeSizeStock <= 0}
                   className={`w-full py-3 text-xs font-medium tracking-wider uppercase transition-all flex items-center justify-center gap-2 disabled:opacity-50 ${
-                    added ? "bg-emerald-600 text-white" : "bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] hover:opacity-90"
+                    added ? "bg-emerald-600 text-white" : "bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] hover:opacity-90"
                   }`}
                 >
                   {added ? <><Check className="h-4 w-4" /> Added to Bag</> : activeSizeStock <= 0 ? "Out of Stock" : <><ShoppingCart className="h-4 w-4" /> Add to Bag</>}
                 </button>
 
-                <Link href={productHref} onClick={onClose} className="block text-center text-xs text-[#c4956a] hover:underline">
+                <Link href={productHref} onClick={onClose} className="block text-center text-xs text-[#262C66] hover:underline">
                   View full details
                 </Link>
               </div>

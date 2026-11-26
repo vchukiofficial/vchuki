@@ -109,7 +109,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left - Brand Visual */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-[#2a1f14] items-center justify-center overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 relative bg-[#262C66] items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <video
             autoPlay
@@ -120,21 +120,21 @@ export default function LoginPage() {
           >
             <source src="/VCHUKI_–_QUIET_LUXURY_GRWM_REE (2).mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2a1f14]/80 to-[#2a1f14]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#262C66]/80 to-[#262C66]/40" />
         </div>
         <div className="absolute inset-0 heritage-pattern opacity-20" />
         <div className="relative z-10 p-12 max-w-md">
           <div className="flex items-center gap-2 mb-8">
             <Image src="/marko.png" alt="VCHUKI" width={28} height={28} className="invert" />
-            <span className="text-[#f5e6d3] text-lg font-semibold tracking-[0.25em]">VCHUKI</span>
+            <span className="text-[#FFFFFF] text-lg font-semibold tracking-[0.25em]">VCHUKI</span>
           </div>
-          <h2 className="text-[#f5e6d3] text-3xl font-light leading-snug">
+          <h2 className="text-[#FFFFFF] text-3xl font-light leading-snug">
             Premium linen<br />for the modern man.
           </h2>
-          <p className="text-[#f5e6d3]/50 text-sm mt-4 leading-relaxed">
+          <p className="text-[#FFFFFF]/50 text-sm mt-4 leading-relaxed">
             Join thousands of men who trust VCHUKI for quality, style, and confidence. Crafted in Jodhpur with heritage craftsmanship.
           </p>
-          <div className="flex gap-6 mt-8 text-[#c4956a] text-xs font-medium">
+          <div className="flex gap-6 mt-8 text-[#E2BC4F] text-xs font-medium">
             <span>20+ Products</span>
             <span>Premium Quality</span>
             <span>4.8★ Rating</span>
@@ -150,7 +150,7 @@ export default function LoginPage() {
             <Image src="/marko.png" alt="VCHUKI" width={36} height={36} className="dark:invert" />
             <div>
               <span className="text-sm font-bold tracking-[0.3em] text-foreground block leading-none">VCHUKI</span>
-              <span className="text-[7px] tracking-[0.12em] text-[#c4956a] block mt-0.5">PREMIUM MENSWEAR</span>
+              <span className="text-[7px] tracking-[0.12em] text-[#262C66] block mt-0.5">PREMIUM MENSWEAR</span>
             </div>
           </div>
 
@@ -175,7 +175,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     required
-                    className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50"
+                    className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -183,7 +183,7 @@ export default function LoginPage() {
                 <div>
                   <div className="flex items-center justify-between">
                     <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Password</label>
-                    <Link href="/auth/forgot-password" className="text-[10px] text-[#c4956a] hover:underline">Forgot Password?</Link>
+                    <Link href="/auth/forgot-password" className="text-[10px] text-[#262C66] hover:underline">Forgot Password?</Link>
                   </div>
                   <div className="relative">
                     <input
@@ -191,7 +191,7 @@ export default function LoginPage() {
                       value={password}
                       onChange={e => setPassword(e.target.value)}
                       required
-                      className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50 pr-10"
+                      className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50 pr-10"
                       placeholder="••••••••"
                     />
                     <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 mt-0.5 text-muted-foreground hover:text-foreground transition-colors">
@@ -203,7 +203,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                   {loading ? "Verifying..." : "Continue"}
                 </button>
@@ -212,7 +212,7 @@ export default function LoginPage() {
               <div className="mt-6 text-center">
                 <p className="text-xs text-muted-foreground">
                   Don&apos;t have an account?{" "}
-                  <Link href="/auth/register" className="text-[#c4956a] font-medium hover:underline">Create one</Link>
+                  <Link href="/auth/register" className="text-[#262C66] font-medium hover:underline">Create one</Link>
                 </p>
                 <Link href="/" className="inline-block mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors">
                   ← Back to Home
@@ -254,7 +254,7 @@ export default function LoginPage() {
                       value={digit}
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
-                      className="w-14 h-16 text-center text-2xl font-semibold border border-border bg-background text-foreground focus:outline-none focus:border-[#c4956a] transition-colors"
+                      className="w-14 h-16 text-center text-2xl font-semibold border border-border bg-background text-foreground focus:outline-none focus:border-[#262C66] transition-colors"
                       autoFocus={i === 0}
                     />
                   ))}
@@ -262,7 +262,7 @@ export default function LoginPage() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
+                  className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
                 >
                   Verify & Sign In
                 </button>
@@ -272,7 +272,7 @@ export default function LoginPage() {
                 <button
                   onClick={handleResendOtp}
                   disabled={otpSending}
-                  className="text-xs text-muted-foreground hover:text-[#c4956a] transition-colors disabled:opacity-50"
+                  className="text-xs text-muted-foreground hover:text-[#262C66] transition-colors disabled:opacity-50"
                 >
                   {otpSending ? "Sending..." : "Resend OTP"}
                 </button>

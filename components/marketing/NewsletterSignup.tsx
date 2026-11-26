@@ -31,7 +31,7 @@ export function NewsletterSignup() {
 
   if (submitted) {
     return (
-      <p className="mt-6 md:mt-8 text-sm text-[#c4956a] max-w-sm mx-auto">
+      <p className="mt-6 md:mt-8 text-sm text-[#262C66] max-w-sm mx-auto">
         You&apos;re in! Check your inbox for your welcome offer.
       </p>
     )
@@ -39,19 +39,19 @@ export function NewsletterSignup() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="flex mt-6 md:mt-8 border border-[#c4956a]/30 overflow-hidden max-w-sm mx-auto">
+      <form onSubmit={handleSubmit} className="flex mt-6 md:mt-8 border border-[#262C66]/30 overflow-hidden max-w-sm mx-auto">
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email"
-          className="flex-1 min-w-0 px-3 md:px-4 py-3 bg-transparent text-sm text-[#f5e6d3] placeholder:text-[#f5e6d3]/30 outline-none"
+          className="flex-1 min-w-0 px-3 md:px-4 py-3 bg-transparent text-sm text-[#FFFFFF] placeholder:text-[#FFFFFF]/30 outline-none"
         />
         <button
           type="submit"
           disabled={submitting}
-          className="px-4 md:px-6 py-3 bg-[#c4956a] text-[#2a1f14] text-[10px] md:text-xs font-bold tracking-wider hover:bg-[#d4a574] transition-colors whitespace-nowrap disabled:opacity-50"
+          className="px-4 md:px-6 py-3 bg-[#E2BC4F] text-[#1A1608] text-[10px] md:text-xs font-bold tracking-wider hover:bg-[#E2BC4F] transition-colors whitespace-nowrap disabled:opacity-50"
         >
           {submitting ? "..." : "JOIN"}
         </button>

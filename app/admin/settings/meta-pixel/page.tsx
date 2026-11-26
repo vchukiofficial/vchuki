@@ -55,7 +55,7 @@ export default function MetaPixelSettingsPage() {
             <span className={`w-2 h-2 rounded-full ${config.isActive ? "bg-emerald-500 animate-pulse" : "bg-red-500"}`} />
             {config.isActive ? "Active" : "Inactive"}
           </span>
-          <button onClick={handleEnable} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleEnable} className="px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             {config.isActive ? "Disable" : "Enable"}
           </button>
         </div>
@@ -70,15 +70,15 @@ export default function MetaPixelSettingsPage() {
         <div className="grid md:grid-cols-2 gap-3">
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Pixel ID *</label>
-            <input value={config.fbPixelId} onChange={e => setConfig({ ...config, fbPixelId: e.target.value })} placeholder="123456789012345" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.fbPixelId} onChange={e => setConfig({ ...config, fbPixelId: e.target.value })} placeholder="123456789012345" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Conversion API Access Token</label>
-            <input type="password" value={config.fbAccessToken} onChange={e => setConfig({ ...config, fbAccessToken: e.target.value })} placeholder="EAAx..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input type="password" value={config.fbAccessToken} onChange={e => setConfig({ ...config, fbAccessToken: e.target.value })} placeholder="EAAx..." className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
         </div>
         <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
-          <input type="checkbox" checked={config.conversionApiEnabled} onChange={e => setConfig({ ...config, conversionApiEnabled: e.target.checked })} className="accent-[#c4956a]" />
+          <input type="checkbox" checked={config.conversionApiEnabled} onChange={e => setConfig({ ...config, conversionApiEnabled: e.target.checked })} className="accent-[#262C66]" />
           Enable Conversion API (Server-side tracking)
         </label>
         {config.conversionApiEnabled && !config.fbAccessToken && (
@@ -95,17 +95,17 @@ export default function MetaPixelSettingsPage() {
         <div className="grid md:grid-cols-2 gap-3">
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Measurement ID *</label>
-            <input value={config.gaMeasurementId} onChange={e => setConfig({ ...config, gaMeasurementId: e.target.value })} placeholder="G-XXXXXXXXXX" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.gaMeasurementId} onChange={e => setConfig({ ...config, gaMeasurementId: e.target.value })} placeholder="G-XXXXXXXXXX" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Stream ID</label>
-            <input value={config.gaId} onChange={e => setConfig({ ...config, gaId: e.target.value })} placeholder="1234567890" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#c4956a]/50" />
+            <input value={config.gaId} onChange={e => setConfig({ ...config, gaId: e.target.value })} placeholder="1234567890" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
           </div>
         </div>
       </div>
 
       {/* Save */}
-      <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+      <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
         {saving ? "Saving..." : "Save All Configuration"}
       </button>
 

@@ -163,21 +163,21 @@ export default function AdminCommunicationsPage() {
 
   function previewHtml() {
     const bannerHtml = bannerImage ? `<img src="${bannerImage}" alt="" style="width:100%;max-width:552px;height:auto;display:block;margin:0 0 20px;" />` : ""
-    const body = `${bannerHtml}<h2 style="color:#2a1f14;font-size:22px;font-weight:300;margin:0 0 12px;">${emailSubject || "Your subject here"}</h2>
+    const body = `${bannerHtml}<h2 style="color:#262C66;font-size:22px;font-weight:300;margin:0 0 12px;">${emailSubject || "Your subject here"}</h2>
       <div style="color:#666;font-size:14px;line-height:1.6;">${emailContent ? `<p style="color:#666;font-size:14px;">${emailContent}</p>` : "<p>Your message body will appear here.</p>"}</div>
       ${buildProductCarouselHtml(carouselProducts)}
-      <div style="margin:24px 0;"><a href="${ctaLink}" style="background:#2a1f14;color:#f5e6d3;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;display:inline-block;">${ctaText}</a></div>`
+      <div style="margin:24px 0;"><a href="${ctaLink}" style="background:#262C66;color:#FFFFFF;padding:12px 24px;text-decoration:none;font-size:12px;text-transform:uppercase;display:inline-block;">${ctaText}</a></div>`
 
     return `<!DOCTYPE html><html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:40px 0;"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;max-width:600px;width:100%;">
-<tr><td style="background:#2a1f14;padding:28px 24px;text-align:center;">
-<span style="color:#f5e6d3;font-size:20px;font-weight:600;letter-spacing:5px;display:block;">VCHUKI</span>
-<p style="color:#c4956a;font-size:10px;text-transform:uppercase;letter-spacing:2px;margin:6px 0 0;">Premium Linen Blend — Crafted in Jodhpur</p>
+<tr><td style="background:#262C66;padding:28px 24px;text-align:center;">
+<span style="color:#FFFFFF;font-size:20px;font-weight:600;letter-spacing:5px;display:block;">VCHUKI</span>
+<p style="color:#262C66;font-size:10px;text-transform:uppercase;letter-spacing:2px;margin:6px 0 0;">Premium Linen Blend — Crafted in Jodhpur</p>
 </td></tr>
 <tr><td style="padding:32px 24px;">${body}</td></tr>
-<tr><td style="background:#f9f6f3;padding:16px;text-align:center;border-top:1px solid #eee;">
+<tr><td style="background:#F7F7FA;padding:16px;text-align:center;border-top:1px solid #eee;">
 <p style="color:#999;font-size:11px;margin:0;">VCHUKI Fashion Private Limited · Jodhpur, Rajasthan 342001</p>
 </td></tr>
 </table></td></tr></table></body></html>`
@@ -227,7 +227,7 @@ export default function AdminCommunicationsPage() {
   }
 
   const typeIcon: Record<string, any> = { otp: Key, order: ShoppingCart, shipping: Truck, marketing: Megaphone, reset: Key, welcome: Mail }
-  const typeColor: Record<string, string> = { otp: "text-blue-600 bg-blue-500/10", order: "text-emerald-600 bg-emerald-500/10", shipping: "text-amber-600 bg-amber-500/10", marketing: "text-purple-600 bg-purple-500/10", reset: "text-orange-600 bg-orange-500/10", welcome: "text-[#c4956a] bg-[#c4956a]/10" }
+  const typeColor: Record<string, string> = { otp: "text-blue-600 bg-blue-500/10", order: "text-emerald-600 bg-emerald-500/10", shipping: "text-amber-600 bg-amber-500/10", marketing: "text-purple-600 bg-purple-500/10", reset: "text-orange-600 bg-orange-500/10", welcome: "text-[#262C66] bg-[#262C66]/10" }
   const jobStatusColor: Record<string, string> = { pending: "text-amber-600 bg-amber-500/10", sent: "text-emerald-600 bg-emerald-500/10", failed: "text-red-500 bg-red-500/10", cancelled: "text-muted-foreground bg-muted" }
 
   if (loading) return <div className="text-sm text-muted-foreground animate-pulse p-4">Loading...</div>
@@ -243,13 +243,13 @@ export default function AdminCommunicationsPage() {
           <p className="text-xs text-muted-foreground mt-0.5">OTP logs, email transactions, marketing</p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={toggleCompose} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider hover:opacity-90">
+          <button onClick={toggleCompose} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90">
             <Send className="h-3 w-3" /> {editingJobId ? "Editing Campaign" : "Compose"}
           </button>
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <Download className="h-3 w-3" /> Export
           </button>
-          <button onClick={fetchLogs} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 text-foreground">
+          <button onClick={fetchLogs} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
             <RefreshCw className="h-3 w-3" />
           </button>
         </div>
@@ -257,22 +257,22 @@ export default function AdminCommunicationsPage() {
 
       {/* Compose */}
       {showCompose && (
-        <form onSubmit={handleSendEmail} className="p-4 border border-[#c4956a]/20 bg-[#c4956a]/5 space-y-4">
-          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Send className="h-3.5 w-3.5 text-[#c4956a]" /> {editingJobId ? "Edit Scheduled Campaign" : "New Campaign"}</h3>
+        <form onSubmit={handleSendEmail} className="p-4 border border-[#262C66]/20 bg-[#262C66]/5 space-y-4">
+          <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Send className="h-3.5 w-3.5 text-[#262C66]" /> {editingJobId ? "Edit Scheduled Campaign" : "New Campaign"}</h3>
 
           {/* Recipients */}
           <div className="grid md:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Recipients</label>
               <div className="flex gap-2 mt-1">
-                <button type="button" onClick={() => setRecipientType("custom")} className={`flex-1 px-3 py-2 text-xs border ${recipientType === "custom" ? "border-[#c4956a] bg-[#c4956a]/10 text-foreground" : "border-border text-muted-foreground"}`}>Custom Emails</button>
-                <button type="button" onClick={() => setRecipientType("waitlist")} className={`flex-1 px-3 py-2 text-xs border ${recipientType === "waitlist" ? "border-[#c4956a] bg-[#c4956a]/10 text-foreground" : "border-border text-muted-foreground"}`}>All Waitlist</button>
+                <button type="button" onClick={() => setRecipientType("custom")} className={`flex-1 px-3 py-2 text-xs border ${recipientType === "custom" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>Custom Emails</button>
+                <button type="button" onClick={() => setRecipientType("waitlist")} className={`flex-1 px-3 py-2 text-xs border ${recipientType === "waitlist" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>All Waitlist</button>
               </div>
             </div>
             {recipientType === "custom" && (
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">To (comma-separated)</label>
-                <input value={emailTo} onChange={e => setEmailTo(e.target.value)} required placeholder="email@example.com" className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
+                <input value={emailTo} onChange={e => setEmailTo(e.target.value)} required placeholder="email@example.com" className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
               </div>
             )}
           </div>
@@ -287,7 +287,7 @@ export default function AdminCommunicationsPage() {
                   <button type="button" onClick={() => setBannerImage("")} className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-red-500 flex items-center justify-center"><X className="h-2.5 w-2.5 text-white" /></button>
                 </div>
               )}
-              <label className="px-3 py-2 border border-dashed border-border text-[10px] uppercase tracking-wider text-muted-foreground cursor-pointer hover:border-[#c4956a]/50">
+              <label className="px-3 py-2 border border-dashed border-border text-[10px] uppercase tracking-wider text-muted-foreground cursor-pointer hover:border-[#262C66]/50">
                 {bannerUploading ? "Uploading..." : bannerImage ? "Replace" : "Upload Banner"}
                 <input type="file" accept="image/*" className="hidden" onChange={handleBannerUpload} disabled={bannerUploading} />
               </label>
@@ -297,11 +297,11 @@ export default function AdminCommunicationsPage() {
 
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Subject / Heading</label>
-            <input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} required placeholder="e.g. New Arrivals — Just For You" className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
+            <input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} required placeholder="e.g. New Arrivals — Just For You" className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
           </div>
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Message</label>
-            <textarea value={emailContent} onChange={e => setEmailContent(e.target.value)} required rows={3} placeholder="Write your marketing message..." className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground resize-none" />
+            <textarea value={emailContent} onChange={e => setEmailContent(e.target.value)} required rows={3} placeholder="Write your marketing message..." className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground resize-none" />
           </div>
 
           {/* Product picker */}
@@ -314,12 +314,12 @@ export default function AdminCommunicationsPage() {
                 {products.map(p => {
                   const selected = selectedProductIds.includes(p._id)
                   return (
-                    <button type="button" key={p._id} onClick={() => toggleProduct(p._id)} className={`relative border p-1.5 text-left ${selected ? "border-[#c4956a] ring-1 ring-[#c4956a]" : "border-border"}`}>
-                      {selected && <span className="absolute top-1 right-1 h-4 w-4 rounded-full bg-[#c4956a] flex items-center justify-center"><Check className="h-2.5 w-2.5 text-white" /></span>}
+                    <button type="button" key={p._id} onClick={() => toggleProduct(p._id)} className={`relative border p-1.5 text-left ${selected ? "border-[#262C66] ring-1 ring-[#262C66]" : "border-border"}`}>
+                      {selected && <span className="absolute top-1 right-1 h-4 w-4 rounded-full bg-[#262C66] flex items-center justify-center"><Check className="h-2.5 w-2.5 text-white" /></span>}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.images?.[0]} alt={p.name} className="w-full aspect-square object-cover" />
                       <p className="text-[9px] mt-1 line-clamp-2 text-foreground">{p.name}</p>
-                      <p className="text-[9px] font-medium text-[#c4956a]">₹{p.basePrice}</p>
+                      <p className="text-[9px] font-medium text-[#262C66]">₹{p.basePrice}</p>
                     </button>
                   )
                 })}
@@ -330,11 +330,11 @@ export default function AdminCommunicationsPage() {
           <div className="grid md:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">CTA Button Text</label>
-              <input value={ctaText} onChange={e => setCtaText(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
+              <input value={ctaText} onChange={e => setCtaText(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
             </div>
             <div>
               <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">CTA Link</label>
-              <input value={ctaLink} onChange={e => setCtaLink(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
+              <input value={ctaLink} onChange={e => setCtaLink(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
             </div>
           </div>
 
@@ -342,17 +342,17 @@ export default function AdminCommunicationsPage() {
           <div>
             <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Delivery</label>
             <div className="flex flex-wrap items-center gap-2 mt-1">
-              <button type="button" onClick={() => setSendMode("now")} className={`px-3 py-2 text-xs border flex items-center gap-1.5 ${sendMode === "now" ? "border-[#c4956a] bg-[#c4956a]/10 text-foreground" : "border-border text-muted-foreground"}`}><Send className="h-3 w-3" /> Send Now</button>
-              <button type="button" onClick={() => setSendMode("schedule")} className={`px-3 py-2 text-xs border flex items-center gap-1.5 ${sendMode === "schedule" ? "border-[#c4956a] bg-[#c4956a]/10 text-foreground" : "border-border text-muted-foreground"}`}><CalendarClock className="h-3 w-3" /> Schedule for Later</button>
+              <button type="button" onClick={() => setSendMode("now")} className={`px-3 py-2 text-xs border flex items-center gap-1.5 ${sendMode === "now" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}><Send className="h-3 w-3" /> Send Now</button>
+              <button type="button" onClick={() => setSendMode("schedule")} className={`px-3 py-2 text-xs border flex items-center gap-1.5 ${sendMode === "schedule" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}><CalendarClock className="h-3 w-3" /> Schedule for Later</button>
               {sendMode === "schedule" && (
-                <input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required min={new Date().toISOString().slice(0, 16)} className="px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
+                <input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required min={new Date().toISOString().slice(0, 16)} className="px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
               )}
             </div>
           </div>
 
           <div className="flex items-center gap-3 pt-1">
-            <button type="button" onClick={() => setShowPreview(true)} className="flex items-center gap-1.5 px-4 py-2 border border-border text-[10px] font-medium uppercase hover:border-[#c4956a]/30 text-foreground"><Eye className="h-3 w-3" /> Preview</button>
-            <button type="submit" disabled={sending} className="px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase disabled:opacity-50">
+            <button type="button" onClick={() => setShowPreview(true)} className="flex items-center gap-1.5 px-4 py-2 border border-border text-[10px] font-medium uppercase hover:border-[#262C66]/30 text-foreground"><Eye className="h-3 w-3" /> Preview</button>
+            <button type="submit" disabled={sending} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase disabled:opacity-50">
               {sending ? "Saving..." : editingJobId ? "Save Changes" : sendMode === "schedule" ? "Schedule Campaign" : "Send Now"}
             </button>
             {editingJobId && (
@@ -378,8 +378,8 @@ export default function AdminCommunicationsPage() {
 
       {/* View toggle */}
       <div className="flex gap-0.5 border-b">
-        <button onClick={() => setView("logs")} className={`px-3 py-2.5 text-[10px] font-medium border-b-2 uppercase tracking-wider ${view === "logs" ? "border-[#c4956a] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>Activity Log</button>
-        <button onClick={() => setView("scheduled")} className={`px-3 py-2.5 text-[10px] font-medium border-b-2 uppercase tracking-wider flex items-center gap-1.5 ${view === "scheduled" ? "border-[#c4956a] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}><CalendarClock className="h-3 w-3" /> Scheduled Campaigns</button>
+        <button onClick={() => setView("logs")} className={`px-3 py-2.5 text-[10px] font-medium border-b-2 uppercase tracking-wider ${view === "logs" ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>Activity Log</button>
+        <button onClick={() => setView("scheduled")} className={`px-3 py-2.5 text-[10px] font-medium border-b-2 uppercase tracking-wider flex items-center gap-1.5 ${view === "scheduled" ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}><CalendarClock className="h-3 w-3" /> Scheduled Campaigns</button>
       </div>
 
       {view === "logs" && (
@@ -399,12 +399,12 @@ export default function AdminCommunicationsPage() {
           <div className="flex gap-2 items-center">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by email or subject..." className="w-full pl-9 pr-4 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#c4956a]/50 text-foreground" />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by email or subject..." className="w-full pl-9 pr-4 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
             </div>
           </div>
           <div className="flex gap-0.5 border-b overflow-x-auto no-scrollbar">
             {["all", "otp", "reset", "order", "shipping", "marketing"].map(t => (
-              <button key={t} onClick={() => setFilter(t)} className={`px-3 py-2.5 text-[10px] capitalize border-b-2 font-medium whitespace-nowrap ${filter === t ? "border-[#c4956a] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t}</button>
+              <button key={t} onClick={() => setFilter(t)} className={`px-3 py-2.5 text-[10px] capitalize border-b-2 font-medium whitespace-nowrap ${filter === t ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t}</button>
             ))}
           </div>
 
@@ -415,7 +415,7 @@ export default function AdminCommunicationsPage() {
               const Icon = typeIcon[log.type] || Mail
               const color = typeColor[log.type] || "text-muted-foreground bg-muted"
               return (
-                <div key={log._id} className={`p-3 border bg-card hover:border-[#c4956a]/20 transition-colors ${log.status === "failed" ? "border-red-500/20" : "border-border"}`}>
+                <div key={log._id} className={`p-3 border bg-card hover:border-[#262C66]/20 transition-colors ${log.status === "failed" ? "border-red-500/20" : "border-border"}`}>
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 ${color}`}><Icon className="h-3.5 w-3.5" /></div>
@@ -426,7 +426,7 @@ export default function AdminCommunicationsPage() {
                         </div>
                         <p className="text-[10px] text-muted-foreground truncate">
                           To: {log.to}
-                          {log.metadata?.otp && <span className="ml-2 font-mono text-[#c4956a]">OTP: {log.metadata.otp}</span>}
+                          {log.metadata?.otp && <span className="ml-2 font-mono text-[#262C66]">OTP: {log.metadata.otp}</span>}
                         </p>
                       </div>
                     </div>
@@ -465,7 +465,7 @@ export default function AdminCommunicationsPage() {
                   {job.status === "pending" && (
                     <>
                       <button onClick={() => sendJobNow(job._id)} className="text-[10px] px-2 py-1 border border-border hover:border-emerald-500/40 hover:text-emerald-600 text-muted-foreground">Send Now</button>
-                      <button onClick={() => editJob(job)} className="text-[10px] px-2 py-1 border border-border hover:border-[#c4956a]/40 hover:text-foreground text-muted-foreground">Edit</button>
+                      <button onClick={() => editJob(job)} className="text-[10px] px-2 py-1 border border-border hover:border-[#262C66]/40 hover:text-foreground text-muted-foreground">Edit</button>
                       <button onClick={() => cancelJob(job._id)} className="text-[10px] px-2 py-1 border border-border hover:border-red-500/40 hover:text-red-500 text-muted-foreground">Cancel</button>
                     </>
                   )}

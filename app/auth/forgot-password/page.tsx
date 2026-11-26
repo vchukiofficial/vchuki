@@ -122,7 +122,7 @@ export default function ForgotPasswordPage() {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   required
-                  className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50"
+                  className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50"
                   placeholder="you@example.com"
                 />
               </div>
@@ -130,14 +130,14 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 {loading ? "Sending..." : "Send OTP"}
               </button>
             </form>
 
             <div className="mt-6 text-center">
-              <Link href="/auth/login" className="text-xs text-muted-foreground hover:text-[#c4956a]">← Back to Login</Link>
+              <Link href="/auth/login" className="text-xs text-muted-foreground hover:text-[#262C66]">← Back to Login</Link>
             </div>
           </>
         )}
@@ -166,19 +166,19 @@ export default function ForgotPasswordPage() {
                     value={digit}
                     onChange={e => handleOtpChange(i, e.target.value)}
                     onKeyDown={e => handleOtpKeyDown(i, e)}
-                    className="w-14 h-16 text-center text-2xl font-semibold border border-border bg-background text-foreground focus:outline-none focus:border-[#c4956a] transition-colors"
+                    className="w-14 h-16 text-center text-2xl font-semibold border border-border bg-background text-foreground focus:outline-none focus:border-[#262C66] transition-colors"
                     autoFocus={i === 0}
                   />
                 ))}
               </div>
 
-              <button type="submit" className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
+              <button type="submit" className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity">
                 Verify OTP
               </button>
             </form>
 
             <div className="mt-6 text-center space-y-2">
-              <button onClick={() => handleEmailSubmit({ preventDefault: () => {} } as any)} disabled={loading} className="text-xs text-muted-foreground hover:text-[#c4956a] transition-colors disabled:opacity-50">
+              <button onClick={() => handleEmailSubmit({ preventDefault: () => {} } as any)} disabled={loading} className="text-xs text-muted-foreground hover:text-[#262C66] transition-colors disabled:opacity-50">
                 Resend OTP
               </button>
             </div>
@@ -207,7 +207,7 @@ export default function ForgotPasswordPage() {
                   onChange={e => setPassword(e.target.value)}
                   required
                   minLength={6}
-                  className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50"
+                  className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50"
                   placeholder="••••••••"
                 />
               </div>
@@ -219,12 +219,12 @@ export default function ForgotPasswordPage() {
                   value={confirmPassword}
                   onChange={e => setConfirmPassword(e.target.value)}
                   required
-                  className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50 transition-colors placeholder:text-muted-foreground/50"
+                  className="w-full mt-1.5 px-4 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50 transition-colors placeholder:text-muted-foreground/50"
                   placeholder="••••••••"
                 />
               </div>
 
-              <button type="submit" disabled={loading} className="w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50">
+              <button type="submit" disabled={loading} className="w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity disabled:opacity-50">
                 {loading ? "Resetting..." : "Reset Password"}
               </button>
             </form>
@@ -238,7 +238,7 @@ export default function ForgotPasswordPage() {
             </div>
             <h1 className="text-2xl font-medium tracking-tight text-foreground">Password Reset!</h1>
             <p className="text-sm text-muted-foreground mt-2">Your password has been updated successfully.</p>
-            <Link href="/auth/login" className="mt-6 inline-block w-full py-3.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase text-center hover:opacity-90 transition-opacity">
+            <Link href="/auth/login" className="mt-6 inline-block w-full py-3.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase text-center hover:opacity-90 transition-opacity">
               Sign In
             </Link>
           </div>

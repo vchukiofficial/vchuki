@@ -185,7 +185,7 @@ export default function HeroVideosAdmin() {
         <button
           onClick={handleUploadAndAdd}
           disabled={uploading}
-          className="flex items-center gap-2 px-4 py-2 bg-[#2a1f14] text-[#f5e6d3] text-xs font-medium uppercase tracking-wider disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 bg-[#262C66] text-[#FFFFFF] text-xs font-medium uppercase tracking-wider disabled:opacity-50"
         >
           <Plus className="h-3 w-3" /> {uploading ? "Uploading..." : "Add Video"}
         </button>

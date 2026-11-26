@@ -42,7 +42,7 @@ export function HeroVideoCarousel() {
 
   if (videos.length === 0) {
     return (
-      <div className="relative w-full aspect-[9/16] md:aspect-video max-h-[70vh] bg-[#2a1f14] flex items-center justify-center">
+      <div className="relative w-full aspect-[9/16] md:aspect-video max-h-[70vh] bg-[#262C66] flex items-center justify-center">
         <video autoPlay loop muted playsInline className="w-full h-full object-cover">
           <source src={FALLBACK_VIDEO} type="video/mp4" />
         </video>
@@ -80,7 +80,7 @@ export function HeroVideoCarousel() {
             </button>
             <div className="flex gap-1.5">
               {videos.map((_, idx) => (
-                <button key={idx} onClick={() => setCurrent(idx)} className={`h-1.5 rounded-full transition-all ${idx === current ? "w-6 bg-[#c4956a]" : "w-1.5 bg-white/40"}`} />
+                <button key={idx} onClick={() => setCurrent(idx)} className={`h-1.5 rounded-full transition-all ${idx === current ? "w-6 bg-[#262C66]" : "w-1.5 bg-white/40"}`} />
               ))}
             </div>
             <button onClick={next} className="p-2 bg-black/40 backdrop-blur-sm rounded-full text-white/80 hover:text-white">

@@ -80,7 +80,7 @@ export function WelcomePopup() {
             </button>
 
             <div className="p-8 text-center">
-              <p className="text-[10px] uppercase tracking-[3px] text-[#c4956a] font-medium mb-2">Premium Linen Blend · Jodhpur</p>
+              <p className="text-[10px] uppercase tracking-[3px] text-[#262C66] font-medium mb-2">Premium Linen Blend · Jodhpur</p>
 
               {!submitted ? (
                 <>
@@ -95,12 +95,12 @@ export function WelcomePopup() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 border border-border bg-background text-sm text-foreground text-center focus:outline-none focus:border-[#c4956a]/50"
+                      className="w-full px-4 py-3 border border-border bg-background text-sm text-foreground text-center focus:outline-none focus:border-[#262C66]/50"
                     />
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[11px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50"
+                      className="w-full py-3 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[11px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50"
                     >
                       {submitting ? "Subscribing..." : "Subscribe & Save 10%"}
                     </button>
@@ -112,8 +112,8 @@ export function WelcomePopup() {
                 </>
               ) : (
                 <div className="py-4">
-                  <div className="h-12 w-12 rounded-full bg-[#c4956a]/10 flex items-center justify-center mx-auto mb-4">
-                    <Check className="h-5 w-5 text-[#c4956a]" />
+                  <div className="h-12 w-12 rounded-full bg-[#262C66]/10 flex items-center justify-center mx-auto mb-4">
+                    <Check className="h-5 w-5 text-[#262C66]" />
                   </div>
                   <h2 className="font-display text-xl font-light text-foreground mb-2">You&apos;re in!</h2>
                   <p className="text-sm text-muted-foreground leading-relaxed">

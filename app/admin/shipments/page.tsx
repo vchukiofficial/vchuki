@@ -111,10 +111,10 @@ export default function AdminShipmentsPage() {
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#c4956a]/30 transition-colors text-foreground">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Printer className="h-3 w-3" /> Print Labels
           </button>
         </div>
@@ -130,7 +130,7 @@ export default function AdminShipmentsPage() {
 
       {/* Bulk Processing */}
       {readyToShip.length > 0 && (
-        <div className="border border-[#c4956a]/20 bg-[#c4956a]/5 p-4">
+        <div className="border border-[#262C66]/20 bg-[#262C66]/5 p-4">
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="text-sm font-medium text-foreground">Ready to Ship ({readyToShip.length})</p>
@@ -143,7 +143,7 @@ export default function AdminShipmentsPage() {
                 <option>Blue Dart</option>
                 <option>DTDC</option>
               </select>
-              <button onClick={bulkDispatch} disabled={selected.size === 0} className="px-3 py-1.5 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-[10px] font-medium uppercase tracking-wider disabled:opacity-40">
+              <button onClick={bulkDispatch} disabled={selected.size === 0} className="px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider disabled:opacity-40">
                 Dispatch ({selected.size})
               </button>
             </div>
@@ -151,13 +151,13 @@ export default function AdminShipmentsPage() {
 
           <div className="space-y-1.5">
             <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
-              <input type="checkbox" checked={selected.size === readyToShip.length && readyToShip.length > 0} onChange={selectAll} className="accent-[#c4956a]" />
+              <input type="checkbox" checked={selected.size === readyToShip.length && readyToShip.length > 0} onChange={selectAll} className="accent-[#262C66]" />
               Select All
             </label>
             {readyToShip.map(order => (
-              <label key={order._id} className={`flex items-center justify-between p-3 border cursor-pointer transition-colors ${selected.has(order._id) ? "border-[#c4956a]/40 bg-[#c4956a]/5" : "border-border bg-background"}`}>
+              <label key={order._id} className={`flex items-center justify-between p-3 border cursor-pointer transition-colors ${selected.has(order._id) ? "border-[#262C66]/40 bg-[#262C66]/5" : "border-border bg-background"}`}>
                 <div className="flex items-center gap-3">
-                  <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#c4956a]" />
+                  <input type="checkbox" checked={selected.has(order._id)} onChange={() => toggleSelect(order._id)} className="accent-[#262C66]" />
                   <div>
                     <p className="text-xs font-mono font-medium text-foreground">#{order._id?.slice(-8).toUpperCase()}</p>
                     <p className="text-[10px] text-muted-foreground">{order.shippingAddress?.city}, {order.shippingAddress?.state} · {order.items?.length} items</p>

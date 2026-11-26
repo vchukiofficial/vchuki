@@ -85,7 +85,7 @@ export default function OrdersPage() {
         <div className="text-center py-16 border border-border">
           <Package className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
           <p className="text-sm text-muted-foreground">No orders yet.</p>
-          <a href="/shop" className="text-xs text-[#c4956a] mt-2 inline-block hover:underline">Start shopping →</a>
+          <a href="/shop" className="text-xs text-[#262C66] mt-2 inline-block hover:underline">Start shopping →</a>
         </div>
       ) : (
         <div className="space-y-4">
@@ -95,7 +95,7 @@ export default function OrdersPage() {
             const delivery = getDeliveryPartner(order.shippingStatus)
 
             return (
-              <div key={order._id} className="border border-border overflow-hidden hover:border-[#c4956a]/20 transition-colors">
+              <div key={order._id} className="border border-border overflow-hidden hover:border-[#262C66]/20 transition-colors">
                 {/* Header */}
                 <button
                   onClick={() => setExpandedOrder(isExpanded ? null : order._id)}
@@ -130,7 +130,7 @@ export default function OrdersPage() {
                         <div className="flex items-center gap-1">
                           {statusSteps.map((step, i) => (
                             <div key={step} className="flex-1 flex items-center">
-                              <div className={`h-1.5 flex-1 ${i <= currentStep ? "bg-[#c4956a]" : "bg-border"}`} />
+                              <div className={`h-1.5 flex-1 ${i <= currentStep ? "bg-[#262C66]" : "bg-border"}`} />
                             </div>
                           ))}
                         </div>
@@ -142,15 +142,15 @@ export default function OrdersPage() {
 
                     {/* Delivery Partner Info */}
                     {delivery && (
-                      <div className="p-3 border border-[#c4956a]/15 bg-[#c4956a]/5">
-                        <p className="text-[10px] uppercase tracking-wider text-[#c4956a] font-medium mb-2">Delivery Partner</p>
+                      <div className="p-3 border border-[#262C66]/15 bg-[#262C66]/5">
+                        <p className="text-[10px] uppercase tracking-wider text-[#262C66] font-medium mb-2">Delivery Partner</p>
                         <div className="flex items-center justify-between">
                           <div>
                             <p className="text-sm font-medium text-foreground">{delivery.name}</p>
                             <p className="text-[10px] text-muted-foreground">AWB: <span className="font-mono text-foreground">{delivery.awb}</span></p>
                             <p className="text-[10px] text-muted-foreground">ETA: {delivery.eta}</p>
                           </div>
-                          <a href={`tel:${delivery.phone}`} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium text-foreground hover:border-[#c4956a]/30 transition-colors">
+                          <a href={`tel:${delivery.phone}`} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium text-foreground hover:border-[#262C66]/30 transition-colors">
                             <Phone className="h-3 w-3" /> Contact
                           </a>
                         </div>
@@ -201,10 +201,10 @@ export default function OrdersPage() {
                     {order.timeline && order.timeline.length > 0 && (
                       <div>
                         <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-2">Tracking Timeline</p>
-                        <div className="space-y-2.5 pl-3 border-l-2 border-[#c4956a]/20">
+                        <div className="space-y-2.5 pl-3 border-l-2 border-[#262C66]/20">
                           {order.timeline.map((event, i) => (
                             <div key={i} className="relative">
-                              <div className="absolute -left-[17px] top-1 h-2.5 w-2.5 rounded-full bg-[#c4956a] border-2 border-background" />
+                              <div className="absolute -left-[17px] top-1 h-2.5 w-2.5 rounded-full bg-[#262C66] border-2 border-background" />
                               <div className="pl-3">
                                 <p className="text-sm text-foreground">{event.event}</p>
                                 <p className="text-[10px] text-muted-foreground">{new Date(event.timestamp).toLocaleString("en-IN")}</p>
@@ -229,7 +229,7 @@ export default function OrdersPage() {
           <div className="relative w-full max-w-md bg-background border border-border shadow-xl">
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
-                <RotateCcw className="h-4 w-4 text-[#c4956a]" />
+                <RotateCcw className="h-4 w-4 text-[#262C66]" />
                 <h2 className="text-sm font-medium text-foreground">Request Return</h2>
               </div>
               <button onClick={() => setReturnModal(null)} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
@@ -249,7 +249,7 @@ export default function OrdersPage() {
                 <select
                   value={returnReason}
                   onChange={(e) => setReturnReason(e.target.value)}
-                  className="w-full mt-1.5 px-3 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#c4956a]/50"
+                  className="w-full mt-1.5 px-3 py-3 border border-border bg-background text-sm text-foreground focus:outline-none focus:border-[#262C66]/50"
                 >
                   <option value="">Select a reason</option>
                   <option value="Size doesn't fit">Size doesn&apos;t fit</option>
@@ -331,7 +331,7 @@ export default function OrdersPage() {
                   setReturnSubmitting(false)
                 }}
                 disabled={!returnReason || returnImages.length < 2 || returnSubmitting}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-medium tracking-wider uppercase disabled:opacity-50"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase disabled:opacity-50"
               >
                 <Send className="h-3 w-3" />
                 {returnSubmitting ? "Submitting..." : "Submit Return"}

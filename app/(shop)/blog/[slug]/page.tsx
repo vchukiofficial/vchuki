@@ -195,7 +195,7 @@ export default async function BlogArticlePage({ params }: Props) {
         {/* Header */}
         <header className="mb-8 md:mb-10">
           <div className="flex items-center gap-2 mb-3">
-            <span className="px-2 py-0.5 bg-[#c4956a]/10 text-[#c4956a] text-[10px] font-medium uppercase tracking-wider">{category}</span>
+            <span className="px-2 py-0.5 bg-[#262C66]/10 text-[#262C66] text-[10px] font-medium uppercase tracking-wider">{category}</span>
             <span className="text-[10px] text-muted-foreground">{date}</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-light tracking-tight text-foreground leading-snug">{title}</h1>
@@ -222,11 +222,11 @@ export default async function BlogArticlePage({ params }: Props) {
         {/* Table of contents */}
         {toc.length >= 2 && (
           <nav aria-label="Table of contents" className="mb-10 p-5 border border-border bg-card/40">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4956a] font-medium mb-3">In This Article</p>
+            <p className="text-[10px] uppercase tracking-[0.25em] text-[#262C66] font-medium mb-3">In This Article</p>
             <ol className="space-y-1.5">
               {toc.map((item, i) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`} className="text-sm text-muted-foreground hover:text-[#c4956a] transition-colors">
+                  <a href={`#${item.id}`} className="text-sm text-muted-foreground hover:text-[#262C66] transition-colors">
                     {i + 1}. {item.text}
                   </a>
                 </li>
@@ -239,19 +239,19 @@ export default async function BlogArticlePage({ params }: Props) {
         <div
           className="prose prose-sm md:prose-base max-w-none
             prose-headings:font-light prose-headings:tracking-tight prose-headings:text-foreground prose-headings:scroll-mt-24
-            prose-h2:text-lg prose-h2:md:text-xl prose-h2:mt-10 prose-h2:mb-3 prose-h2:border-l-2 prose-h2:border-[#c4956a] prose-h2:pl-4
+            prose-h2:text-lg prose-h2:md:text-xl prose-h2:mt-10 prose-h2:mb-3 prose-h2:border-l-2 prose-h2:border-[#262C66] prose-h2:pl-4
             prose-h3:text-base prose-h3:font-medium prose-h3:mt-6
             prose-p:text-muted-foreground prose-p:leading-[1.8] prose-p:text-sm prose-p:md:text-[15px]
             prose-strong:text-foreground
             prose-li:text-muted-foreground prose-li:text-sm
-            prose-a:text-[#c4956a] prose-a:no-underline hover:prose-a:underline"
+            prose-a:text-[#262C66] prose-a:no-underline hover:prose-a:underline"
           dangerouslySetInnerHTML={{ __html: content }}
         />
 
         {/* Related products — surfaces the Blog model's relatedProducts field */}
         {relatedProducts.length > 0 && (
           <section className="mt-14 pt-10 border-t border-border">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-5">Featured in This Story</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-5">Featured in This Story</p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {relatedProducts.map((p: any) => (
                 <Link key={p.slug} href={`/product/${p.slug}`} className="group block">
@@ -264,7 +264,7 @@ export default async function BlogArticlePage({ params }: Props) {
                       sizes="(max-width: 768px) 33vw, 200px"
                     />
                   </div>
-                  <p className="text-xs text-foreground mt-2 group-hover:text-[#c4956a] transition-colors line-clamp-1">{p.name}</p>
+                  <p className="text-xs text-foreground mt-2 group-hover:text-[#262C66] transition-colors line-clamp-1">{p.name}</p>
                   <p className="text-xs text-muted-foreground">₹{p.basePrice}</p>
                 </Link>
               ))}
@@ -275,11 +275,11 @@ export default async function BlogArticlePage({ params }: Props) {
         {/* Related posts */}
         {relatedPosts.length > 0 && (
           <section className="mt-14 pt-10 border-t border-border">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-5">More From the Journal</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-5">More From the Journal</p>
             <div className="grid gap-4 md:gap-5">
               {relatedPosts.map((rp: any) => (
-                <Link key={rp.slug} href={`/blog/${rp.slug}`} className="group block p-4 border border-border hover:border-[#c4956a]/30 transition-colors">
-                  <h3 className="text-sm font-medium text-foreground group-hover:text-[#c4956a] transition-colors">{rp.title}</h3>
+                <Link key={rp.slug} href={`/blog/${rp.slug}`} className="group block p-4 border border-border hover:border-[#262C66]/30 transition-colors">
+                  <h3 className="text-sm font-medium text-foreground group-hover:text-[#262C66] transition-colors">{rp.title}</h3>
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{rp.excerpt}</p>
                 </Link>
               ))}
@@ -288,13 +288,13 @@ export default async function BlogArticlePage({ params }: Props) {
         )}
 
         {/* CTA */}
-        <div className="mt-12 md:mt-16 p-6 md:p-8 border border-[#c4956a]/20 bg-[#c4956a]/5 text-center">
-          <p className="text-[9px] uppercase tracking-[0.3em] text-[#c4956a] font-medium mb-2">Shop the Look</p>
+        <div className="mt-12 md:mt-16 p-6 md:p-8 border border-[#262C66]/20 bg-[#262C66]/5 text-center">
+          <p className="text-[9px] uppercase tracking-[0.3em] text-[#262C66] font-medium mb-2">Shop the Look</p>
           <p className="text-base md:text-lg font-light text-foreground">Explore our premium linen collection</p>
           <p className="text-xs text-muted-foreground mt-1">Handcrafted in Jodhpur. Free shipping above ₹1,599.</p>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 mt-5 px-7 py-3 bg-[#2a1f14] dark:bg-[#c4956a] text-[#f5e6d3] dark:text-[#2a1f14] text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 mt-5 px-7 py-3 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
           >
             Shop Now <ArrowRight className="h-3.5 w-3.5" />
           </Link>

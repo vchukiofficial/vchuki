@@ -45,7 +45,7 @@ function QuickAdd({ product }: { product: Product }) {
       className={`w-full py-2 text-[10px] font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-1.5 ${
         added
           ? "bg-emerald-600 text-white"
-          : "bg-[#2a1f14]/90 dark:bg-[#c4956a]/90 backdrop-blur-sm text-[#f5e6d3] dark:text-[#2a1f14] hover:bg-[#2a1f14] dark:hover:bg-[#c4956a]"
+          : "bg-[#262C66]/90 dark:bg-[#E2BC4F]/90 backdrop-blur-sm text-[#FFFFFF] dark:text-[#1A1608] hover:bg-[#262C66] dark:hover:bg-[#262C66]"
       }`}
     >
       {added ? <><Check className="h-3 w-3" /> Added</> : <><ShoppingCart className="h-3 w-3" /> Add to Bag</>}
@@ -59,7 +59,7 @@ export function ShirtsProductGrid({ products }: { products: Product[] }) {
       {products.map((product) => (
         <div key={product._id} className="group">
           <Link href={`/product/${product.slug}`} className="block">
-            <div className="relative aspect-[3/4] bg-card overflow-hidden border border-border group-hover:border-[#c4956a]/30 transition-colors">
+            <div className="relative aspect-[3/4] bg-card overflow-hidden border border-border group-hover:border-[#262C66]/30 transition-colors">
               <Image
                 src={product.images?.[0] || "/placeholder-product.svg"}
                 alt={`${product.name} - VCHUKI`}
@@ -70,10 +70,10 @@ export function ShirtsProductGrid({ products }: { products: Product[] }) {
               />
               {/* Badges */}
               {product.tags?.includes("new-launch") && (
-                <span className="absolute top-2.5 left-2.5 text-[8px] uppercase tracking-[0.1em] bg-[#c4956a] text-white px-2 py-0.5 font-medium">New</span>
+                <span className="absolute top-2.5 left-2.5 text-[8px] uppercase tracking-[0.1em] bg-[#262C66] text-white px-2 py-0.5 font-medium">New</span>
               )}
               {product.tags?.includes("bestseller") && !product.tags?.includes("new-launch") && (
-                <span className="absolute top-2.5 left-2.5 text-[8px] uppercase tracking-[0.1em] bg-[#2a1f14] text-[#f5e6d3] px-2 py-0.5 font-medium">Bestseller</span>
+                <span className="absolute top-2.5 left-2.5 text-[8px] uppercase tracking-[0.1em] bg-[#262C66] text-[#FFFFFF] px-2 py-0.5 font-medium">Bestseller</span>
               )}
               {/* Wishlist */}
               <button
