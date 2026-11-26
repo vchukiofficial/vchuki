@@ -4,7 +4,7 @@ import { GUTTER } from '@/theme';
 import { ProductCard } from './ProductCard';
 import { Skeleton } from './ui';
 
-export const GRID_W = (Dimensions.get('window').width - GUTTER * 2 - 14) / 2;
+export const GRID_W = (Dimensions.get('window').width - GUTTER * 2 - 8) / 2;
 
 export function ProductGrid({ products, loading }: { products: Product[]; loading?: boolean }) {
   if (loading && !products.length) {
@@ -26,5 +26,5 @@ export function ProductGrid({ products, loading }: { products: Product[]; loadin
 }
 
 const st = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, paddingHorizontal: GUTTER, rowGap: 24 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: GUTTER, rowGap: 10 },
 });

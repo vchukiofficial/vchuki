@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Minus, Plus, ShoppingBag, Sparkles, Trash2, Truck } from 'lucide-react-native';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppHeader } from '@/components/brand';
 import { Button, Card, Divider, Empty, Row, T, Tap } from '@/components/ui';
 import { img } from '@/lib/api';
 import { rupee, totals } from '@/lib/pricing';
@@ -13,7 +13,6 @@ import { useConfig } from '@/store/config';
 import { colors, fonts, GUTTER, radius, space, TAB_SPACE } from '@/theme';
 
 export default function Bag() {
-  const insets = useSafeAreaInsets();
   const items = useCart((s) => s.items);
   const cfg = useConfig((s) => s.config);
   const signedIn = useAuth((s) => !!s.token);
@@ -23,7 +22,8 @@ export default function Bag() {
 
   if (!items.length) {
     return (
-      <View style={{ flex: 1, paddingTop: insets.top + 40 }}>
+      <View style={{ flex: 1 }}>
+        <AppHeader title="Cart" />
         <Empty
           icon={<ShoppingBag size={32} color={colors.accentDeep} strokeWidth={1.4} />}
           title="Your bag is empty"
@@ -36,12 +36,10 @@ export default function Bag() {
   }
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <View style={{ paddingHorizontal: GUTTER, paddingTop: 8, paddingBottom: 12 }}>
-        <T v="eyebrow">{count} {count === 1 ? 'item' : 'items'}</T>
-        <T v="h1" style={{ marginTop: 4 }}>
-          Your bag
-        </T>
+    <View style={{ flex: 1 }}>
+      <AppHeader title="Cart" />
+      <View style={{ paddingHorizontal: GUTTER, paddingTop: 14, paddingBottom: 10 }}>
+        <T v="eyebrow">{count} {count === 1 ? 'item' : 'items'} in your cart</T>
       </View>
 
       <ScrollView contentContainerStyle={{ paddingHorizontal: GUTTER, paddingBottom: TAB_SPACE + 110 }} showsVerticalScrollIndicator={false}>

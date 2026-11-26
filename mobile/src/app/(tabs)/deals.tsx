@@ -266,7 +266,7 @@ function NoDeal({ loading }: { loading: boolean }) {
       {!loading && (
         <>
           <T style={[st.howBody, { marginTop: 24, fontSize: 15 }]}>
-            No deal is live right now. Join the VIP list and we'll tell you the moment the next one opens — members get first access.
+            No deal is live right now. Join the VIP list and we&apos;ll tell you the moment the next one opens — members get first access.
           </T>
           <View style={{ marginTop: 18 }}>
             <VipForm source="app-deals" dark />
@@ -282,7 +282,7 @@ const st = StyleSheet.create({
   squareBtn: { width: 46, height: 46, borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)', alignItems: 'center', justifyContent: 'center' },
   bagDot: { position: 'absolute', top: 6, right: 6, minWidth: 15, height: 15, borderRadius: 8, backgroundColor: colors.live, alignItems: 'center', justifyContent: 'center' },
   heroRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: GUTTER + 8, marginTop: 28 },
-  title: { fontFamily: fonts.displayBold, fontSize: 40, lineHeight: 48, color: colors.white, letterSpacing: 1 },
+  title: { fontFamily: fonts.serifBold, fontSize: 40, lineHeight: 48, color: colors.white, letterSpacing: 1 },
   window: { alignSelf: 'flex-start', marginTop: 14, borderWidth: 1, borderColor: 'rgba(130,155,255,0.55)', backgroundColor: 'rgba(40,60,170,0.25)', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 7 },
   windowText: { color: '#DCE3FF', fontFamily: fonts.semibold, fontSize: 12.5, letterSpacing: 1.6 },
   live: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.live, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 2 },

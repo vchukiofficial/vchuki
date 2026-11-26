@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Heart, Search, ShoppingBag } from 'lucide-react-native';
+import { ChevronLeft, Heart, Search, ShoppingBag } from 'lucide-react-native';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,7 @@ import { useWishlist } from '@/store/wishlist';
 import { colors, fonts, GUTTER } from '@/theme';
 import { T, Tap } from './ui';
 
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- static asset, same as the rest of the app
 const MARK = require('../../assets/images/logo-mark-dark.png');
 
 /** VCHUKI lock-up: the arch-V mark stacked over a tracked wordmark, in brand indigo. */
@@ -24,15 +25,20 @@ export function Logo({ color = colors.brand, size = 1 }: { color?: string; size?
 }
 
 /** White retail header: logo left, search · saved · bag right. */
-export function AppHeader({ title }: { title?: string }) {
+export function AppHeader({ title, onBack }: { title?: string; onBack?: () => void }) {
   const insets = useSafeAreaInsets();
   const bag = useCartCount();
   const saved = useWishlist((s) => s.ids.length);
   return (
     <View style={[s.header, { paddingTop: insets.top + 8 }]}>
-      <View style={{ flex: 1, alignItems: 'flex-start' }}>
+      <View style={{ flex: 1, alignItems: 'flex-start', flexDirection: 'row', gap: 4 }}>
+        {onBack && (
+          <Tap onPress={onBack} accessibilityLabel="Back" hitSlop={8} style={{ marginLeft: -8, width: 34, height: 34, alignItems: 'center', justifyContent: 'center' }}>
+            <ChevronLeft size={24} color={colors.brand} strokeWidth={1.6} />
+          </Tap>
+        )}
         {title ? (
-          <T style={{ fontFamily: fonts.semibold, fontSize: 22, color: colors.brand }}>{title}</T>
+          <T numberOfLines={1} style={{ fontFamily: fonts.semibold, fontSize: 22, color: colors.brand, flexShrink: 1, paddingTop: 2 }}>{title}</T>
         ) : (
           <Tap onPress={() => router.navigate('/(tabs)')} accessibilityLabel="VCHUKI home" haptic={false}>
             <Logo />

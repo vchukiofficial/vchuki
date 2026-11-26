@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Heart } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppHeader } from '@/components/brand';
 import { ProductGrid } from '@/components/ProductGrid';
 import { Empty, T, Tap } from '@/components/ui';
 import { api } from '@/lib/api';
@@ -12,7 +12,6 @@ import { useWishlist } from '@/store/wishlist';
 import { colors, fonts, GUTTER, TAB_SPACE } from '@/theme';
 
 export default function Wishlist() {
-  const insets = useSafeAreaInsets();
   const ids = useWishlist((s) => s.ids);
   const signedIn = useAuth((s) => !!s.token);
   const [products, setProducts] = useState<Product[]>([]);
@@ -42,15 +41,14 @@ export default function Wishlist() {
   }, [key]);
 
   return (
+    <View style={{ flex: 1 }}>
+    <AppHeader title="Saved" />
     <ScrollView
       style={{ flex: 1 }}
-      contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: TAB_SPACE }}
+      contentContainerStyle={{ paddingTop: 16, paddingBottom: TAB_SPACE }}
       refreshControl={<RefreshControl refreshing={loading && products.length > 0} onRefresh={load} tintColor={colors.accent} />}>
       <View style={{ paddingHorizontal: GUTTER, marginBottom: 20 }}>
-        <T v="eyebrow">{ids.length} saved</T>
-        <T v="h1" style={{ marginTop: 4 }}>
-          Wishlist
-        </T>
+        <T v="eyebrow">{ids.length} {ids.length === 1 ? 'piece' : 'pieces'} saved</T>
         {!signedIn && ids.length > 0 && (
           <Tap onPress={() => router.push('/auth/login')} style={{ marginTop: 8 }}>
             <T v="small">
@@ -75,5 +73,6 @@ export default function Wishlist() {
         <ProductGrid products={products} loading={loading} />
       )}
     </ScrollView>
+    </View>
   );
 }

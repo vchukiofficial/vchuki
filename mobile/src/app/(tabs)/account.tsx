@@ -3,7 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { BookOpen, ChevronRight, FileText, AtSign, Heart, LogOut, Mail, MapPin, Package, Phone, ShieldCheck, UserRound, KeyRound, Headphones } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppHeader } from '@/components/brand';
 import { Button, Card, T, Tap } from '@/components/ui';
 import { webUrl } from '@/lib/api';
 import { POLICY_PAGES } from '@/lib/catalog';
@@ -13,7 +13,6 @@ import { useSecurity } from '@/store/security';
 import { colors, fonts, GUTTER, radius, space, TAB_SPACE } from '@/theme';
 
 export default function Account() {
-  const insets = useSafeAreaInsets();
   const user = useAuth((s) => s.user);
   const token = useAuth((s) => s.token);
   const signOut = useAuth((s) => s.signOut);
@@ -23,12 +22,13 @@ export default function Account() {
   const open = (path: string) => WebBrowser.openBrowserAsync(webUrl(path), { toolbarColor: colors.bg, controlsColor: colors.ink }).catch(() => {});
 
   return (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: GUTTER, paddingBottom: TAB_SPACE }}>
-      <T v="eyebrow">Account</T>
+    <View style={{ flex: 1 }}>
+    <AppHeader title="Account" />
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingTop: 18, paddingHorizontal: GUTTER, paddingBottom: TAB_SPACE }}>
       {token && user ? (
         <View style={st.profile}>
           <View style={st.avatar}>
-            <T style={{ fontFamily: fonts.display, fontSize: 24, color: colors.nightText }}>{user.name?.[0]?.toUpperCase() || 'V'}</T>
+            <T style={{ fontFamily: fonts.bold, fontSize: 22, color: colors.goldInk }}>{user.name?.[0]?.toUpperCase() || 'V'}</T>
           </View>
           <View style={{ flex: 1 }}>
             <T v="h2">{user.name}</T>
@@ -116,6 +116,7 @@ export default function Account() {
         VCHUKI · Handcrafted in Jodhpur
       </T>
     </ScrollView>
+    </View>
   );
 }
 
@@ -144,7 +145,7 @@ function Item({ icon, label, onPress, last }: { icon: ReactNode; label: string; 
 
 const st = StyleSheet.create({
   profile: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 12 },
-  avatar: { width: 58, height: 58, borderRadius: 29, backgroundColor: colors.night, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 58, height: 58, borderRadius: 29, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   item: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 15 },
   itemBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   studio: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.night, borderRadius: radius.xl, padding: 18, marginTop: space.xl },

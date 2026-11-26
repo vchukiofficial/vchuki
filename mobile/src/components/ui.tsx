@@ -25,17 +25,17 @@ import { colors, fonts, GUTTER, radius, space } from '@/theme';
 type Variant = 'hero' | 'h1' | 'h2' | 'h3' | 'title' | 'body' | 'small' | 'caption' | 'eyebrow' | 'price' | 'button';
 
 const variants: Record<Variant, TextStyle> = {
-  hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, letterSpacing: -0.5, color: colors.ink },
-  h1: { fontFamily: fonts.display, fontSize: 30, lineHeight: 36, letterSpacing: -0.3, color: colors.ink },
-  h2: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.ink },
-  h3: { fontFamily: fonts.display, fontSize: 19, lineHeight: 25, color: colors.ink },
+  hero: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 40, letterSpacing: -0.4, color: colors.ink },
+  h1: { fontFamily: fonts.semibold, fontSize: 26, lineHeight: 32, letterSpacing: -0.2, color: colors.ink },
+  h2: { fontFamily: fonts.semibold, fontSize: 20, lineHeight: 26, color: colors.ink },
+  h3: { fontFamily: fonts.semibold, fontSize: 17, lineHeight: 23, color: colors.ink },
   title: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 21, color: colors.ink },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.inkSoft },
   small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: colors.muted },
   caption: { fontFamily: fonts.medium, fontSize: 11.5, lineHeight: 16, color: colors.muted },
-  eyebrow: { fontFamily: fonts.semibold, fontSize: 10.5, letterSpacing: 2.2, textTransform: 'uppercase', color: colors.accentDeep },
+  eyebrow: { fontFamily: fonts.semibold, fontSize: 10.5, letterSpacing: 2.4, textTransform: 'uppercase', color: colors.muted },
   price: { fontFamily: fonts.semibold, fontSize: 16, color: colors.ink, fontVariant: ['tabular-nums'] },
-  button: { fontFamily: fonts.semibold, fontSize: 14, letterSpacing: 1.2, textTransform: 'uppercase' },
+  button: { fontFamily: fonts.bold, fontSize: 14, letterSpacing: 1.4, textTransform: 'uppercase' },
 };
 
 /**
@@ -93,8 +93,9 @@ export function Button({
   style?: ViewStyle;
   compact?: boolean;
 }) {
-  const bg = { primary: colors.ink, accent: colors.accent, outline: 'transparent', ghost: 'transparent' }[kind];
-  const fg = { primary: colors.onInk, accent: colors.onAccent, outline: colors.ink, ghost: colors.ink }[kind];
+  // Indigo primary, sun-gold accent (like Nobero's yellow CTA), indigo outline
+  const bg = { primary: colors.brand, accent: colors.accent, outline: 'transparent', ghost: 'transparent' }[kind];
+  const fg = { primary: colors.white, accent: colors.onAccent, outline: colors.brand, ghost: colors.brand }[kind];
   const off = disabled || loading;
   return (
     <Pressable
@@ -108,7 +109,7 @@ export function Button({
         s.btn,
         compact && { height: 44, paddingHorizontal: 18 },
         { backgroundColor: bg, opacity: off ? 0.45 : pressed ? 0.85 : 1 },
-        kind === 'outline' && { borderWidth: 1, borderColor: colors.ink },
+        kind === 'outline' && { borderWidth: 1.2, borderColor: colors.brand },
         style,
       ]}>
       {loading ? (
@@ -175,7 +176,7 @@ export function Header({ title, right, back = true, transparent }: { title?: str
           </IconBtn>
         )}
       </View>
-      <T v="title" numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.display, fontSize: 18 }}>
+      <T v="title" numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 15, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.brand }}>
         {title}
       </T>
       <View style={{ minWidth: 44, alignItems: 'flex-end' }}>{right}</View>
@@ -189,13 +190,13 @@ export function Section({ eyebrow, title, action, onAction, children, style }: {
       <View style={s.sectionHead}>
         <View style={{ flex: 1 }}>
           {!!eyebrow && <T v="eyebrow">{eyebrow}</T>}
-          <T v="h2" style={{ marginTop: 4 }}>
+          <T style={{ marginTop: eyebrow ? 4 : 0, fontFamily: fonts.medium, fontSize: 17, letterSpacing: 1.3, textTransform: 'uppercase', color: colors.ink }}>
             {title}
           </T>
         </View>
         {!!action && (
           <Tap onPress={onAction} hitSlop={10}>
-            <T v="caption" style={{ color: colors.ink, textDecorationLine: 'underline' }}>
+            <T style={{ fontFamily: fonts.medium, fontSize: 14, color: colors.ink, textDecorationLine: 'underline' }}>
               {action}
             </T>
           </Tap>
@@ -214,11 +215,11 @@ export function Chip({ label, active, onPress, disabled, strike }: { label: stri
       onPress={onPress}
       disabled={disabled}
       accessibilityState={{ selected: active, disabled }}
-      style={[s.chip, active && { backgroundColor: colors.ink, borderColor: colors.ink }, disabled && { opacity: 0.4 }]}>
+      style={[s.chip, active && { backgroundColor: colors.brand, borderColor: colors.brand }, disabled && { opacity: 0.4 }]}>
       <T
         v="caption"
         style={[
-          { color: active ? colors.onInk : colors.ink, fontFamily: fonts.semibold, fontSize: 12.5, letterSpacing: 0.4 },
+          { color: active ? colors.white : colors.ink, fontFamily: active ? fonts.semibold : fonts.medium, fontSize: 12.5, letterSpacing: 0.6 },
           strike && { textDecorationLine: 'line-through' },
         ]}>
         {label}
@@ -236,7 +237,7 @@ export function Pill({ children, tone = 'accent' }: { children: ReactNode; tone?
     dark: [colors.night, colors.nightText],
   }[tone];
   return (
-    <View style={{ backgroundColor: map[0], paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill, alignSelf: 'flex-start' }}>
+    <View style={{ backgroundColor: map[0], paddingHorizontal: 8, paddingVertical: 3, borderRadius: 3, alignSelf: 'flex-start' }}>
       <T v="caption" style={{ color: map[1], fontFamily: fonts.semibold, fontSize: 10.5, letterSpacing: 0.6 }}>
         {children}
       </T>
@@ -248,7 +249,7 @@ export function Stars({ value, size = 13 }: { value: number; size?: number }) {
   return (
     <View style={{ flexDirection: 'row', gap: 2 }} accessibilityLabel={`${value.toFixed(1)} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} size={size} color={colors.accent} fill={i <= Math.round(value) ? colors.accent : 'transparent'} strokeWidth={1.5} />
+        <Star key={i} size={size} color="#E8A317" fill={i <= Math.round(value) ? '#E8A317' : 'transparent'} strokeWidth={1.5} />
       ))}
     </View>
   );
@@ -320,8 +321,8 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 
 const s = StyleSheet.create({
   btn: {
-    height: 54,
-    borderRadius: radius.pill,
+    height: 52,
+    borderRadius: radius.sm,
     paddingHorizontal: 24,
     alignItems: 'center',
     justifyContent: 'center',
@@ -355,9 +356,9 @@ const s = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: GUTTER, marginBottom: space.lg },
   chip: {
     minWidth: 52,
-    height: 42,
+    height: 38,
     paddingHorizontal: 14,
-    borderRadius: radius.pill,
+    borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.line,
     backgroundColor: colors.surface,
@@ -368,7 +369,7 @@ const s = StyleSheet.create({
     width: 84,
     height: 84,
     borderRadius: 42,
-    backgroundColor: colors.accentWash,
+    backgroundColor: colors.brandWash,
     alignItems: 'center',
     justifyContent: 'center',
   },

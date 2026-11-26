@@ -16,6 +16,7 @@ import {
   Tag,
   Truck,
   Users,
+  LayoutTemplate,
 } from 'lucide-react-native';
 import type { ComponentType } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -72,6 +73,7 @@ const GROUPS: { label: string; items: Mod[] }[] = [
   {
     label: 'Sell more',
     items: [
+      { title: 'Storefront', body: 'Banners & home sections', Icon: LayoutTemplate, href: '/admin/storefront' },
       { title: 'Coupons', body: 'Codes & limits', Icon: Tag, href: '/admin/coupons' },
       { title: 'Bundles', body: 'Combo offers', Icon: Sparkles, href: '/admin/combos' },
       { title: 'Email', body: 'Campaigns & logs', Icon: Mail, href: '/admin/marketing' },

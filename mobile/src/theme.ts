@@ -44,9 +44,11 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  display: 'PlayfairDisplay_500Medium',
-  displayItalic: 'PlayfairDisplay_400Regular_Italic',
-  displayBold: 'PlayfairDisplay_600SemiBold',
+  // Retail sans everywhere (Nobero-style). The serif is kept only for the Deals headline.
+  display: 'Inter_600SemiBold',
+  displayItalic: 'Inter_500Medium',
+  displayBold: 'Inter_700Bold',
+  serifBold: 'PlayfairDisplay_600SemiBold',
   body: 'Inter_400Regular',
   medium: 'Inter_500Medium',
   semibold: 'Inter_600SemiBold',

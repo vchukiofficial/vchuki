@@ -10,6 +10,7 @@ import { useCartCount } from '@/store/cart';
 import { colors, fonts } from '@/theme';
 
 /** Visible tabs, in order. `wishlist` stays a route (opened from the header heart) but has no tab. */
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- static asset, same as the rest of the app
 const MARK = require('../../../assets/images/logo-mark-dark.png');
 
 const TABS = {

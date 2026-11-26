@@ -8,7 +8,7 @@ import { colors, fonts, GUTTER, radius } from '@/theme';
 import { IconBtn, T, Tap } from './ui';
 
 /**
- * VCHUKI Studio — the admin side of the app. Dark espresso header, linen body,
+ * VCHUKI Studio — the admin side of the app. Indigo header with gold accents, white body,
  * so staff always know they're editing the live store.
  */
 
@@ -96,8 +96,8 @@ export function Segments<K extends string>({ items, value, onChange }: { items: 
       {items.map((i) => {
         const on = i.key === value;
         return (
-          <Tap key={i.key} onPress={() => onChange(i.key)} style={[st.seg, on && { backgroundColor: colors.ink, borderColor: colors.ink }]}>
-            <T v="caption" style={{ color: on ? colors.onInk : colors.ink, fontFamily: fonts.semibold, fontSize: 12.5 }}>
+          <Tap key={i.key} onPress={() => onChange(i.key)} style={[st.seg, on && { backgroundColor: colors.brand, borderColor: colors.brand }]}>
+            <T v="caption" style={{ color: on ? colors.white : colors.ink, fontFamily: fonts.semibold, fontSize: 12.5 }}>
               {i.label}
             </T>
             {i.count !== undefined && (
@@ -129,7 +129,7 @@ export function ToggleRow({ label, hint, value, onChange }: { label: string; hin
           Haptics.selectionAsync().catch(() => {});
           onChange(v);
         }}
-        trackColor={{ true: colors.accent, false: colors.line }}
+        trackColor={{ true: colors.brand, false: colors.line }}
         thumbColor={colors.white}
         ios_backgroundColor={colors.line}
       />
