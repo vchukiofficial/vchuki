@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import * as WebBrowser from 'expo-web-browser';
 import { ChevronDown, Hand, RotateCcw, Shirt, Star, Truck, Wallet, Wind } from 'lucide-react-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Dimensions, FlatList, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { AppHeader, DiamondDots, Marquee, SectionHead } from '@/components/brand';
 import { ProductCard } from '@/components/ProductCard';
@@ -15,7 +15,7 @@ import { img, webUrl } from '@/lib/api';
 import { CATEGORIES, categoryName } from '@/lib/catalog';
 import { liveOffer, pad, useCountdown } from '@/lib/deal';
 import { rupee } from '@/lib/pricing';
-import type { ComboOfferDTO, HomeFeed, HomeReview, Product } from '@/lib/types';
+import type { ComboOfferDTO, HomeFeed, HomeReview, Product, SfLink, StorefrontDTO } from '@/lib/types';
 import { useFetch } from '@/lib/useFetch';
 import { useDoubleBackToExit } from '@/lib/useSystemBack';
 import { useConfig } from '@/store/config';
@@ -29,6 +29,20 @@ const HALF = (W - GUTTER * 2 - GAP) / 2;
 
 const openShop = (category = '') => router.push({ pathname: '/(tabs)/shop', params: { category } });
 const openProduct = (slug: string) => router.push({ pathname: '/product/[slug]', params: { slug } });
+/** Where an admin-set banner / editorial link goes inside the app. */
+const openLink = ({ linkType, linkValue }: SfLink) => {
+  if (linkType === 'category') return openShop(linkValue);
+  if (linkType === 'product' && linkValue) return openProduct(linkValue);
+  if (linkType === 'deals') return router.navigate('/(tabs)/deals');
+  if (linkType === 'url' && linkValue.startsWith('/'))
+    return WebBrowser.openBrowserAsync(webUrl(linkValue), { toolbarColor: colors.bg, controlsColor: colors.brand }).catch(() => {});
+  return openShop();
+};
+
+type Tile = { slug: string; label: string; image?: string };
+const DEFAULT_ORDER = ['categoryRail', 'hero', 'dealStrip', 'continue', 'mood', 'categoryGrid', 'service', 'newArrivals', 'mostBought', 'editorial', 'reviews', 'tabbedGrid', 'vip'].map(
+  (key) => ({ key, visible: true, title: '' }),
+);
 
 export default function Home() {
   const { data, error, loading, refreshing, refresh, reload } = useFetch<HomeFeed>('/api/mobile/home');
@@ -46,6 +60,12 @@ export default function Home() {
   }, [data]);
   const coverFor = (slug: string) => products.find((p) => p.category === slug)?.images?.[0];
   const offer = useMemo(() => liveOffer(data?.comboOffers), [data]);
+  const sf: StorefrontDTO | undefined = data?.storefront;
+  const tiles: Tile[] = sf?.categoryTiles?.length
+    ? sf.categoryTiles.map((t) => ({ slug: t.slug, label: t.label || categoryName(t.slug), image: t.image || coverFor(t.slug) }))
+    : CATEGORIES.map((c) => ({ slug: c.slug, label: c.short, image: coverFor(c.slug) }));
+  const order = sf?.sections?.length ? sf.sections : DEFAULT_ORDER;
+  const title = (key: string) => order.find((o) => o.key === key)?.title || undefined;
 
   const ticker = useMemo(
     () => [
@@ -56,6 +76,46 @@ export default function Home() {
     ],
     [data, cfg.freeShippingThreshold],
   );
+
+  // Every home section, keyed the same way as the admin's Storefront → Home sections list.
+  const blocks: Record<string, ReactNode> = {
+    categoryRail: <CategoryRail tiles={tiles} hasDeal={!!offer} />,
+    hero: <HeroCarousel data={data} loading={loading} threshold={cfg.freeShippingThreshold} />,
+    dealStrip: offer ? <DealStrip offer={offer} /> : null,
+    continue: <ContinueRail title={title('continue')} />,
+    mood: <MoodMosaic products={products} title={title('mood')} />,
+    categoryGrid: (
+      <>
+        <CategoryGrid tiles={tiles} bestsellerCover={data?.featured?.[0]?.images?.[0]} newCover={data?.latest?.[0]?.images?.[0]} title={title('categoryGrid')} />
+        <Tap onPress={() => openShop()} style={st.allCats}>
+          <T style={{ fontFamily: fonts.medium, fontSize: 15, letterSpacing: 1.2, color: colors.ink }}>Show All Categories</T>
+          <ChevronDown size={17} color={colors.ink} />
+        </Tap>
+      </>
+    ),
+    service: <ServiceBand threshold={cfg.freeShippingThreshold} />,
+    newArrivals: <NewArrivals products={data?.latest || []} loading={loading} title={title('newArrivals')} />,
+    mostBought: <MostBought products={data?.featured?.length ? data.featured : data?.latest || []} loading={loading} title={title('mostBought')} />,
+    editorial: (
+      <EditorialBanner
+        editorial={sf?.editorial}
+        image={sf?.editorial?.image || data?.featured?.[1]?.images?.[0] || data?.latest?.[1]?.images?.[0]}
+        threshold={cfg.freeShippingThreshold}
+      />
+    ),
+    reviews: data?.reviews?.length ? <Reviews reviews={data.reviews} title={title('reviews')} /> : null,
+    tabbedGrid: <TabbedGrid products={products} loading={loading} />,
+    vip: (
+      <View style={st.vip}>
+        <T style={{ fontFamily: fonts.medium, fontSize: 11.5, letterSpacing: 3.5, color: colors.gold }}>THE VIP LIST</T>
+        <T style={{ fontFamily: fonts.semibold, fontSize: 22, color: colors.nightText, marginTop: 8, letterSpacing: 0.5 }}>{title('vip') || 'First look at every drop'}</T>
+        <T style={{ fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: 'rgba(244,245,251,0.7)', marginTop: 6 }}>
+          New colours, restocks and members-only offers. The first 100 get 10% off.
+        </T>
+        <VipForm source="app-home" dark />
+      </View>
+    ),
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -72,43 +132,11 @@ export default function Home() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.brand} colors={[colors.brand]} />}>
           <Marquee items={ticker} />
 
-          <CategoryRail coverFor={coverFor} hasDeal={!!offer} />
-
-          <HeroCarousel data={data} loading={loading} threshold={cfg.freeShippingThreshold} />
-
-          {offer && <DealStrip offer={offer} />}
-
-          <ContinueRail />
-
-          <MoodMosaic products={products} />
-
-          <CategoryGrid coverFor={coverFor} bestsellerCover={data?.featured?.[0]?.images?.[0]} newCover={data?.latest?.[0]?.images?.[0]} />
-
-          <Tap onPress={() => openShop()} style={st.allCats}>
-            <T style={{ fontFamily: fonts.medium, fontSize: 15, letterSpacing: 1.2, color: colors.ink }}>Show All Categories</T>
-            <ChevronDown size={17} color={colors.ink} />
-          </Tap>
-
-          <ServiceBand threshold={cfg.freeShippingThreshold} />
-
-          <NewArrivals products={data?.latest || []} loading={loading} />
-
-          <MostBought products={data?.featured?.length ? data.featured : data?.latest || []} loading={loading} />
-
-          <EditorialBanner image={data?.featured?.[1]?.images?.[0] || data?.latest?.[1]?.images?.[0]} threshold={cfg.freeShippingThreshold} />
-
-          {!!data?.reviews?.length && <Reviews reviews={data.reviews} />}
-
-          <TabbedGrid products={products} loading={loading} />
-
-          <View style={st.vip}>
-            <T style={{ fontFamily: fonts.medium, fontSize: 11.5, letterSpacing: 3.5, color: colors.gold }}>THE VIP LIST</T>
-            <T style={{ fontFamily: fonts.semibold, fontSize: 22, color: colors.nightText, marginTop: 8, letterSpacing: 0.5 }}>First look at every drop</T>
-            <T style={{ fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: 'rgba(244,245,251,0.7)', marginTop: 6 }}>
-              New colours, restocks and members-only offers. The first 100 get 10% off.
-            </T>
-            <VipForm source="app-home" dark />
-          </View>
+          {order
+            .filter((o) => o.visible)
+            .map((o) => (
+              <Fragment key={o.key}>{blocks[o.key]}</Fragment>
+            ))}
         </ScrollView>
       )}
       <WelcomeVip />
@@ -118,7 +146,7 @@ export default function Home() {
 
 /* ───────────────────────── Category rail (top) ───────────────────────── */
 
-function CategoryRail({ coverFor, hasDeal }: { coverFor: (slug: string) => string | undefined; hasDeal: boolean }) {
+function CategoryRail({ tiles, hasDeal }: { tiles: Tile[]; hasDeal: boolean }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: GUTTER, paddingVertical: 18, gap: 18 }}>
       {hasDeal && (
@@ -130,13 +158,13 @@ function CategoryRail({ coverFor, hasDeal }: { coverFor: (slug: string) => strin
           <T style={st.railLabel}>Deals</T>
         </Tap>
       )}
-      {CATEGORIES.map((c) => (
-        <Tap key={c.slug} onPress={() => openShop(c.slug)} style={st.railItem} accessibilityLabel={c.name}>
+      {tiles.map((c) => (
+        <Tap key={c.slug} onPress={() => openShop(c.slug)} style={st.railItem} accessibilityLabel={c.label}>
           <View style={st.railImg}>
-            {!!coverFor(c.slug) && <Image source={{ uri: img(coverFor(c.slug)) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+            {!!c.image && <Image source={{ uri: img(c.image) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
           </View>
           <T style={st.railLabel} numberOfLines={1}>
-            {c.short}
+            {c.label}
           </T>
         </Tap>
       ))}
@@ -146,7 +174,7 @@ function CategoryRail({ coverFor, hasDeal }: { coverFor: (slug: string) => strin
 
 /* ───────────────────────── Hero banner carousel ───────────────────────── */
 
-type Slide = { key: string; image?: string; video?: string; kicker: string; title: string; sub: string; cta: string; category?: string };
+type Slide = { key: string; image?: string; video?: string; kicker: string; title: string; sub: string; cta: string; category?: string; go?: () => void };
 
 const CATEGORY_COPY: Record<string, { kicker: string; title: string; sub: string }> = {
   'linen-full-sleeve': { kicker: 'NEW SEASON', title: 'LINEN\nFULL SLEEVE', sub: 'Breathable cotton-linen · Made in Jodhpur' },
@@ -157,6 +185,10 @@ const CATEGORY_COPY: Record<string, { kicker: string; title: string; sub: string
 
 function HeroCarousel({ data, loading, threshold }: { data: HomeFeed | null; loading: boolean; threshold: number }) {
   const slides = useMemo<Slide[]>(() => {
+    const banners = data?.storefront?.heroBanners || [];
+    if (banners.length) {
+      return banners.map((b) => ({ key: b.id, image: b.image, kicker: b.kicker, title: b.title, sub: b.subtitle, cta: b.ctaLabel || 'SHOP NOW', go: () => openLink(b) }));
+    }
     const all = [...(data?.featured || []), ...(data?.latest || [])];
     const out: Slide[] = [
       {
@@ -228,7 +260,7 @@ function HeroSlide({ slide, index, x }: { slide: Slide; index: number; x: Animat
   const textFade = x.interpolate({ inputRange: range, outputRange: [0, 1, 0], extrapolate: 'clamp' });
 
   return (
-    <Tap haptic={false} onPress={() => openShop(slide.category)} style={{ width: W, height: HERO_H, overflow: 'hidden', backgroundColor: colors.night }} accessibilityLabel={`${slide.title.replace('\n', ' ')}. ${slide.cta}`}>
+    <Tap haptic={false} onPress={() => (slide.go ? slide.go() : openShop(slide.category))} style={{ width: W, height: HERO_H, overflow: 'hidden', backgroundColor: colors.night }} accessibilityLabel={`${slide.title.replace('\n', ' ')}. ${slide.cta}`}>
       <Animated.View style={{ position: 'absolute', top: 0, bottom: 0, left: -W * 0.12, width: W * 1.24, transform: [{ translateX: imgShift }] }}>
         {!!slide.image && <Image source={{ uri: img(slide.image) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />}
         {!!slide.video && <HeroVideo url={slide.video} />}
@@ -289,13 +321,13 @@ function DealStrip({ offer }: { offer: ComboOfferDTO }) {
 
 /* ───────────────────────── Continue where you left ───────────────────────── */
 
-function ContinueRail() {
+function ContinueRail({ title }: { title?: string }) {
   const items = useRecent((s) => s.items);
   if (!items.length) return null;
   const w = W * 0.29;
   return (
     <View style={{ marginTop: 26 }}>
-      <SectionHead title="Continue where you left" />
+      <SectionHead title={title || 'Continue where you left'} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 1 }}>
         {items.map((p: RecentItem) => (
           <Tap key={p._id} onPress={() => openProduct(p.slug)} style={{ width: w, height: w * 1.48, backgroundColor: colors.sand }} accessibilityLabel={`${p.name}, ${rupee(p.basePrice)}`}>
@@ -322,7 +354,7 @@ const ZOOMS = [
   { s: 2.0, pos: { top: '95%', left: '40%' } },
 ] as const;
 
-function MoodMosaic({ products }: { products: Product[] }) {
+function MoodMosaic({ products, title }: { products: Product[]; title?: string }) {
   const pages = useMemo(() => {
     const out: { slug: string; name: string; hero: string; tiles: string[] }[] = [];
     for (const c of CATEGORIES) {
@@ -340,7 +372,7 @@ function MoodMosaic({ products }: { products: Product[] }) {
 
   return (
     <View style={{ marginTop: 30 }}>
-      <SectionHead title="Match the mood" />
+      <SectionHead title={title || 'Match the mood'} />
       <FlatList
         data={pages}
         horizontal
@@ -375,16 +407,16 @@ function MoodMosaic({ products }: { products: Product[] }) {
 
 /* ───────────────────────── Shop by category grid ───────────────────────── */
 
-function CategoryGrid({ coverFor, bestsellerCover, newCover }: { coverFor: (s: string) => string | undefined; bestsellerCover?: string; newCover?: string }) {
+function CategoryGrid({ tiles, bestsellerCover, newCover, title }: { tiles: Tile[]; bestsellerCover?: string; newCover?: string; title?: string }) {
   const items = [
-    ...CATEGORIES.map((c) => ({ key: c.slug, label: c.short, image: coverFor(c.slug), onPress: () => openShop(c.slug) })),
+    ...tiles.map((c) => ({ key: c.slug, label: c.label, image: c.image, onPress: () => openShop(c.slug) })),
     { key: 'best', label: 'Bestsellers', image: bestsellerCover, onPress: () => openShop() },
     { key: 'new', label: 'New In', image: newCover, onPress: () => openShop() },
   ];
   const w = (W - GUTTER * 2 - 16) / 3;
   return (
     <View style={{ marginTop: 20 }}>
-      <SectionHead title="Shop by category" />
+      <SectionHead title={title || 'Shop by category'} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: GUTTER, columnGap: 8, rowGap: 22 }}>
         {items.map((it) => (
           <Tap key={it.key} onPress={it.onPress} style={{ width: w, alignItems: 'center' }} accessibilityLabel={it.label}>
@@ -426,7 +458,7 @@ function ServiceBand({ threshold }: { threshold: number }) {
 const DECK_W = W * 0.62;
 const DECK_H = DECK_W * 1.38;
 
-function NewArrivals({ products, loading }: { products: Product[]; loading: boolean }) {
+function NewArrivals({ products, loading, title }: { products: Product[]; loading: boolean; title?: string }) {
   const [i, setI] = useState(0);
   const fade = useRef(new Animated.Value(1)).current;
   useEffect(() => {
@@ -441,7 +473,7 @@ function NewArrivals({ products, loading }: { products: Product[]; loading: bool
 
   return (
     <View style={{ marginTop: 32 }}>
-      <SectionHead title="New arrivals" action="View all" onAction={() => openShop()} />
+      <SectionHead title={title || 'New arrivals'} action="View all" onAction={() => openShop()} />
       <SwipeDeck
         items={items}
         mode="stack"
@@ -476,7 +508,7 @@ function NewArrivals({ products, loading }: { products: Product[]; loading: bool
 
 /* ───────────────────────── Most bought — paged pairs ───────────────────────── */
 
-function MostBought({ products, loading }: { products: Product[]; loading: boolean }) {
+function MostBought({ products, loading, title }: { products: Product[]; loading: boolean; title?: string }) {
   const pages = useMemo(() => {
     const out: Product[][] = [];
     for (let k = 0; k < Math.min(products.length, 8); k += 2) out.push(products.slice(k, k + 2));
@@ -485,7 +517,7 @@ function MostBought({ products, loading }: { products: Product[]; loading: boole
   const [active, setActive] = useState(0);
   return (
     <View style={{ marginTop: 30 }}>
-      <SectionHead title="Most bought" action="View all" onAction={() => openShop()} />
+      <SectionHead title={title || 'Most bought'} action="View all" onAction={() => openShop()} />
       {loading && !pages.length ? (
         <View style={{ flexDirection: 'row', gap: GAP, paddingHorizontal: GUTTER }}>
           <Skeleton style={{ width: HALF, height: HALF * 1.42 + 64 }} />
@@ -515,7 +547,8 @@ function MostBought({ products, loading }: { products: Product[]; loading: boole
 
 /* ───────────────────────── Editorial banner ───────────────────────── */
 
-function EditorialBanner({ image, threshold }: { image?: string; threshold: number }) {
+function EditorialBanner({ image, threshold, editorial }: { image?: string; threshold: number; editorial?: StorefrontDTO['editorial'] }) {
+  const e = editorial;
   const perks = [
     { Icon: Wind, label: 'Breathable\nCotton-Linen' },
     { Icon: Hand, label: 'Hand-finished\nin Jodhpur' },
@@ -523,15 +556,15 @@ function EditorialBanner({ image, threshold }: { image?: string; threshold: numb
   ];
   return (
     <View style={{ marginTop: 34 }}>
-      <Tap haptic={false} onPress={() => openShop()} style={{ height: W * 1.0, backgroundColor: '#E9DFD2', overflow: 'hidden' }} accessibilityLabel="The linen edit. Explore now">
+      <Tap haptic={false} onPress={() => (e ? openLink(e) : openShop())} style={{ height: W * 1.0, backgroundColor: '#E9DFD2', overflow: 'hidden' }} accessibilityLabel={`${(e?.title || 'Linen edit').replace('\n', ' ')}. ${e?.ctaLabel || 'Explore now'}`}>
         {!!image && <Image source={{ uri: img(image) }} style={[StyleSheet.absoluteFill, { right: W * 0.38 }]} contentFit="cover" transition={300} />}
         <LinearGradient colors={['rgba(233,223,210,0)', 'rgba(233,223,210,1)']} start={{ x: 0.38, y: 0.5 }} end={{ x: 0.62, y: 0.5 }} style={StyleSheet.absoluteFill} />
         <View style={{ position: 'absolute', right: GUTTER + 6, top: W * 0.2, width: W * 0.4 }}>
-          <T style={{ fontFamily: fonts.medium, fontSize: 13, letterSpacing: 3.4, color: '#3B2C20' }}>SHOP THE</T>
-          <T style={{ fontFamily: fonts.bold, fontSize: 46, lineHeight: 48, color: '#3B2C20', letterSpacing: -0.5, marginTop: 6 }}>LINEN{'\n'}EDIT</T>
+          <T style={{ fontFamily: fonts.medium, fontSize: 13, letterSpacing: 3.4, color: '#3B2C20' }}>{e?.kicker || 'SHOP THE'}</T>
+          <T style={{ fontFamily: fonts.bold, fontSize: 46, lineHeight: 48, color: '#3B2C20', letterSpacing: -0.5, marginTop: 6 }}>{e?.title || 'LINEN\nEDIT'}</T>
           <View style={{ height: 1, backgroundColor: '#3B2C20', width: '85%', marginTop: 14 }} />
-          <T style={{ fontFamily: fonts.body, fontSize: 14.5, lineHeight: 22, color: '#4A3A2E', marginTop: 12 }}>Cut for Indian summers.{'\n'}Worn all day.</T>
-          <T style={{ fontFamily: fonts.medium, fontSize: 16, color: '#3B2C20', textDecorationLine: 'underline', marginTop: 16 }}>Explore Now</T>
+          <T style={{ fontFamily: fonts.body, fontSize: 14.5, lineHeight: 22, color: '#4A3A2E', marginTop: 12 }}>{e?.body || 'Cut for Indian summers.\nWorn all day.'}</T>
+          <T style={{ fontFamily: fonts.medium, fontSize: 16, color: '#3B2C20', textDecorationLine: 'underline', marginTop: 16 }}>{e?.ctaLabel || 'Explore Now'}</T>
         </View>
       </Tap>
       <View style={st.perks}>
@@ -553,10 +586,10 @@ function EditorialBanner({ image, threshold }: { image?: string; threshold: numb
 
 /* ───────────────────────── Reviews ───────────────────────── */
 
-function Reviews({ reviews }: { reviews: HomeReview[] }) {
+function Reviews({ reviews, title }: { reviews: HomeReview[]; title?: string }) {
   return (
     <View style={{ marginTop: 40 }}>
-      <SectionHead center eyebrow="LOVED BY CUSTOMERS" title="Worn. Tested. Trusted." />
+      <SectionHead center eyebrow="LOVED BY CUSTOMERS" title={title || 'Worn. Tested. Trusted.'} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={W * 0.8 + 12} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: GUTTER, gap: 12 }}>
         {reviews.map((r) => (
           <Tap key={r._id} haptic={false} onPress={() => r.product?.slug && openProduct(r.product.slug)} style={st.review}>

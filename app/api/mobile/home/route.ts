@@ -8,6 +8,7 @@ import Review from "@/models/Review"
 import "@/models/User"
 import { ANNOUNCEMENTS, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, COD_FEE, DELIVERY_DAYS, DEFAULT_FABRIC, BUSINESS } from "@/lib/constants"
 import { isUpiConfigured } from "@/lib/upi"
+import { getStorefront, publicStorefront } from "@/lib/storefront"
 
 export const dynamic = "force-dynamic"
 
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic"
 export async function GET() {
   await connectDB()
   const now = new Date()
-  const [featured, latest, videos, offers, journal, reviews] = await Promise.all([
+  const [featured, latest, videos, offers, journal, reviews, storefront] = await Promise.all([
     Product.find({ isActive: true, isFeatured: true }).sort({ createdAt: -1 }).limit(10).lean(),
     Product.find({ isActive: true }).sort({ createdAt: -1 }).limit(10).lean(),
     HeroVideo.find({
@@ -34,7 +35,9 @@ export async function GET() {
       .populate("user", "name")
       .populate("product", "name slug category")
       .lean(),
+    getStorefront(),
   ])
+  const sf = publicStorefront(storefront, now)
 
   return NextResponse.json({
     heroVideos: videos.map((v: any) => ({ _id: v._id, title: v.title, url: v.url })),
@@ -44,6 +47,7 @@ export async function GET() {
       _id: o._id, title: o.title, description: o.description, discount: o.discount,
       categories: o.categories, sizeGroup: o.sizeGroup, minQty: o.minQty,
       originalPrice: o.originalPrice, sellingPrice: o.sellingPrice, validFrom: o.validFrom, validTo: o.validTo,
+      dealHeadline: o.dealHeadline || "", dealSubtitle: o.dealSubtitle || "", dealImage: o.dealImage || "", dealProductSlugs: o.dealProductSlugs || [],
     })),
     reviews: reviews
       .filter((r: any) => r.product)
@@ -58,8 +62,9 @@ export async function GET() {
         product: { name: r.product.name, slug: r.product.slug, category: r.product.category },
       })),
     journal,
+    storefront: sf,
     config: {
-      announcements: ANNOUNCEMENTS,
+      announcements: sf.announcements.length ? sf.announcements : ANNOUNCEMENTS,
       freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
       shippingFee: SHIPPING_FEE,
       codFee: COD_FEE,

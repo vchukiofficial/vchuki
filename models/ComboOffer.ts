@@ -12,6 +12,11 @@ export interface IComboOffer extends Document {
   isActive: boolean
   validFrom: Date
   validTo: Date
+  /** How the offer looks on the app's Deals screen (all optional — sensible fallbacks apply). */
+  dealHeadline?: string
+  dealSubtitle?: string
+  dealImage?: string
+  dealProductSlugs?: string[]
 }
 
 const ComboOfferSchema: Schema = new Schema({
@@ -26,6 +31,10 @@ const ComboOfferSchema: Schema = new Schema({
   isActive: { type: Boolean, default: true },
   validFrom: { type: Date, default: Date.now },
   validTo: { type: Date, required: true },
+  dealHeadline: { type: String, default: '' },
+  dealSubtitle: { type: String, default: '' },
+  dealImage: { type: String, default: '' },
+  dealProductSlugs: { type: [String], default: [] },
 }, { timestamps: true })
 
 export default mongoose.models.ComboOffer || mongoose.model<IComboOffer>('ComboOffer', ComboOfferSchema)

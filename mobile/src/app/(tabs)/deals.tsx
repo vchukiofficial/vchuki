@@ -75,9 +75,21 @@ function LiveDeal({ offer }: { offer: ComboOfferDTO }) {
     const cat = offer.categories?.[0];
     const qs = new URLSearchParams({ page: '1', limit: '12' });
     if (cat) qs.set('category', cat);
-    api<{ products: Product[] }>(`/api/products?${qs}`)
-      .then((r) => alive && setProducts(r.products || []))
-      .catch(() => {});
+    const pinned = (offer.dealProductSlugs || []).filter(Boolean);
+    (async () => {
+      let list = await api<{ products: Product[] }>(`/api/products?${qs}`).then((r) => r.products || []).catch(() => [] as Product[]);
+      // An offer category with no products yet (or a legacy category name) still shows the newest pieces.
+      if (!list.length) list = await api<{ products: Product[] }>('/api/products?page=1&limit=12').then((r) => r.products || []).catch(() => [] as Product[]);
+      // Admin-picked products lead, in the admin's order; anything not in this category list is fetched one by one.
+      const missing = pinned.filter((slug) => !list.some((p) => p.slug === slug));
+      const extra = await Promise.all(
+        missing.map((slug) => api<{ product: Product }>(`/api/mobile/products/${encodeURIComponent(slug)}`).then((d) => d.product).catch(() => null)),
+      );
+      const all = [...list, ...(extra.filter(Boolean) as Product[])];
+      const lead = pinned.map((slug) => all.find((p) => p.slug === slug)).filter(Boolean) as Product[];
+      const rest = all.filter((p) => !pinned.includes(p.slug));
+      if (alive) setProducts([...lead, ...rest]);
+    })();
     return () => {
       alive = false;
     };
@@ -87,7 +99,7 @@ function LiveDeal({ offer }: { offer: ComboOfferDTO }) {
     Animated.spring(enter, { toValue: 1, useNativeDriver: true, friction: 8, tension: 40 }).start();
   }, [enter]);
 
-  const words = offer.title.toUpperCase().split(' ');
+  const words = (offer.dealHeadline || offer.title).toUpperCase().split(' ');
   const mid = Math.ceil(words.length / 2);
   const cats = (offer.categories || []).map(categoryName);
   const units = left.days > 0
@@ -117,7 +129,13 @@ function LiveDeal({ offer }: { offer: ComboOfferDTO }) {
             <T style={st.windowText}>{windowLabel(offer)}</T>
           </View>
         </View>
-        <Jharokha width={W * 0.3} />
+        {offer.dealImage ? (
+          <View style={st.archImg}>
+            <Image source={{ uri: img(offer.dealImage) }} style={StyleSheet.absoluteFill} contentFit="cover" />
+          </View>
+        ) : (
+          <Jharokha width={W * 0.3} />
+        )}
       </View>
 
       <View style={{ paddingHorizontal: GUTTER + 8, marginTop: 22 }}>
@@ -146,6 +164,7 @@ function LiveDeal({ offer }: { offer: ComboOfferDTO }) {
 
       <T style={st.catTitle}>{(cats.length ? cats.join(' + ') : 'The edit').toUpperCase()}</T>
       <T style={st.catSub}>
+        {offer.dealSubtitle ? `${offer.dealSubtitle} · ` : ''}
         {offer.discount}% off · Buy {offer.minQty}+{offer.sizeGroup && offer.sizeGroup !== 'all' ? ` · Sizes ${offer.sizeGroup}` : ''}
       </T>
 
@@ -275,6 +294,7 @@ const st = StyleSheet.create({
   stageFloor: { height: 34, width: W * 0.9, opacity: 0.8 },
   catTitle: { color: colors.white, textAlign: 'center', fontFamily: fonts.bold, fontSize: 26, letterSpacing: 1.6, textShadowColor: colors.deal, textShadowRadius: 10, marginTop: -16, paddingHorizontal: GUTTER },
   catSub: { color: 'rgba(255,255,255,0.75)', textAlign: 'center', fontFamily: fonts.medium, fontSize: 14, marginTop: 6 },
+  archImg: { width: W * 0.3, height: W * 0.3 * 1.3, borderTopLeftRadius: W * 0.15, borderTopRightRadius: W * 0.15, overflow: 'hidden', borderWidth: 1.5, borderColor: colors.gold, backgroundColor: colors.dealBg2 },
   cardShell: { borderWidth: 1, borderColor: 'rgba(130,155,255,0.35)', backgroundColor: '#070B26', overflow: 'hidden' },
   cardFoot: { paddingVertical: 16, paddingHorizontal: 12, borderTopWidth: 1, borderColor: 'rgba(130,155,255,0.25)' },
   progressTrack: { alignSelf: 'center', width: 120, height: 2, backgroundColor: 'rgba(255,255,255,0.15)', marginTop: 4 },

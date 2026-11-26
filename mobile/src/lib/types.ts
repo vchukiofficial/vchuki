@@ -153,6 +153,10 @@ export interface ComboOfferDTO {
   sellingPrice?: number;
   validFrom?: string;
   validTo?: string;
+  dealHeadline?: string;
+  dealSubtitle?: string;
+  dealImage?: string;
+  dealProductSlugs?: string[];
 }
 
 export interface BlogSummary {
@@ -176,6 +180,21 @@ export interface HomeFeed {
   config: StoreConfig;
   /** Approved, photo-backed reviews for the home "Loved by customers" rail (newer backends only). */
   reviews?: HomeReview[];
+  /** Admin-managed presentation (vchuki.com/admin/storefront). Absent on older backends. */
+  storefront?: StorefrontDTO;
+}
+
+export type SfLinkType = 'shop' | 'category' | 'product' | 'deals' | 'url';
+export interface SfLink {
+  linkType: SfLinkType;
+  linkValue: string;
+}
+export interface StorefrontDTO {
+  announcements: string[];
+  heroBanners: ({ id: string; image: string; kicker: string; title: string; subtitle: string; ctaLabel: string } & SfLink)[];
+  sections: { key: string; visible: boolean; title: string }[];
+  categoryTiles: { slug: string; label: string; image: string }[];
+  editorial: { image: string; kicker: string; title: string; body: string; ctaLabel: string } & SfLink;
 }
 
 export interface HomeReview {

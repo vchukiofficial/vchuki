@@ -9,7 +9,7 @@ import {
   LayoutDashboard, Package, ShoppingCart, Users, Tag,
   Star, Truck, BarChart3, Settings, ArrowLeft, LogOut,
   Megaphone, RotateCcw, Box, Zap, Mail, PackageX, Crown, Video,
-  Menu, X, MoreHorizontal, ScanBarcode
+  Menu, X, MoreHorizontal, ScanBarcode, LayoutTemplate
 } from "lucide-react"
 import { signOut } from "next-auth/react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -46,6 +46,7 @@ const navGroups: { title?: string; items: NavItem[] }[] = [
   {
     title: "Marketing",
     items: [
+      { href: "/admin/storefront", icon: LayoutTemplate, label: "Storefront" },
       { href: "/admin/coupons", icon: Tag, label: "Coupons" },
       { href: "/admin/combo-offers", icon: Zap, label: "Combo Offers" },
       { href: "/admin/campaigns", icon: Megaphone, label: "Campaigns" },

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Plus, Trash2, Zap, ToggleLeft, ToggleRight, Tag } from "lucide-react"
+import { Plus, Trash2, Zap, ToggleLeft, ToggleRight, Tag, Smartphone } from "lucide-react"
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog"
+import { DealPageEditor, type DealLook } from "./DealPageEditor"
 
 interface ComboOffer {
   _id: string
@@ -18,6 +19,10 @@ interface ComboOffer {
   validTo: string
   originalPrice?: number
   sellingPrice?: number
+  dealHeadline?: string
+  dealSubtitle?: string
+  dealImage?: string
+  dealProductSlugs?: string[]
 }
 
 const CATEGORY_OPTIONS = [
@@ -37,6 +42,7 @@ export default function AdminComboOffersPage() {
   const [selectedCats, setSelectedCats] = useState<string[]>([])
   const [deleteDialog, setDeleteDialog] = useState<{ open: boolean; id?: string }>({ open: false })
   const [deleting, setDeleting] = useState(false)
+  const [lookOpen, setLookOpen] = useState<string | null>(null)
 
   useEffect(() => {
     fetch("/api/combo-offers")
@@ -179,8 +185,8 @@ export default function AdminComboOffersPage() {
               </div>
             </div>
             <div>
-              <label className="text-[11px] text-muted-foreground">Valid Until</label>
-              <Input name="validTo" type="date" required className="h-8 text-xs mt-1" />
+              <label className="text-[11px] text-muted-foreground">Valid Until (date &amp; time — the app's countdown ends here)</label>
+              <Input name="validTo" type="datetime-local" required className="h-8 text-xs mt-1" />
             </div>
             <div className="flex items-end">
               <Button type="submit" size="sm" className="text-xs h-7">
@@ -247,6 +253,13 @@ export default function AdminComboOffersPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <button
+                      onClick={() => setLookOpen(lookOpen === offer._id ? null : offer._id)}
+                      className={`flex h-7 items-center gap-1.5 rounded-md border px-2 text-[11px] transition-colors ${lookOpen === offer._id ? "border-[#262C66] text-[#262C66]" : "text-muted-foreground hover:text-foreground"}`}
+                      title="How this offer looks on the app's Deals screen"
+                    >
+                      <Smartphone className="h-3.5 w-3.5" /> Deal page
+                    </button>
+                    <button
                       onClick={() => toggleActive(offer._id, offer.isActive)}
                       className="text-muted-foreground hover:text-foreground transition-colors"
                       title={offer.isActive ? "Pause" : "Activate"}
@@ -265,6 +278,14 @@ export default function AdminComboOffersPage() {
                     </button>
                   </div>
                 </div>
+                {lookOpen === offer._id && (
+                  <DealPageEditor
+                    id={offer._id}
+                    title={offer.title}
+                    value={offer}
+                    onSaved={(look: DealLook) => setOffers(offers.map((o) => (o._id === offer._id ? { ...o, ...look } : o)))}
+                  />
+                )}
               </div>
             )
           })

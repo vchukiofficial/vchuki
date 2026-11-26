@@ -29,6 +29,10 @@ export async function POST(request: NextRequest) {
     isActive: body.isActive ?? true,
     validFrom: body.validFrom || new Date(),
     validTo: body.validTo,
+    dealHeadline: body.dealHeadline || "",
+    dealSubtitle: body.dealSubtitle || "",
+    dealImage: body.dealImage || "",
+    dealProductSlugs: Array.isArray(body.dealProductSlugs) ? body.dealProductSlugs.map(String).slice(0, 20) : [],
   })
 
   return NextResponse.json(offer, { status: 201 })
