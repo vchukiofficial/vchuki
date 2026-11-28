@@ -175,7 +175,7 @@ export default function Navbar() {
 
           {/* Right - Actions */}
           <div className="flex items-center justify-end gap-4 md:w-1/3">
-            <span className="hidden md:inline-flex"><ThemeToggle /></span>
+            <ThemeToggle />
             <button className="hidden md:block" aria-label="Search" onClick={() => setSearchOpen(true)}>
               <Search className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
             </button>

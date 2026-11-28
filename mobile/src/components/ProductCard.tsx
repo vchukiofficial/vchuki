@@ -100,7 +100,7 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
           {save > 0 && (
             <>
               <T style={st.strike}>{rupee(product.comparePrice!)}</T>
-              <T style={st.save}>{rupee(save)} OFF</T>
+              <T numberOfLines={1} style={st.save}>{rupee(save)} OFF</T>
             </>
           )}
         </View>
@@ -142,9 +142,10 @@ const st = StyleSheet.create({
   },
   ratingText: { fontFamily: fonts.semibold, fontSize: 13, color: colors.brand, lineHeight: 16 },
   body: { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 12 },
-  name: { fontFamily: fonts.body, fontSize: 15.5, color: '#4A4E78', lineHeight: 20 },
-  priceRow: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 6, marginTop: 5 },
-  price: { fontFamily: fonts.bold, fontSize: 17, color: colors.ink, fontVariant: ['tabular-nums'] },
-  strike: { fontFamily: fonts.body, fontSize: 13, color: colors.faint, textDecorationLine: 'line-through' },
-  save: { fontFamily: fonts.semibold, fontSize: 13.5, color: colors.save },
+  name: { fontFamily: fonts.body, fontSize: 15, color: '#4A4E78', lineHeight: 20, letterSpacing: 0.2 },
+  // One line, always — every card in a row stays the same height, like Nobero's grid
+  priceRow: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'nowrap', columnGap: 5, marginTop: 5, overflow: 'hidden' },
+  price: { fontFamily: fonts.bold, fontSize: 16, color: colors.ink, fontVariant: ['tabular-nums'] },
+  strike: { fontFamily: fonts.body, fontSize: 12, color: colors.faint, textDecorationLine: 'line-through' },
+  save: { fontFamily: fonts.semibold, fontSize: 12.5, color: colors.save, flexShrink: 1 },
 });

@@ -1,29 +1,18 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Sun, Moon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useEffect } from "react"
 
+/**
+ * The site has one light theme (like Nobero and the VCHUKI app). The old dark mode turned on by itself on
+ * phones set to dark and made the new indigo/white design unreadable, so this now just clears any saved
+ * dark preference. Kept as a component so existing imports keep working.
+ */
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false)
-
   useEffect(() => {
-    const stored = localStorage.getItem("vchuki-theme")
-    const isDark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
-    setDark(isDark)
-    document.documentElement.classList.toggle("dark", isDark)
+    document.documentElement.classList.remove("dark")
+    try {
+      localStorage.removeItem("vchuki-theme")
+    } catch {}
   }, [])
-
-  function toggle() {
-    const next = !dark
-    setDark(next)
-    document.documentElement.classList.toggle("dark", next)
-    localStorage.setItem("vchuki-theme", next ? "dark" : "light")
-  }
-
-  return (
-    <Button variant="ghost" size="icon" onClick={toggle} className="text-muted-foreground hover:text-foreground">
-      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-    </Button>
-  )
+  return null
 }

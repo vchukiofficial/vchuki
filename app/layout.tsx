@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Barlow, Barlow_Condensed, Playfair_Display } from "next/font/google"
+import { Barlow_Condensed, Playfair_Display } from "next/font/google"
 import localFont from "next/font/local"
 import "./globals.css"
 import { Providers } from "@/components/Providers"
@@ -7,12 +7,18 @@ import { PageTracker } from "@/components/PageTracker"
 import Script from "next/script"
 import { BUSINESS } from "@/lib/constants"
 
-// Barlow: DIN-style grotesk (Nobero's UI feel). Barlow Condensed for banner headlines. Same pair as the app.
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// D-DIN Pro (Datto, SIL OFL — see app/fonts/d-din/OFL.txt): the DIN letterforms Nobero's UI uses.
+// Barlow Condensed for banner headlines. Same pair as the app. ₹ isn't in D-DIN, so it falls back per glyph.
+const ddin = localFont({
+  src: [
+    { path: "./fonts/d-din/D-DIN-PRO-400-Regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/d-din/D-DIN-PRO-500-Medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/d-din/D-DIN-PRO-600-SemiBold.otf", weight: "600", style: "normal" },
+    { path: "./fonts/d-din/D-DIN-PRO-700-Bold.otf", weight: "700", style: "normal" },
+  ],
   variable: "--font-sans",
   display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
 })
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -155,7 +161,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(brandSchema) }}
         />
       </head>
-      <body className={`${barlow.variable} ${barlowCondensed.variable} ${playfair.variable} ${geistMono.variable} font-sans`}>
+      <body className={`${ddin.variable} ${barlowCondensed.variable} ${playfair.variable} ${geistMono.variable} font-sans`}>
         <Providers>
           <PageTracker />
           {children}

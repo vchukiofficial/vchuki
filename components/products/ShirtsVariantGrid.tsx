@@ -245,15 +245,14 @@ export function ShirtsVariantGrid({ products }: { products: VariantProduct[] }) 
             {/* Product info */}
             <div className="px-2.5 pb-3 pt-2.5">
               <Link href={productHref}>
-                <h2 className="line-clamp-1 text-[15.5px] font-normal text-[#4A4E78]">
+                <h2 className="line-clamp-1 text-[15px] font-normal text-[#4A4E78] md:text-base">
                   {product.name}
-                  {isVariant && product.variantColor?.name ? <span className="text-[#A2A3B3]"> · {product.variantColor.name}</span> : null}
                 </h2>
-                <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-                  <p className="text-[17px] font-bold text-[#16161D]">₹{displayPrice?.toLocaleString("en-IN")}</p>
-                  {off > 0 && <p className="text-[13px] text-[#A2A3B3] line-through">₹{product.comparePrice!.toLocaleString("en-IN")}</p>}
+                <div className="mt-1 flex items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
+                  <p className="text-[16px] font-bold text-[#16161D] md:text-[17px]">₹{displayPrice?.toLocaleString("en-IN")}</p>
+                  {off > 0 && <p className="text-[12px] text-[#A2A3B3] line-through md:text-[13px]">₹{product.comparePrice!.toLocaleString("en-IN")}</p>}
                   {off > 0 && (
-                    <span className="text-[13.5px] font-semibold text-[#1E8A43]">₹{(product.comparePrice! - (displayPrice || 0)).toLocaleString("en-IN")} OFF</span>
+                    <span className="truncate text-[12.5px] font-semibold text-[#1E8A43] md:text-[13.5px]">₹{(product.comparePrice! - (displayPrice || 0)).toLocaleString("en-IN")} OFF</span>
                   )}
                 </div>
               </Link>

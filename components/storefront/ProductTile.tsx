@@ -53,13 +53,14 @@ export function ProductTile({ product, priority }: { product: SfProduct; priorit
         )}
       </div>
       <div className="px-2.5 pb-3 pt-2.5">
-        <h3 className="truncate text-[15.5px] text-[#4A4E78]">{product.name}</h3>
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-          <span className="text-[17px] font-bold text-[#16161D]">{rupee(product.basePrice)}</span>
+        <h3 className="truncate text-[15px] text-[#4A4E78] md:text-base">{product.name}</h3>
+        {/* One line, always — so every card in a row is the same height, like Nobero's grid */}
+        <div className="mt-1 flex items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
+          <span className="text-[16px] font-bold text-[#16161D] md:text-[17px]">{rupee(product.basePrice)}</span>
           {save > 0 && (
             <>
-              <span className="text-[13px] text-[#A2A3B3] line-through">{rupee(product.comparePrice!)}</span>
-              <span className="text-[13.5px] font-semibold text-[#1E8A43]">{rupee(save)} OFF</span>
+              <span className="text-[12px] text-[#A2A3B3] line-through md:text-[13px]">{rupee(product.comparePrice!)}</span>
+              <span className="truncate text-[12.5px] font-semibold text-[#1E8A43] md:text-[13.5px]">{rupee(save)} OFF</span>
             </>
           )}
         </div>

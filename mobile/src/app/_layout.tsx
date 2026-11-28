@@ -1,9 +1,3 @@
-import {
-  Barlow_400Regular,
-  Barlow_500Medium,
-  Barlow_600SemiBold,
-  Barlow_700Bold,
-} from '@expo-google-fonts/barlow';
 import { BarlowCondensed_600SemiBold, BarlowCondensed_700Bold, BarlowCondensed_800ExtraBold } from '@expo-google-fonts/barlow-condensed';
 import {
   PlayfairDisplay_400Regular_Italic,
@@ -39,10 +33,11 @@ const RELOCK_AFTER_MS = 60_000;
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    Barlow_400Regular,
-    Barlow_500Medium,
-    Barlow_600SemiBold,
-    Barlow_700Bold,
+    // D-DIN Pro (Datto, SIL OFL — assets/fonts/D-DIN-OFL.txt): the DIN letterforms Nobero's UI uses
+    'DDIN-400': require('../../assets/fonts/D-DIN-PRO-400-Regular.otf'),
+    'DDIN-500': require('../../assets/fonts/D-DIN-PRO-500-Medium.otf'),
+    'DDIN-600': require('../../assets/fonts/D-DIN-PRO-600-SemiBold.otf'),
+    'DDIN-700': require('../../assets/fonts/D-DIN-PRO-700-Bold.otf'),
     BarlowCondensed_600SemiBold,
     BarlowCondensed_700Bold,
     BarlowCondensed_800ExtraBold,

@@ -3,7 +3,7 @@
  * Crisp white ground, deep indigo `brand` (logo, announcement bar, active states),
  * sun-gold `accent` for badges, stars and CTAs, and a night-indigo palette for the Deals screen.
  * Indigo is a nod to Jodhpur's blue city; gold is the Thar sun.
- * Barlow (DIN-style) does the retail work; Barlow Condensed for banner headlines; Playfair only for the Deals headline.
+ * D-DIN Pro does the retail work (Nobero's DIN look); Barlow Condensed for banner headlines; Playfair only for the Deals headline.
  */
 export const colors = {
   bg: '#FFFFFF',
@@ -44,19 +44,19 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  // Barlow: a DIN-style grotesk, the same family feel as Nobero's UI type. Barlow Condensed for banner
-  // headlines ("SHACKETS & JACKETS" style). The serif is kept only for the Deals headline.
-  display: 'Barlow_600SemiBold',
-  displayItalic: 'Barlow_500Medium',
-  displayBold: 'Barlow_700Bold',
+  // D-DIN Pro: the DIN letterforms of Nobero's UI. Barlow Condensed for banner headlines
+  // ("SHACKETS & JACKETS" style). The serif is kept only for the Deals headline. ₹ falls back to the system font.
+  display: 'DDIN-600',
+  displayItalic: 'DDIN-500',
+  displayBold: 'DDIN-700',
   condensed: 'BarlowCondensed_700Bold',
   condensedHeavy: 'BarlowCondensed_800ExtraBold',
   condensedSemi: 'BarlowCondensed_600SemiBold',
   serifBold: 'PlayfairDisplay_600SemiBold',
-  body: 'Barlow_400Regular',
-  medium: 'Barlow_500Medium',
-  semibold: 'Barlow_600SemiBold',
-  bold: 'Barlow_700Bold',
+  body: 'DDIN-400',
+  medium: 'DDIN-500',
+  semibold: 'DDIN-600',
+  bold: 'DDIN-700',
 } as const;
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 28, xxxl: 40 } as const;

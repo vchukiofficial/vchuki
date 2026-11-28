@@ -101,7 +101,9 @@
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground antialiased; }
+  body { @apply bg-background text-foreground antialiased; letter-spacing: 0.015em; }
+  /* One light theme, like Nobero and the VCHUKI app */
+  :root { color-scheme: light; }
   html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
   body { overflow-x: hidden; }
   ::selection { background: hsl(234 46% 27% / 0.14); }

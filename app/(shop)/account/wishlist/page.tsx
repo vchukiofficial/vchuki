@@ -2,8 +2,8 @@
 
 import { useWishlistStore } from "@/store/wishlistStore"
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
+import { ProductTile } from "@/components/storefront/ProductTile"
 import { Heart, ShoppingCart, Trash2 } from "lucide-react"
 import { useCartStore } from "@/store/cartStore"
 
@@ -76,51 +76,34 @@ export default function WishlistPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
           {products.map((product) => (
-            <div key={product._id} className="group border border-border hover:border-[#262C66]/20 transition-colors">
-              <Link href={`/product/${product.slug}`} className="block">
-                <div className="relative aspect-[3/4] bg-card overflow-hidden">
-                  {product.images?.[0] && (
-                    <Image
-                      src={product.images[0]}
-                      alt={product.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                    />
-                  )}
-                </div>
-              </Link>
-              <div className="p-3 space-y-2">
-                <Link href={`/product/${product.slug}`}>
-                  <h3 className="text-xs font-medium text-foreground line-clamp-1">{product.name}</h3>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-sm font-semibold text-foreground">₹{product.basePrice.toLocaleString()}</span>
-                    {product.comparePrice && product.comparePrice > product.basePrice && (
-                      <>
-                        <span className="text-xs text-muted-foreground line-through">₹{product.comparePrice.toLocaleString()}</span>
-                        <span className="text-[9px] px-1 py-0.5 bg-emerald-500/10 text-emerald-600 font-semibold">
-                          {Math.round(((product.comparePrice - product.basePrice) / product.comparePrice) * 100)}% OFF
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </Link>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => handleAddToCart(product)}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 transition-opacity"
-                  >
-                    <ShoppingCart className="h-3 w-3" /> Add to Bag
-                  </button>
-                  <button
-                    onClick={() => handleRemove(product._id)}
-                    className="h-8 w-8 border border-border flex items-center justify-center text-muted-foreground hover:text-red-500 hover:border-red-500/30 transition-colors"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </button>
-                </div>
+            <div key={product._id} className="flex flex-col">
+              <ProductTile
+                product={{
+                  _id: product._id,
+                  name: product.name,
+                  slug: product.slug,
+                  basePrice: product.basePrice,
+                  comparePrice: product.comparePrice || undefined,
+                  images: product.images || [],
+                  category: (product as any).category || "",
+                }}
+              />
+              <div className="flex border-x border-b border-[#E5E5EB] bg-white">
+                <button
+                  onClick={() => handleAddToCart(product)}
+                  className="flex flex-1 items-center justify-center gap-1.5 bg-[#262C66] py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-white hover:opacity-90"
+                >
+                  <ShoppingCart className="h-3.5 w-3.5" /> Add to bag
+                </button>
+                <button
+                  onClick={() => handleRemove(product._id)}
+                  aria-label="Remove from saved"
+                  className="flex w-11 items-center justify-center text-[#6B6C80] hover:text-red-500"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
               </div>
             </div>
           ))}
