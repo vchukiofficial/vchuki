@@ -170,6 +170,6 @@ const s = StyleSheet.create({
   marqueeText: { color: colors.white, fontFamily: fonts.medium, fontSize: 13, letterSpacing: 0.3, lineHeight: 18 },
   sHead: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: GUTTER + 4, marginBottom: 16 },
   eyebrow: { fontFamily: fonts.medium, fontSize: 11.5, letterSpacing: 3.5, color: colors.muted, marginBottom: 6 },
-  sTitle: { fontFamily: fonts.medium, fontSize: 19, letterSpacing: 1.4, color: colors.ink, textTransform: 'uppercase' },
-  action: { fontFamily: fonts.medium, fontSize: 14, color: colors.ink, textDecorationLine: 'underline' },
+  sTitle: { fontFamily: fonts.body, fontSize: 21, letterSpacing: 1, color: colors.ink, textTransform: 'uppercase' },
+  action: { fontFamily: fonts.body, fontSize: 15, color: colors.ink, textDecorationLine: 'underline' },
 });

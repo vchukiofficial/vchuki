@@ -324,7 +324,7 @@ const st = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 10,
   },
-  searchInput: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 15, color: colors.ink, height: 48 },
+  searchInput: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: colors.ink, height: 48 },
   toolbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: GUTTER, paddingBottom: 12 },
   sortMenu: {
     position: 'absolute',

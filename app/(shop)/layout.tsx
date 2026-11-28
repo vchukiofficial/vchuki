@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer"
 import CartDrawer from "@/components/layout/CartDrawer"
 import MobileNav from "@/components/layout/MobileNav"
 import { ShopLayoutWrapper } from "@/components/layout/ShopLayoutWrapper"
+import { BackToTop } from "@/components/storefront/BackToTop"
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,6 +14,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
       mobileNav={<MobileNav />}
     >
       {children}
+      <BackToTop />
     </ShopLayoutWrapper>
   )
 }

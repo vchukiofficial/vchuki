@@ -89,7 +89,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               </div>
               <div className="absolute bottom-9 left-5 max-w-[72%] text-white md:bottom-auto md:left-16 md:top-1/2 md:max-w-xl md:-translate-y-1/2">
                 {s.kicker && <p className="text-xs font-semibold tracking-[0.22em] md:text-sm">{s.kicker}</p>}
-                <h2 className="mt-2 whitespace-pre-line text-[42px] font-bold leading-[1.04] tracking-tight md:text-7xl">{s.title}</h2>
+                <h2 className="mt-2 whitespace-pre-line font-condensed text-[54px] font-extrabold uppercase leading-[0.98] md:text-8xl">{s.title}</h2>
                 <div className="mt-4 h-0.5 w-12 bg-[#E2BC4F]" />
                 {s.subtitle && <p className="mt-3 text-[13.5px] text-white/90 md:text-base">{s.subtitle}</p>}
                 <span className="mt-5 inline-block rounded-full bg-[#E2BC4F] px-5 py-2.5 text-[13px] font-bold tracking-wider text-[#1A1608] md:px-7 md:py-3 md:text-sm">{s.cta}</span>

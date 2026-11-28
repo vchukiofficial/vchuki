@@ -3,8 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import * as WebBrowser from 'expo-web-browser';
-import { ChevronDown, Hand, RotateCcw, Shirt, Star, Truck, Wallet, Wind } from 'lucide-react-native';
-import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp, Hand, RotateCcw, Shirt, Star, Truck, Wallet, Wind } from 'lucide-react-native';
+import { type ComponentRef, Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Dimensions, FlatList, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { AppHeader, DiamondDots, Marquee, SectionHead } from '@/components/brand';
 import { ProductCard } from '@/components/ProductCard';
@@ -49,6 +49,8 @@ export default function Home() {
   const setConfig = useConfig((s) => s.set);
   const cfg = useConfig((s) => s.config);
   useDoubleBackToExit();
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
     if (data?.config) setConfig(data.config);
@@ -126,6 +128,12 @@ export default function Home() {
         </View>
       ) : (
         <ScrollView
+          ref={scroller}
+          onScroll={(e) => {
+            const show = e.nativeEvent.contentOffset.y > 900;
+            if (show !== showTop) setShowTop(show);
+          }}
+          scrollEventThrottle={32}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: TAB_SPACE }}
           stickyHeaderIndices={[0]}
@@ -139,8 +147,26 @@ export default function Home() {
             ))}
         </ScrollView>
       )}
+      <BackToTop visible={showTop} onPress={() => scroller.current?.scrollTo({ y: 0, animated: true })} />
       <WelcomeVip />
     </View>
+  );
+}
+
+/** Nobero's floating "back to top" square: fades and lifts in once you've scrolled a few screens. */
+function BackToTop({ visible, onPress }: { visible: boolean; onPress: () => void }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.spring(a, { toValue: visible ? 1 : 0, useNativeDriver: true, friction: 8, tension: 90 }).start();
+  }, [visible, a]);
+  return (
+    <Animated.View
+      pointerEvents={visible ? 'auto' : 'none'}
+      style={[st.toTop, { opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }, { scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.85, 1] }) }] }]}>
+      <Tap onPress={onPress} accessibilityLabel="Back to top" style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <ChevronUp size={24} color={colors.brand} strokeWidth={2} />
+      </Tap>
+    </Animated.View>
   );
 }
 
@@ -561,7 +587,7 @@ function EditorialBanner({ image, threshold, editorial }: { image?: string; thre
         <LinearGradient colors={['rgba(233,223,210,0)', 'rgba(233,223,210,1)']} start={{ x: 0.38, y: 0.5 }} end={{ x: 0.62, y: 0.5 }} style={StyleSheet.absoluteFill} />
         <View style={{ position: 'absolute', right: GUTTER + 6, top: W * 0.2, width: W * 0.4 }}>
           <T style={{ fontFamily: fonts.medium, fontSize: 13, letterSpacing: 3.4, color: '#3B2C20' }}>{e?.kicker || 'SHOP THE'}</T>
-          <T style={{ fontFamily: fonts.bold, fontSize: 46, lineHeight: 48, color: '#3B2C20', letterSpacing: -0.5, marginTop: 6 }}>{e?.title || 'LINEN\nEDIT'}</T>
+          <T style={{ fontFamily: fonts.condensedHeavy, fontSize: 58, lineHeight: 56, color: '#3B2C20', letterSpacing: 0, marginTop: 6 }}>{e?.title || 'LINEN\nEDIT'}</T>
           <View style={{ height: 1, backgroundColor: '#3B2C20', width: '85%', marginTop: 14 }} />
           <T style={{ fontFamily: fonts.body, fontSize: 14.5, lineHeight: 22, color: '#4A3A2E', marginTop: 12 }}>{e?.body || 'Cut for Indian summers.\nWorn all day.'}</T>
           <T style={{ fontFamily: fonts.medium, fontSize: 16, color: '#3B2C20', textDecorationLine: 'underline', marginTop: 16 }}>{e?.ctaLabel || 'Explore Now'}</T>
@@ -660,6 +686,7 @@ function TabbedGrid({ products, loading }: { products: Product[]; loading: boole
 }
 
 const st = StyleSheet.create({
+  toTop: { position: 'absolute', right: 14, bottom: TAB_SPACE + 4, width: 48, height: 48, borderRadius: 6, backgroundColor: colors.white, shadowColor: '#0B0F2E', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
   railItem: { alignItems: 'center', width: 82 },
   railImg: { width: 82, height: 92, borderRadius: 8, overflow: 'hidden', backgroundColor: colors.sand },
   railLabel: { marginTop: 8, fontFamily: fonts.body, fontSize: 14.5, color: colors.ink },
@@ -680,8 +707,8 @@ const st = StyleSheet.create({
   stampSmall: { color: colors.gold, fontFamily: fonts.semibold, fontSize: 8.5, letterSpacing: 1.8, lineHeight: 11 },
   stampBig: { color: colors.white, fontFamily: fonts.bold, fontSize: 17, letterSpacing: 1, lineHeight: 20 },
   heroCopy: { position: 'absolute', left: GUTTER + 8, bottom: 36, width: W * 0.68 },
-  heroKicker: { color: colors.white, fontFamily: fonts.semibold, fontSize: 12, letterSpacing: 2.2 },
-  heroTitle: { color: colors.white, fontFamily: fonts.bold, fontSize: 42, lineHeight: 44, letterSpacing: -0.5, marginTop: 8 },
+  heroKicker: { color: colors.white, fontFamily: fonts.semibold, fontSize: 13, letterSpacing: 2.4 },
+  heroTitle: { color: colors.white, fontFamily: fonts.condensedHeavy, fontSize: 52, lineHeight: 52, letterSpacing: 0.2, marginTop: 6 },
   heroRule: { height: 2, width: 48, backgroundColor: colors.gold, marginTop: 14 },
   heroSub: { color: 'rgba(255,255,255,0.88)', fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 19, marginTop: 10 },
   heroCta: { alignSelf: 'flex-start', marginTop: 18, backgroundColor: colors.gold, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 999 },

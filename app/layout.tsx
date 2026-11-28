@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Playfair_Display } from "next/font/google"
+import { Barlow, Barlow_Condensed, Playfair_Display } from "next/font/google"
 import localFont from "next/font/local"
 import "./globals.css"
 import { Providers } from "@/components/Providers"
@@ -7,9 +7,17 @@ import { PageTracker } from "@/components/PageTracker"
 import Script from "next/script"
 import { BUSINESS } from "@/lib/constants"
 
-const inter = Inter({
+// Barlow: DIN-style grotesk (Nobero's UI feel). Barlow Condensed for banner headlines. Same pair as the app.
+const barlow = Barlow({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+})
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-condensed",
   display: "swap",
 })
 const playfair = Playfair_Display({
@@ -147,7 +155,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(brandSchema) }}
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} ${geistMono.variable} font-sans`}>
+      <body className={`${barlow.variable} ${barlowCondensed.variable} ${playfair.variable} ${geistMono.variable} font-sans`}>
         <Providers>
           <PageTracker />
           {children}

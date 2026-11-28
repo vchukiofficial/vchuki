@@ -3,7 +3,7 @@
  * Crisp white ground, deep indigo `brand` (logo, announcement bar, active states),
  * sun-gold `accent` for badges, stars and CTAs, and a night-indigo palette for the Deals screen.
  * Indigo is a nod to Jodhpur's blue city; gold is the Thar sun.
- * Inter does the retail work (uppercase, tracked section heads); Playfair stays for editorial moments.
+ * Barlow (DIN-style) does the retail work; Barlow Condensed for banner headlines; Playfair only for the Deals headline.
  */
 export const colors = {
   bg: '#FFFFFF',
@@ -44,15 +44,19 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  // Retail sans everywhere (Nobero-style). The serif is kept only for the Deals headline.
-  display: 'Inter_600SemiBold',
-  displayItalic: 'Inter_500Medium',
-  displayBold: 'Inter_700Bold',
+  // Barlow: a DIN-style grotesk, the same family feel as Nobero's UI type. Barlow Condensed for banner
+  // headlines ("SHACKETS & JACKETS" style). The serif is kept only for the Deals headline.
+  display: 'Barlow_600SemiBold',
+  displayItalic: 'Barlow_500Medium',
+  displayBold: 'Barlow_700Bold',
+  condensed: 'BarlowCondensed_700Bold',
+  condensedHeavy: 'BarlowCondensed_800ExtraBold',
+  condensedSemi: 'BarlowCondensed_600SemiBold',
   serifBold: 'PlayfairDisplay_600SemiBold',
-  body: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  semibold: 'Inter_600SemiBold',
-  bold: 'Inter_700Bold',
+  body: 'Barlow_400Regular',
+  medium: 'Barlow_500Medium',
+  semibold: 'Barlow_600SemiBold',
+  bold: 'Barlow_700Bold',
 } as const;
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 28, xxxl: 40 } as const;

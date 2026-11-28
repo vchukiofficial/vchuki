@@ -12,7 +12,7 @@ export function SectionHead({ title, href, action = "View all", eyebrow, center 
     <div className={`container mb-5 flex items-end gap-4 ${center ? "flex-col items-center text-center" : ""}`}>
       <div className={center ? "" : "flex-1"}>
         {eyebrow && <p className="mb-1.5 text-[11.5px] font-medium tracking-[0.3em] text-[#6B6C80]">{eyebrow}</p>}
-        <h2 className={`text-[19px] font-medium uppercase tracking-[0.08em] text-[#16161D] md:text-2xl ${center ? "normal-case tracking-[0.02em] md:text-3xl" : ""}`}>{title}</h2>
+        <h2 className={`text-[21px] font-normal uppercase tracking-[0.05em] text-[#16161D] md:text-[26px] ${center ? "normal-case tracking-[0.02em] md:text-3xl" : ""}`}>{title}</h2>
       </div>
       {href && (
         <Link href={href} className="text-sm font-medium text-[#16161D] underline underline-offset-4 hover:text-[#262C66]">
@@ -42,7 +42,7 @@ export function CategoryRail({ tiles, dealHref }: { tiles: SfTile[]; dealHref?: 
           <span className="relative h-[92px] w-[82px] overflow-hidden rounded-lg bg-[#F2F2F5] md:h-[104px] md:w-24">
             {t.image && <Image src={t.image} alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
           </span>
-          <span className="mt-2 max-w-full truncate text-[14.5px] text-[#16161D]">{t.label}</span>
+          <span className="mt-2 line-clamp-2 max-w-full text-center text-[14px] leading-tight text-[#16161D]">{t.label}</span>
         </Link>
       ))}
     </nav>
@@ -174,7 +174,7 @@ export function Editorial({ image, kicker, title, body, cta, href, threshold }: 
         <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(233,223,210,0)_38%,rgba(233,223,210,1)_62%)] md:bg-[linear-gradient(90deg,rgba(233,223,210,0)_45%,rgba(233,223,210,1)_62%)]" />
         <span className="absolute right-5 top-[20%] w-[40%] text-[#3B2C20] md:right-[10%] md:top-1/2 md:w-[28%] md:-translate-y-1/2">
           <span className="block text-[13px] font-medium tracking-[0.26em]">{kicker}</span>
-          <span className="mt-1.5 block whitespace-pre-line text-[46px] font-bold leading-[1.02] tracking-tight md:text-7xl">{title}</span>
+          <span className="mt-1.5 block whitespace-pre-line font-condensed text-[58px] font-extrabold uppercase leading-[0.95] md:text-8xl">{title}</span>
           <span className="mt-3.5 block h-px w-[85%] bg-[#3B2C20]" />
           <span className="mt-3 block whitespace-pre-line text-[14.5px] leading-relaxed text-[#4A3A2E] md:text-lg">{body}</span>
           <span className="mt-4 block text-base font-medium underline underline-offset-4">{cta}</span>
