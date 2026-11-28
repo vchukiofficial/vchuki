@@ -83,8 +83,7 @@ export default function StorefrontAdmin() {
     <div className="pb-28">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#B08A2E]">Marketing</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Storefront</h1>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Storefront</h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             What shoppers see on the app&apos;s home and deal screens — banners, section order, category pictures and the announcement bar.
           </p>
@@ -142,9 +141,9 @@ export default function StorefrontAdmin() {
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
+      <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
       <div className="mt-1.5">{children}</div>
-      {hint && <span className="mt-1 block text-[11px] text-muted-foreground">{hint}</span>}
+      {hint && <span className="mt-1 block text-[12.5px] text-muted-foreground">{hint}</span>}
     </label>
   )
 }
@@ -175,11 +174,11 @@ function ImagePicker({ value, onChange, aspect = "aspect-[4/5]" }: { value: stri
         {value ? (
           <Image src={value} alt="" fill sizes="320px" className="object-cover" />
         ) : (
-          <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs text-muted-foreground">
+          <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[13px] text-muted-foreground">
             <ImagePlus className="h-5 w-5" /> Upload image
           </span>
         )}
-        {value && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1.5 text-center text-[11px] text-white opacity-0 transition group-hover:opacity-100">Replace</span>}
+        {value && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1.5 text-center text-[12.5px] text-white opacity-0 transition group-hover:opacity-100">Replace</span>}
         {busy && (
           <span className="absolute inset-0 flex items-center justify-center bg-white/70">
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -187,9 +186,9 @@ function ImagePicker({ value, onChange, aspect = "aspect-[4/5]" }: { value: stri
         )}
         <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
       </label>
-      {err && <p className="mt-1 text-[11px] text-red-600">{err}</p>}
+      {err && <p className="mt-1 text-[12.5px] text-red-600">{err}</p>}
       {value && (
-        <button onClick={() => onChange("")} className="mt-1 text-[11px] text-muted-foreground underline">
+        <button onClick={() => onChange("")} className="mt-1 text-[12.5px] text-muted-foreground underline">
           Remove image
         </button>
       )}
@@ -266,11 +265,11 @@ function BannerPreview({ b }: { b: HeroBanner }) {
       {b.image && <Image src={b.image} alt="" fill sizes="320px" className="object-cover" />}
       <div className="absolute inset-0 bg-gradient-to-r from-[#080A1E]/75 via-[#080A1E]/25 to-transparent" />
       <div className="absolute bottom-4 left-4 right-10 text-white">
-        {b.kicker && <div className="text-[9px] font-semibold tracking-[0.2em]">{b.kicker}</div>}
+        {b.kicker && <div className="text-[11px] font-semibold tracking-[0.2em]">{b.kicker}</div>}
         <div className="mt-1 whitespace-pre-line text-[22px] font-bold leading-[1.05]">{b.title || "Your headline"}</div>
         <div className="mt-2 h-0.5 w-8 bg-[#E2BC4F]" />
-        {b.subtitle && <div className="mt-2 text-[10px] text-white/85">{b.subtitle}</div>}
-        <span className="mt-3 inline-block rounded-full bg-[#E2BC4F] px-3 py-1 text-[9px] font-bold tracking-wider text-[#1A1608]">{b.ctaLabel || "SHOP NOW"}</span>
+        {b.subtitle && <div className="mt-2 text-[12px] text-white/85">{b.subtitle}</div>}
+        <span className="mt-3 inline-block rounded-full bg-[#E2BC4F] px-3 py-1 text-[11px] font-bold tracking-wider text-[#1A1608]">{b.ctaLabel || "SHOP NOW"}</span>
       </div>
     </div>
   )
@@ -295,12 +294,12 @@ function Banners({ items, onChange }: { items: HeroBanner[]; onChange: (v: HeroB
             <div className="space-y-2">
               <BannerPreview b={b} />
               <ImagePicker value={b.image} onChange={(image) => set(i, { image })} aspect="aspect-[3/1]" />
-              <p className="text-[11px] text-muted-foreground">Portrait or square photo, at least 1080px wide. Keep the left side calm — text sits there.</p>
+              <p className="text-[12.5px] text-muted-foreground">Portrait or square photo, at least 1080px wide. Keep the left side calm — text sits there.</p>
             </div>
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold">Banner {i + 1}</span>
-                <span className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${st.cls}`}>{st.label}</span>
+                <span className={`rounded px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wider ${st.cls}`}>{st.label}</span>
                 <div className="ml-auto flex items-center gap-1.5">
                   <Toggle on={b.active} onChange={(active) => set(i, { active })} label="Show this banner" />
                   <IconBtn title="Move up" onClick={() => onChange(move(items, i, -1))} disabled={i === 0}><ArrowUp className="h-4 w-4" /></IconBtn>
@@ -323,7 +322,7 @@ function Banners({ items, onChange }: { items: HeroBanner[]; onChange: (v: HeroB
                 <Field label="Ends (optional)"><input type="datetime-local" className={input} value={toLocal(b.endsAt)} onChange={(e) => set(i, { endsAt: fromLocal(e.target.value) })} /></Field>
               </div>
               {(b.startsAt || b.endsAt) && (
-                <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><CalendarClock className="h-3.5 w-3.5" /> Shown only inside this window (your local time).</p>
+                <p className="flex items-center gap-1.5 text-[12.5px] text-muted-foreground"><CalendarClock className="h-3.5 w-3.5" /> Shown only inside this window (your local time).</p>
               )}
             </div>
           </div>
@@ -344,15 +343,15 @@ function Sections({ items, onChange }: { items: Storefront["sections"]; onChange
         const meta = SECTION_LABELS[s.key as SectionKey]
         return (
           <div key={s.key} className={`flex flex-wrap items-center gap-3 border-b px-4 py-3 last:border-0 ${s.visible ? "" : "bg-zinc-50"}`}>
-            <span className="w-6 text-center text-xs font-semibold text-muted-foreground">{i + 1}</span>
+            <span className="w-6 text-center text-[13px] font-semibold text-muted-foreground">{i + 1}</span>
             <div className="min-w-[180px] flex-1">
               <div className={`text-sm font-medium ${s.visible ? "" : "text-muted-foreground line-through"}`}>{meta.label}</div>
-              <div className="text-[11px] text-muted-foreground">{meta.hint}</div>
+              <div className="text-[12.5px] text-muted-foreground">{meta.hint}</div>
             </div>
             {meta.defaultTitle && (
               <input className={`${input.replace("w-full", "")} h-9 w-full shrink-0 sm:w-56`} value={s.title} placeholder={meta.defaultTitle} maxLength={60} onChange={(e) => set(i, { title: e.target.value })} aria-label={`${meta.label} title`} />
             )}
-            <button onClick={() => set(i, { visible: !s.visible })} className="flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-xs hover:bg-muted">
+            <button onClick={() => set(i, { visible: !s.visible })} className="flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-[13px] hover:bg-muted">
               {s.visible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />} {s.visible ? "Shown" : "Hidden"}
             </button>
             <IconBtn title="Move up" onClick={() => onChange(move(items, i, -1))} disabled={i === 0}><ArrowUp className="h-4 w-4" /></IconBtn>
@@ -393,7 +392,7 @@ function Tiles({ items, onChange }: { items: Storefront["categoryTiles"]; onChan
           <div key={t.slug} className="rounded-lg border bg-white p-3">
             <ImagePicker value={t.image} onChange={(image) => set(i, { image })} aspect="aspect-square" />
             <input className={`${input} mt-2 h-9`} value={t.label} maxLength={40} onChange={(e) => set(i, { label: e.target.value })} aria-label="Tile label" />
-            <div className="mt-1 truncate text-[11px] text-muted-foreground">{CATEGORIES.find((c) => c.slug === t.slug)?.name || t.slug}</div>
+            <div className="mt-1 truncate text-[12.5px] text-muted-foreground">{CATEGORIES.find((c) => c.slug === t.slug)?.name || t.slug}</div>
             <div className="mt-2 flex gap-1.5">
               <IconBtn title="Move left" onClick={() => onChange(move(items, i, -1))} disabled={i === 0}><ArrowUp className="h-4 w-4 -rotate-90" /></IconBtn>
               <IconBtn title="Move right" onClick={() => onChange(move(items, i, 1))} disabled={i === items.length - 1}><ArrowDown className="h-4 w-4 -rotate-90" /></IconBtn>
@@ -417,10 +416,10 @@ function Editorial({ value, onChange }: { value: Storefront["editorial"]; onChan
           {value.image && <Image src={value.image} alt="" fill sizes="260px" className="object-cover" style={{ right: "38%" }} />}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#E9DFD2]/60 to-[#E9DFD2]" />
           <div className="absolute right-3 top-1/4 w-[42%] text-[#3B2C20]">
-            <div className="text-[8px] font-medium tracking-[0.25em]">{value.kicker}</div>
+            <div className="text-[10.5px] font-medium tracking-[0.25em]">{value.kicker}</div>
             <div className="mt-1 whitespace-pre-line text-[22px] font-bold leading-none">{value.title}</div>
-            <div className="mt-2 whitespace-pre-line text-[9px]">{value.body}</div>
-            <div className="mt-2 text-[10px] font-medium underline">{value.ctaLabel}</div>
+            <div className="mt-2 whitespace-pre-line text-[11px]">{value.body}</div>
+            <div className="mt-2 text-[12px] font-medium underline">{value.ctaLabel}</div>
           </div>
         </div>
         <div className="mt-2"><ImagePicker value={value.image} onChange={(image) => set({ image })} aspect="aspect-[3/1]" /></div>
@@ -457,7 +456,7 @@ function Ticker({ items, onChange }: { items: string[]; onChange: (v: string[]) 
             <Plus className="h-4 w-4" /> Add message
           </button>
         )}
-        <p className="text-[11px] text-muted-foreground">Only promises you keep — e.g. “Cash on delivery across India”. The app adds free-shipping and Jodhpur lines automatically.</p>
+        <p className="text-[12.5px] text-muted-foreground">Only promises you keep — e.g. “Cash on delivery across India”. The app adds free-shipping and Jodhpur lines automatically.</p>
       </div>
     </div>
   )

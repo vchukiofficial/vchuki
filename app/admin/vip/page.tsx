@@ -164,22 +164,22 @@ Don't wait - the best sizes sell out fast!`)
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground flex items-center gap-2">
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D] flex items-center gap-2">
             <Crown className="h-5 w-5 text-[#262C66]" /> VIP Waitlist
           </h1>
-          <p className="text-xs text-muted-foreground mt-0.5">{entries.length} signups · Manage early access members</p>
+          <p className="text-[13px] text-muted-foreground mt-0.5">{entries.length} signups · Manage early access members</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <button onClick={() => setLaunchAlertConfirm(true)} className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 text-white text-[10px] font-medium uppercase tracking-wider hover:bg-emerald-700 transition-colors">
+          <button onClick={() => setLaunchAlertConfirm(true)} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-emerald-600 text-white text-[13px] font-medium hover:bg-emerald-700 transition-colors">
             <Zap className="h-3 w-3" /> Send VIP Launch Alert
           </button>
-          <button onClick={openLaunchEmail} className="flex items-center gap-1.5 px-3 py-1.5 border border-emerald-600/40 text-emerald-600 text-[10px] font-medium uppercase tracking-wider hover:bg-emerald-600/10 transition-colors">
+          <button onClick={openLaunchEmail} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 border border-emerald-600/40 text-emerald-600 text-[13px] font-medium hover:bg-emerald-600/10 transition-colors">
             <Mail className="h-3 w-3" /> Custom Launch Email
           </button>
-          <button onClick={openBulkEmail} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider">
+          <button onClick={openBulkEmail} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium">
             <Mail className="h-3 w-3" /> Email All
           </button>
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium text-foreground hover:bg-muted/50 transition-colors">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium text-foreground hover:bg-muted/50 transition-colors">
             <Download className="h-3 w-3" /> Export
           </button>
         </div>
@@ -188,15 +188,15 @@ Don't wait - the best sizes sell out fast!`)
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3">
         <div className="p-3 border border-border bg-card">
-          <div className="flex items-center gap-2"><Users className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</span></div>
+          <div className="flex items-center gap-2"><Users className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Total</span></div>
           <p className="text-xl font-light text-foreground mt-1">{entries.length}</p>
         </div>
         <div className="p-3 border border-border bg-card">
-          <div className="flex items-center gap-2"><Zap className="h-3.5 w-3.5 text-amber-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Early Access</span></div>
+          <div className="flex items-center gap-2"><Zap className="h-3.5 w-3.5 text-amber-500" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Early Access</span></div>
           <p className="text-xl font-light text-foreground mt-1">{earlyAccessCount}</p>
         </div>
         <div className="p-3 border border-border bg-card">
-          <div className="flex items-center gap-2"><Crown className="h-3.5 w-3.5 text-emerald-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Spots Left</span></div>
+          <div className="flex items-center gap-2"><Crown className="h-3.5 w-3.5 text-emerald-500" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Spots Left</span></div>
           <p className="text-xl font-light text-foreground mt-1">{Math.max(0, 100 - entries.length)}</p>
         </div>
       </div>
@@ -208,12 +208,12 @@ Don't wait - the best sizes sell out fast!`)
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] text-muted-foreground">#{entry.position}</span>
-                  {entry.earlyAccess && <span className="text-[9px] px-1.5 py-0.5 bg-amber-500/10 text-amber-600 font-medium">VIP</span>}
-                  <span className="text-[9px] px-1.5 py-0.5 bg-muted text-muted-foreground capitalize">{entry.source}</span>
+                  <span className="text-[12px] text-muted-foreground">#{entry.position}</span>
+                  {entry.earlyAccess && <span className="text-[11px] px-1.5 py-0.5 bg-amber-500/10 text-amber-600 font-medium">VIP</span>}
+                  <span className="text-[11px] px-1.5 py-0.5 bg-muted text-muted-foreground capitalize">{entry.source}</span>
                 </div>
-                <p className="text-xs font-medium text-foreground mt-1 truncate">{entry.email}</p>
-                <p className="text-[10px] text-muted-foreground mt-0.5">{entry.phone || "No phone"} · {new Date(entry.createdAt).toLocaleDateString("en-IN")}</p>
+                <p className="text-[13px] font-medium text-foreground mt-1 truncate">{entry.email}</p>
+                <p className="text-[12px] text-muted-foreground mt-0.5">{entry.phone || "No phone"} · {new Date(entry.createdAt).toLocaleDateString("en-IN")}</p>
               </div>
               <div className="flex items-center gap-1 flex-shrink-0">
                 <button onClick={() => openSingleEmail(entry.email)} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-[#262C66] hover:border-[#262C66]/30 transition-colors">
@@ -231,16 +231,16 @@ Don't wait - the best sizes sell out fast!`)
 
       {/* Table - desktop */}
       <div className="hidden md:block border border-border overflow-x-auto">
-        <table className="w-full text-xs min-w-[600px]">
+        <table className="w-full text-[13px] min-w-[600px]">
           <thead>
             <tr className="bg-muted/50">
-              <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-muted-foreground font-medium">#</th>
-              <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Email</th>
-              <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Phone</th>
-              <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Source</th>
-              <th className="p-2.5 text-center text-[10px] uppercase tracking-wider text-muted-foreground font-medium">VIP</th>
-              <th className="p-2.5 text-left text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Date</th>
-              <th className="p-2.5 text-right text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Actions</th>
+              <th className="p-2.5 text-left text-[12px] uppercase tracking-wider text-muted-foreground font-medium">#</th>
+              <th className="p-2.5 text-left text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Email</th>
+              <th className="p-2.5 text-left text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Phone</th>
+              <th className="p-2.5 text-left text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Source</th>
+              <th className="p-2.5 text-center text-[12px] uppercase tracking-wider text-muted-foreground font-medium">VIP</th>
+              <th className="p-2.5 text-left text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Date</th>
+              <th className="p-2.5 text-right text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -249,8 +249,8 @@ Don't wait - the best sizes sell out fast!`)
                 <td className="p-2.5 text-muted-foreground">{entry.position}</td>
                 <td className="p-2.5 font-medium text-foreground">{entry.email}</td>
                 <td className="p-2.5 text-muted-foreground">{entry.phone || "—"}</td>
-                <td className="p-2.5"><span className="text-[9px] px-1.5 py-0.5 bg-muted text-muted-foreground capitalize">{entry.source}</span></td>
-                <td className="p-2.5 text-center">{entry.earlyAccess ? <span className="text-[9px] px-1.5 py-0.5 bg-amber-500/10 text-amber-600 font-medium">VIP</span> : "—"}</td>
+                <td className="p-2.5"><span className="text-[11px] px-1.5 py-0.5 bg-muted text-muted-foreground capitalize">{entry.source}</span></td>
+                <td className="p-2.5 text-center">{entry.earlyAccess ? <span className="text-[11px] px-1.5 py-0.5 bg-amber-500/10 text-amber-600 font-medium">VIP</span> : "—"}</td>
                 <td className="p-2.5 text-muted-foreground">{new Date(entry.createdAt).toLocaleDateString("en-IN")}</td>
                 <td className="p-2.5 text-right">
                   <div className="flex items-center justify-end gap-1">
@@ -290,13 +290,13 @@ Don't wait - the best sizes sell out fast!`)
             {/* Modal Body */}
             <div className="p-4 space-y-4">
               {emailModal.type === "launch" && (
-                <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300">
+                <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 text-[13px] text-emerald-700 dark:text-emerald-300">
                   This will send the pre-written launch day email to all {entries.length} VIP members with early access details (9 AM access, 12 PM public launch).
                 </div>
               )}
 
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Subject</label>
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Subject</label>
                 <input
                   type="text"
                   value={emailSubject}
@@ -306,7 +306,7 @@ Don't wait - the best sizes sell out fast!`)
               </div>
 
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Message</label>
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Message</label>
                 <textarea
                   value={emailMessage}
                   onChange={(e) => setEmailMessage(e.target.value)}
@@ -315,7 +315,7 @@ Don't wait - the best sizes sell out fast!`)
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+              <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer">
                 <input type="checkbox" checked={includeCarousel} onChange={(e) => setIncludeCarousel(e.target.checked)} className="accent-[#262C66]" />
                 Include a product carousel (4 random featured products, picked fresh at send time)
               </label>
@@ -326,14 +326,14 @@ Don't wait - the best sizes sell out fast!`)
               <button
                 onClick={() => setEmailModal(null)}
                 disabled={sending}
-                className="px-4 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                className="px-4 py-2 text-[13px] text-muted-foreground hover:text-foreground transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSendEmail}
                 disabled={sending || !emailSubject || !emailMessage}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium tracking-wider uppercase disabled:opacity-50 transition-opacity"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium tracking-wider uppercase disabled:opacity-50 transition-opacity"
               >
                 <Send className="h-3 w-3" />
                 {sending ? "Sending..." : emailModal.type === "single" ? "Send Email" : `Send to ${entries.length} Members`}
@@ -352,14 +352,14 @@ Don't wait - the best sizes sell out fast!`)
               <Zap className="h-5 w-5 text-emerald-500" />
             </div>
             <h3 className="text-sm font-medium text-foreground">Send VIP Launch Alert?</h3>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-[13px] text-muted-foreground mt-1">
               Emails every VIP member who hasn&apos;t received it yet with the VIPACCESS10 code (10% off) and a product carousel. Safe to click more than once — already-emailed members are skipped.
             </p>
             <div className="flex gap-2 mt-5 justify-center">
-              <button onClick={() => setLaunchAlertConfirm(false)} disabled={sendingLaunchAlert} className="px-4 py-2 text-xs border border-border text-muted-foreground hover:text-foreground transition-colors">
+              <button onClick={() => setLaunchAlertConfirm(false)} disabled={sendingLaunchAlert} className="px-4 py-2 text-[13px] border border-border text-muted-foreground hover:text-foreground transition-colors">
                 Cancel
               </button>
-              <button onClick={handleSendLaunchAlert} disabled={sendingLaunchAlert} className="px-4 py-2 text-xs bg-emerald-600 text-white hover:bg-emerald-700 transition-colors disabled:opacity-50">
+              <button onClick={handleSendLaunchAlert} disabled={sendingLaunchAlert} className="px-4 py-2 text-[13px] bg-emerald-600 text-white hover:bg-emerald-700 transition-colors disabled:opacity-50">
                 {sendingLaunchAlert ? "Sending..." : "Send Now"}
               </button>
             </div>
@@ -376,12 +376,12 @@ Don't wait - the best sizes sell out fast!`)
               <AlertTriangle className="h-5 w-5 text-red-500" />
             </div>
             <h3 className="text-sm font-medium text-foreground">Remove this entry?</h3>
-            <p className="text-xs text-muted-foreground mt-1">This will permanently delete this VIP signup.</p>
+            <p className="text-[13px] text-muted-foreground mt-1">This will permanently delete this VIP signup.</p>
             <div className="flex gap-2 mt-5 justify-center">
-              <button onClick={() => setDeleteConfirm(null)} className="px-4 py-2 text-xs border border-border text-muted-foreground hover:text-foreground transition-colors">
+              <button onClick={() => setDeleteConfirm(null)} className="px-4 py-2 text-[13px] border border-border text-muted-foreground hover:text-foreground transition-colors">
                 Cancel
               </button>
-              <button onClick={() => handleDelete(deleteConfirm)} className="px-4 py-2 text-xs bg-red-500 text-white hover:bg-red-600 transition-colors">
+              <button onClick={() => handleDelete(deleteConfirm)} className="px-4 py-2 text-[13px] bg-red-500 text-white hover:bg-red-600 transition-colors">
                 Delete
               </button>
             </div>
@@ -391,7 +391,7 @@ Don't wait - the best sizes sell out fast!`)
 
       {/* Toast */}
       {toast && (
-        <div className={`fixed bottom-6 right-6 z-50 px-4 py-3 border shadow-lg text-xs font-medium animate-in slide-in-from-bottom-2 ${
+        <div className={`fixed bottom-6 right-6 z-50 px-4 py-3 border shadow-lg text-[13px] font-medium animate-in slide-in-from-bottom-2 ${
           toast.type === "success" ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300" : "bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300"
         }`}>
           {toast.message}

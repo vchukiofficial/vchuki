@@ -98,14 +98,14 @@ export function ConfirmDialog({
 
               {/* Content */}
               <h3 className="text-sm font-semibold text-foreground tracking-tight">{title}</h3>
-              <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{description}</p>
+              <p className="text-[13px] text-muted-foreground mt-1.5 leading-relaxed">{description}</p>
 
               {/* Actions */}
               <div className="flex gap-2 mt-6">
                 <button
                   onClick={onClose}
                   disabled={loading}
-                  className="flex-1 h-9 border border-border text-xs font-medium text-foreground hover:bg-muted/50 transition-colors disabled:opacity-50"
+                  className="flex-1 h-9 border border-border text-[13px] font-medium text-foreground hover:bg-muted/50 transition-colors disabled:opacity-50"
                 >
                   {cancelText}
                 </button>
@@ -113,7 +113,7 @@ export function ConfirmDialog({
                   ref={confirmRef}
                   onClick={onConfirm}
                   disabled={loading}
-                  className={`flex-1 h-9 text-xs font-medium tracking-wide transition-colors disabled:opacity-50 ${btnConfig[variant]}`}
+                  className={`flex-1 h-9 text-[13px] font-medium tracking-wide transition-colors disabled:opacity-50 ${btnConfig[variant]}`}
                 >
                   {loading ? (
                     <span className="flex items-center justify-center gap-1.5">

@@ -138,19 +138,19 @@ export default function AdminDeliveryPage() {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Delivery Management</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">Track shipments, assign couriers, manage deliveries</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Delivery Management</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">Track shipments, assign couriers, manage deliveries</p>
         </div>
         <div className="flex items-center gap-2">
           {selected.size > 0 && (
-            <button onClick={() => setDeleteDialog({ open: true, type: "bulk" })} className="flex items-center gap-1.5 px-3 py-1.5 bg-red-500 text-white text-[10px] font-medium uppercase tracking-wider hover:bg-red-600 transition-colors">
+            <button onClick={() => setDeleteDialog({ open: true, type: "bulk" })} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-red-500 text-white text-[13px] font-medium hover:bg-red-600 transition-colors">
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
-          <button onClick={fetchOrders} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
+          <button onClick={fetchOrders} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <RefreshCw className="h-3 w-3" /> Refresh
           </button>
         </div>
@@ -158,35 +158,35 @@ export default function AdminDeliveryPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</p><p className="text-xl font-light text-foreground mt-1">{orders.length}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-amber-600">Pending</p><p className="text-xl font-light text-foreground mt-1">{pendingOrders.length}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-blue-600">In Transit</p><p className="text-xl font-light text-foreground mt-1">{shippedOrders.length}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-emerald-600">Delivered</p><p className="text-xl font-light text-foreground mt-1">{deliveredOrders.length}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">Avg Days</p><p className="text-xl font-light text-foreground mt-1">3.2</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-muted-foreground">Total</p><p className="text-xl font-light text-foreground mt-1">{orders.length}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-amber-600">Pending</p><p className="text-xl font-light text-foreground mt-1">{pendingOrders.length}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-blue-600">In Transit</p><p className="text-xl font-light text-foreground mt-1">{shippedOrders.length}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-emerald-600">Delivered</p><p className="text-xl font-light text-foreground mt-1">{deliveredOrders.length}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-muted-foreground">Avg Days</p><p className="text-xl font-light text-foreground mt-1">3.2</p></div>
       </div>
 
       {/* Pincode Serviceability */}
       <div className="p-4 border border-border bg-card">
-        <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-2">Pincode Serviceability Check</p>
+        <p className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium mb-2">Pincode Serviceability Check</p>
         <div className="flex gap-2">
-          <input type="text" value={pincodeCheck} onChange={(e) => setPincodeCheck(e.target.value)} placeholder="Enter 6-digit pincode" maxLength={6} className="px-3 py-2 border border-border bg-background text-xs w-40 focus:outline-none focus:border-[#262C66]/50 text-foreground" />
-          <button onClick={checkPincode} className="px-3 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider">Check</button>
+          <input type="text" value={pincodeCheck} onChange={(e) => setPincodeCheck(e.target.value)} placeholder="Enter 6-digit pincode" maxLength={6} className="px-3 py-2 border border-border bg-background text-[13px] w-40 focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+          <button onClick={checkPincode} className="rounded-md px-3 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium">Check</button>
         </div>
-        {pincodeResult && <p className={`text-xs mt-2 ${pincodeResult.startsWith("✓") ? "text-emerald-600" : "text-red-500"}`}>{pincodeResult}</p>}
+        {pincodeResult && <p className={`text-[13px] mt-2 ${pincodeResult.startsWith("✓") ? "text-emerald-600" : "text-red-500"}`}>{pincodeResult}</p>}
       </div>
 
       {/* Filter Tabs */}
       <div className="flex gap-0.5 overflow-x-auto no-scrollbar border-b">
         {["all", "pending", "confirmed", "packaging", "dispatched", "shipped", "out_for_delivery", "delivered", "cancelled"].map(s => (
-          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2 text-[10px] capitalize border-b-2 transition-colors font-medium whitespace-nowrap ${filter === s ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
-            {s.replace("_", " ")}
+          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2 text-[12px] capitalize border-b-2 transition-colors font-medium whitespace-nowrap ${filter === s ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+            {s.replace(/_/g, " ")}
           </button>
         ))}
       </div>
 
       {/* Select All */}
       {filtered.length > 0 && (
-        <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
+        <label className="flex items-center gap-2 text-[12px] text-muted-foreground cursor-pointer">
           <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#262C66]" />
           Select All ({filtered.length})
         </label>
@@ -211,26 +211,26 @@ export default function AdminDeliveryPage() {
                   <Icon className={`h-4 w-4 ${config.color} mt-0.5 md:mt-0 flex-shrink-0`} />
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="text-xs font-medium font-mono text-foreground">#{order._id?.slice(-8).toUpperCase()}</p>
+                      <p className="text-[13px] font-medium font-mono text-foreground">#{order._id?.slice(-8).toUpperCase()}</p>
                       {courier && (
-                        <span className={`text-[9px] px-1.5 py-0.5 font-medium ${COURIER_COLORS[courier] || "bg-muted text-muted-foreground"}`}>
+                        <span className={`text-[11px] px-1.5 py-0.5 font-medium ${COURIER_COLORS[courier] || "bg-muted text-muted-foreground"}`}>
                           {courier}
                         </span>
                       )}
-                      <span className="text-xs font-medium text-foreground md:hidden">₹{order.finalAmount?.toLocaleString()}</span>
+                      <span className="text-[13px] font-medium text-foreground md:hidden">₹{order.finalAmount?.toLocaleString()}</span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-[12px] text-muted-foreground mt-0.5">
                       {order.shippingAddress?.name} · {order.shippingAddress?.city}, {order.shippingAddress?.state}
                       {awb && <span className="ml-2 font-mono">AWB: {awb}</span>}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-7 md:pl-0">
-                  <span className="text-xs font-medium text-foreground hidden md:inline">₹{order.finalAmount?.toLocaleString()}</span>
+                  <span className="text-[13px] font-medium text-foreground hidden md:inline">₹{order.finalAmount?.toLocaleString()}</span>
                   <select
                     value={order.shippingStatus}
                     onChange={e => updateStatus(order._id, e.target.value)}
-                    className="text-[10px] bg-background border border-border px-2 py-1.5 focus:outline-none focus:border-[#262C66]/50 text-foreground flex-1 md:flex-none"
+                    className="text-[12px] bg-background border border-border px-2 py-1.5 focus:outline-none focus:border-[#262C66]/50 text-foreground flex-1 md:flex-none"
                   >
                     {Object.entries(STATUS_CONFIG).map(([key, val]) => (
                       <option key={key} value={key}>{val.label}</option>
@@ -244,13 +244,13 @@ export default function AdminDeliveryPage() {
 
               {(order.shippingStatus === "shipped" || order.shippingStatus === "out_for_delivery") && (
                 <div className="mt-3 pt-3 border-t border-border flex items-center justify-between">
-                  <div className="text-[10px] text-muted-foreground">
+                  <div className="text-[12px] text-muted-foreground">
                     <span>ETA: 2-3 business days</span>
                     {order.shippingAddress?.phone && (
                       <span className="ml-3 inline-flex items-center gap-1"><Phone className="h-2.5 w-2.5" /> {order.shippingAddress.phone}</span>
                     )}
                   </div>
-                  <span className={`text-[9px] px-2 py-0.5 font-medium ${config.color}`}>{config.label}</span>
+                  <span className={`text-[11px] px-2 py-0.5 font-medium ${config.color}`}>{config.label}</span>
                 </div>
               )}
             </div>

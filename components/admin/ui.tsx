@@ -18,7 +18,7 @@ export function StatusBadge({ status }: { status: string }) {
   }
   const c = config[status] || config.pending
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium capitalize ${c.bg} ${c.text}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[12px] font-medium capitalize ${c.bg} ${c.text}`}>
       {status}
     </span>
   )
@@ -31,12 +31,12 @@ export function StatCard({ icon: Icon, label, value, change, trend }: {
   return (
     <div className="p-4 rounded-lg border bg-card hover:shadow-sm transition-shadow">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground font-medium">{label}</p>
+        <p className="text-[12px] uppercase tracking-[0.1em] text-muted-foreground font-medium">{label}</p>
         <Icon className="h-4 w-4 text-muted-foreground/50" strokeWidth={1.5} />
       </div>
       <p className="text-2xl font-semibold mt-2 tracking-tight">{value}</p>
       {change && (
-        <p className={`text-[10px] mt-1 font-medium ${trend === "up" ? "text-emerald-600" : trend === "down" ? "text-red-500" : "text-muted-foreground"}`}>
+        <p className={`text-[12px] mt-1 font-medium ${trend === "up" ? "text-emerald-600" : trend === "down" ? "text-red-500" : "text-muted-foreground"}`}>
           {change}
         </p>
       )}
@@ -99,14 +99,14 @@ export function FileUpload({ images, onChange, maxFiles = 10 }: {
             ) : (
               <>
                 <Upload className="h-4 w-4 text-muted-foreground" />
-                <span className="text-[9px] text-muted-foreground mt-1">Upload</span>
+                <span className="text-[11px] text-muted-foreground mt-1">Upload</span>
               </>
             )}
             <input type="file" accept="image/*" multiple onChange={handleUpload} className="hidden" disabled={uploading} />
           </label>
         )}
       </div>
-      <p className="text-[10px] text-muted-foreground mt-1.5">{images.length}/{maxFiles} images · Click to upload or drag & drop</p>
+      <p className="text-[12px] text-muted-foreground mt-1.5">{images.length}/{maxFiles} images · Click to upload or drag & drop</p>
     </div>
   )
 }
@@ -117,7 +117,7 @@ export function EmptyState({ icon: Icon, title, description }: { icon: any; titl
     <div className="flex flex-col items-center justify-center py-12 text-center">
       <Icon className="h-10 w-10 text-muted-foreground/20" strokeWidth={1} />
       <p className="text-sm font-medium mt-3">{title}</p>
-      <p className="text-xs text-muted-foreground mt-1">{description}</p>
+      <p className="text-[13px] text-muted-foreground mt-1">{description}</p>
     </div>
   )
 }
@@ -127,8 +127,8 @@ export function SectionHeader({ title, description, action }: { title: string; d
   return (
     <div className="flex items-start justify-between">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
+        <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">{title}</h1>
+        {description && <p className="text-[13px] text-muted-foreground mt-0.5">{description}</p>}
       </div>
       {action}
     </div>

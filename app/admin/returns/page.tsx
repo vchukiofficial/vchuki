@@ -96,16 +96,16 @@ export default function AdminReturnsPage() {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Returns & Refunds</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">Manage return requests and process refunds</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Returns & Refunds</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">Manage return requests and process refunds</p>
         </div>
         <div className="flex items-center gap-2">
           {selected.size > 0 && (
-            <button onClick={bulkDelete} className="flex items-center gap-1.5 px-3 py-1.5 bg-red-500 text-white text-[10px] font-medium uppercase tracking-wider hover:bg-red-600 transition-colors">
+            <button onClick={bulkDelete} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-red-500 text-white text-[13px] font-medium hover:bg-red-600 transition-colors">
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
         </div>
@@ -113,15 +113,15 @@ export default function AdminReturnsPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><RotateCcw className="h-3.5 w-3.5 text-amber-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Returns</span></div><p className="text-xl font-light text-foreground mt-1">{returns.length}</p></div>
-        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><XCircle className="h-3.5 w-3.5 text-red-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Cancelled</span></div><p className="text-xl font-light text-foreground mt-1">{cancelled.length}</p></div>
-        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><IndianRupee className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Refund Value</span></div><p className="text-xl font-light text-foreground mt-1">₹{totalRefund.toLocaleString()}</p></div>
-        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-emerald-500" /><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Return Rate</span></div><p className="text-xl font-light text-foreground mt-1">{orders.length > 0 ? ((allReturns.length / orders.length) * 100).toFixed(1) : 0}%</p></div>
+        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><RotateCcw className="h-3.5 w-3.5 text-amber-500" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Returns</span></div><p className="text-xl font-light text-foreground mt-1">{returns.length}</p></div>
+        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><XCircle className="h-3.5 w-3.5 text-red-500" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Cancelled</span></div><p className="text-xl font-light text-foreground mt-1">{cancelled.length}</p></div>
+        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><IndianRupee className="h-3.5 w-3.5 text-[#262C66]" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Refund Value</span></div><p className="text-xl font-light text-foreground mt-1">₹{totalRefund.toLocaleString()}</p></div>
+        <div className="p-3 border border-border bg-card"><div className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-emerald-500" /><span className="text-[12px] uppercase tracking-wider text-muted-foreground">Return Rate</span></div><p className="text-xl font-light text-foreground mt-1">{orders.length > 0 ? ((allReturns.length / orders.length) * 100).toFixed(1) : 0}%</p></div>
       </div>
 
       {/* Select All */}
       {allReturns.length > 0 && (
-        <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
+        <label className="flex items-center gap-2 text-[12px] text-muted-foreground cursor-pointer">
           <input type="checkbox" checked={selected.size === allReturns.length && allReturns.length > 0} onChange={toggleAll} className="accent-[#262C66]" />
           Select All ({allReturns.length})
         </label>
@@ -145,12 +145,12 @@ export default function AdminReturnsPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-xs font-mono font-medium text-foreground">#{order._id?.slice(-8).toUpperCase()}</p>
-                      <span className={`text-[9px] px-1.5 py-0.5 font-medium ${order.shippingStatus === "returned" ? "bg-amber-500/10 text-amber-600" : "bg-red-500/10 text-red-500"}`}>
+                      <p className="text-[13px] font-mono font-medium text-foreground">#{order._id?.slice(-8).toUpperCase()}</p>
+                      <span className={`text-[11px] px-1.5 py-0.5 font-medium ${order.shippingStatus === "returned" ? "bg-amber-500/10 text-amber-600" : "bg-red-500/10 text-red-500"}`}>
                         {order.shippingStatus}
                       </span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-[12px] text-muted-foreground mt-0.5">
                       {order.items?.map((i: any) => i.name).join(", ")} · {new Date(order.createdAt).toLocaleDateString("en-IN")}
                     </p>
                   </div>
@@ -158,12 +158,12 @@ export default function AdminReturnsPage() {
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium text-foreground">₹{order.finalAmount?.toLocaleString()}</span>
                   {order.paymentStatus !== "refunded" && order.paymentMethod !== "cod" && (
-                    <button onClick={() => processRefund(order._id)} className="px-3 py-1.5 text-[10px] font-medium border border-border hover:border-emerald-500/30 hover:bg-emerald-500/5 text-foreground transition-colors">
+                    <button onClick={() => processRefund(order._id)} className="px-3 py-1.5 text-[12px] font-medium border border-border hover:border-emerald-500/30 hover:bg-emerald-500/5 text-foreground transition-colors">
                       Process Refund
                     </button>
                   )}
                   {order.paymentStatus === "refunded" && (
-                    <span className="text-[9px] px-2 py-0.5 bg-emerald-500/10 text-emerald-600 font-medium">Refunded</span>
+                    <span className="text-[11px] px-2 py-0.5 bg-emerald-500/10 text-emerald-600 font-medium">Refunded</span>
                   )}
                   <button onClick={() => singleDelete(order._id)} className="h-7 w-7 border border-border flex items-center justify-center text-muted-foreground hover:text-red-500 hover:border-red-500/30 transition-colors">
                     <Trash2 className="h-3 w-3" />
@@ -172,10 +172,10 @@ export default function AdminReturnsPage() {
               </div>
 
               <div className="mt-3 pt-3 border-t border-border">
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-[12px] text-muted-foreground">
                   <span className="font-medium text-foreground">Reason:</span> {order.shippingStatus === "cancelled" ? "Customer cancelled before dispatch" : "Product quality / size issue"}
                 </p>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-[12px] text-muted-foreground mt-0.5">
                   <span className="font-medium text-foreground">Payment:</span> {order.paymentMethod === "cod" ? "COD — No refund needed" : `${order.paymentMethod} — ${order.paymentStatus}`}
                 </p>
               </div>

@@ -71,11 +71,11 @@ export function DealPageEditor({ id, title, value, onSaved }: { id: string; titl
             <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
           </label>
         </div>
-        <div className="mt-3 inline-flex items-center gap-1 bg-[#E5232E] px-1.5 py-0.5 text-[8px] font-bold">● LIVE</div>
-        <div className="mt-1 text-[22px] font-bold leading-none text-[#3BE07B]">02<span className="text-[8px]">HRS</span> 45<span className="text-[8px]">MIN</span></div>
-        <div className="mt-2 text-[9px] text-white/70">{v.dealSubtitle || "Subtitle"}</div>
+        <div className="mt-3 inline-flex items-center gap-1 bg-[#E5232E] px-1.5 py-0.5 text-[10.5px] font-bold">● LIVE</div>
+        <div className="mt-1 text-[22px] font-bold leading-none text-[#3BE07B]">02<span className="text-[10.5px]">HRS</span> 45<span className="text-[10.5px]">MIN</span></div>
+        <div className="mt-2 text-[11px] text-white/70">{v.dealSubtitle || "Subtitle"}</div>
         {v.dealImage && (
-          <button onClick={() => setV((x) => ({ ...x, dealImage: "" }))} className="mt-2 text-[10px] text-white/60 underline">
+          <button onClick={() => setV((x) => ({ ...x, dealImage: "" }))} className="mt-2 text-[12px] text-white/60 underline">
             Remove picture
           </button>
         )}
@@ -83,24 +83,24 @@ export function DealPageEditor({ id, title, value, onSaved }: { id: string; titl
       <div className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Big headline</span>
+            <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Big headline</span>
             <input className={`${input} mt-1`} value={v.dealHeadline} maxLength={40} placeholder={title} onChange={(e) => setV({ ...v, dealHeadline: e.target.value })} />
           </label>
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Subtitle</span>
+            <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Subtitle</span>
             <input className={`${input} mt-1`} value={v.dealSubtitle} maxLength={80} placeholder="Limited stock" onChange={(e) => setV({ ...v, dealSubtitle: e.target.value })} />
           </label>
         </div>
         <label className="block">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Products to show first</span>
+          <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Products to show first</span>
           <textarea className={`${input} mt-1 h-20 py-2`} value={slugs} onChange={(e) => setSlugs(e.target.value)} placeholder={"sand-linen-shirt\nolive-short-kurta"} />
-          <span className="mt-1 block text-[11px] text-muted-foreground">One product slug per line (from vchuki.com/product/&lt;slug&gt;). The rest of the offer&apos;s category follows.</span>
+          <span className="mt-1 block text-[12.5px] text-muted-foreground">One product slug per line (from vchuki.com/product/&lt;slug&gt;). The rest of the offer&apos;s category follows.</span>
         </label>
         <div className="flex items-center gap-3">
           <button onClick={save} disabled={busy !== ""} className="flex h-9 items-center gap-2 rounded-md bg-[#262C66] px-4 text-sm font-semibold text-white disabled:opacity-50">
             {busy === "save" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save deal page
           </button>
-          {msg && <span className="text-xs text-muted-foreground">{msg}</span>}
+          {msg && <span className="text-[13px] text-muted-foreground">{msg}</span>}
         </div>
       </div>
     </div>

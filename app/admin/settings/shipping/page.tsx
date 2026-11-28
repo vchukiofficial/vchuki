@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Truck, Settings } from "lucide-react"
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, COD_FEE } from "@/lib/constants"
 
 interface ShippingPartner {
   id: string
@@ -52,8 +53,8 @@ export default function ShippingSettingsPage() {
           <Truck className="h-5 w-5 text-amber-600" />
         </div>
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Shipping Partners</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">Configure delivery partners — Delhivery, Shiprocket, Blue Dart, DTDC</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Shipping Partners</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">Configure delivery partners — Delhivery, Shiprocket, Blue Dart, DTDC</p>
         </div>
       </div>
 
@@ -68,14 +69,14 @@ export default function ShippingSettingsPage() {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-foreground">{partner.name}</p>
                     {partner.isActive ? (
-                      <span className="text-[9px] px-1.5 py-0.5 bg-emerald-500/10 text-emerald-600 font-medium">Active</span>
+                      <span className="text-[11px] px-1.5 py-0.5 bg-emerald-500/10 text-emerald-600 font-medium">Active</span>
                     ) : (
-                      <span className="text-[9px] px-1.5 py-0.5 bg-muted text-muted-foreground font-medium">Inactive</span>
+                      <span className="text-[11px] px-1.5 py-0.5 bg-muted text-muted-foreground font-medium">Inactive</span>
                     )}
                   </div>
                   <div className="flex gap-1.5 mt-1">
                     {partner.features.map(f => (
-                      <span key={f} className="text-[9px] px-1.5 py-0.5 bg-muted text-muted-foreground">{f}</span>
+                      <span key={f} className="text-[11px] px-1.5 py-0.5 bg-muted text-muted-foreground">{f}</span>
                     ))}
                   </div>
                 </div>
@@ -95,19 +96,19 @@ export default function ShippingSettingsPage() {
               <div className="border-t border-border p-4 bg-card/50 space-y-3">
                 <div className="grid md:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">API Key *</label>
-                    <input value={partner.apiKey} onChange={e => updatePartner(partner.id, "apiKey", e.target.value)} placeholder="Enter API key" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                    <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">API Key *</label>
+                    <input value={partner.apiKey} onChange={e => updatePartner(partner.id, "apiKey", e.target.value)} placeholder="Enter API key" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
                   </div>
                   <div>
-                    <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">API Secret / Token *</label>
-                    <input type="password" value={partner.apiSecret} onChange={e => updatePartner(partner.id, "apiSecret", e.target.value)} placeholder="Enter API secret" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                    <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">API Secret / Token *</label>
+                    <input type="password" value={partner.apiSecret} onChange={e => updatePartner(partner.id, "apiSecret", e.target.value)} placeholder="Enter API secret" className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Webhook URL</label>
-                    <input value={partner.webhookUrl || `${typeof window !== "undefined" ? window.location.origin : ""}/api/webhook/${partner.id}`} onChange={e => updatePartner(partner.id, "webhookUrl", e.target.value)} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                    <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Webhook URL</label>
+                    <input value={partner.webhookUrl || `${typeof window !== "undefined" ? window.location.origin : ""}/api/webhook/${partner.id}`} onChange={e => updatePartner(partner.id, "webhookUrl", e.target.value)} className="w-full mt-1 px-3 py-2.5 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
                   </div>
                 </div>
-                <button onClick={() => handleSave(partner.id)} disabled={saving} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+                <button onClick={() => handleSave(partner.id)} disabled={saving} className="rounded-md px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium hover:opacity-90 disabled:opacity-50">
                   {saving ? "Saving..." : "Save Configuration"}
                 </button>
               </div>
@@ -119,18 +120,18 @@ export default function ShippingSettingsPage() {
       {/* Default Shipping Rules */}
       <div className="p-4 border border-border bg-card space-y-3">
         <h3 className="text-sm font-medium text-foreground">Shipping Rules</h3>
-        <div className="grid md:grid-cols-2 gap-3 text-xs">
+        <div className="grid md:grid-cols-2 gap-3 text-[13px]">
           <div className="flex justify-between items-center p-2 border border-border">
             <span className="text-muted-foreground">Free Shipping Above</span>
-            <span className="font-medium text-foreground">₹999</span>
+            <span className="font-medium text-foreground">₹{FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}</span>
           </div>
           <div className="flex justify-between items-center p-2 border border-border">
             <span className="text-muted-foreground">Default Shipping Fee</span>
-            <span className="font-medium text-foreground">₹49</span>
+            <span className="font-medium text-foreground">₹{SHIPPING_FEE}</span>
           </div>
           <div className="flex justify-between items-center p-2 border border-border">
             <span className="text-muted-foreground">COD Fee</span>
-            <span className="font-medium text-foreground">₹30</span>
+            <span className="font-medium text-foreground">₹{COD_FEE}</span>
           </div>
           <div className="flex justify-between items-center p-2 border border-border">
             <span className="text-muted-foreground">Default Courier</span>

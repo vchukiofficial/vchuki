@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { BUSINESS } from "@/lib/constants"
+import { BUSINESS, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, COD_FEE, DELIVERY_DAYS } from "@/lib/constants"
 import { MessageCircle, CreditCard, Truck, Mail, Bell, Shield, Globe, ChevronRight, FileText, Store, Palette, Server, Database, Settings2 } from "lucide-react"
 
 const integrations = [
@@ -20,7 +20,7 @@ export default function AdminSettingsPage() {
   const [reviewCount, setReviewCount] = useState(0)
 
   useEffect(() => {
-    fetch("/api/products?limit=1").then(r => r.json()).then(d => setProductCount(d.total || d.products?.length || 0)).catch(() => {})
+    fetch("/api/products?limit=1").then(r => r.json()).then(d => setProductCount(d.pagination?.total ?? d.total ?? d.products?.length ?? 0)).catch(() => {})
     fetch("/api/orders", { credentials: "include" }).then(r => r.json()).then(d => setOrderCount(d.orders?.length || 0)).catch(() => {})
     fetch("/api/reviews", { credentials: "include" }).then(r => r.json()).then(d => setReviewCount(d.reviews?.length || 0)).catch(() => {})
   }, [])
@@ -28,8 +28,8 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-medium tracking-tight text-foreground">Settings</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">Store configuration, integrations & all system content</p>
+        <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Settings</h1>
+        <p className="text-[13px] text-muted-foreground mt-0.5">Store configuration, integrations & all system content</p>
       </div>
 
       {/* System Overview */}
@@ -40,19 +40,19 @@ export default function AdminSettingsPage() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="p-3 bg-background border border-border">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Products</p>
+            <p className="text-[12px] uppercase tracking-wider text-muted-foreground">Products</p>
             <p className="text-lg font-semibold text-foreground mt-1">{productCount}</p>
           </div>
           <div className="p-3 bg-background border border-border">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Orders</p>
+            <p className="text-[12px] uppercase tracking-wider text-muted-foreground">Orders</p>
             <p className="text-lg font-semibold text-foreground mt-1">{orderCount}</p>
           </div>
           <div className="p-3 bg-background border border-border">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Reviews</p>
+            <p className="text-[12px] uppercase tracking-wider text-muted-foreground">Reviews</p>
             <p className="text-lg font-semibold text-foreground mt-1">{reviewCount}</p>
           </div>
           <div className="p-3 bg-background border border-border">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Pages</p>
+            <p className="text-[12px] uppercase tracking-wider text-muted-foreground">Pages</p>
             <p className="text-lg font-semibold text-foreground mt-1">12</p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function AdminSettingsPage() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">{item.label}</p>
-                  <p className="text-[10px] text-muted-foreground">{item.desc}</p>
+                  <p className="text-[12px] text-muted-foreground">{item.desc}</p>
                 </div>
               </div>
               <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
@@ -83,7 +83,7 @@ export default function AdminSettingsPage() {
       <div className="grid md:grid-cols-2 gap-4">
         <div className="p-4 border border-border bg-card space-y-3">
           <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Store className="h-3.5 w-3.5 text-[#262C66]" /> Business Information</h3>
-          <div className="space-y-2 text-xs">
+          <div className="space-y-2 text-[13px]">
             <Row label="Legal Name" value={BUSINESS.legalName} />
             <Row label="Brand Name" value={BUSINESS.name} />
             <Row label="GSTIN" value={BUSINESS.gstin} mono />
@@ -102,12 +102,14 @@ export default function AdminSettingsPage() {
 
         <div className="p-4 border border-border bg-card space-y-3">
           <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Settings2 className="h-3.5 w-3.5 text-[#262C66]" /> Store Configuration</h3>
-          <div className="space-y-2 text-xs">
+          <div className="space-y-2 text-[13px]">
             <Row label="Currency" value="INR (₹)" />
-            <Row label="Free Shipping Above" value="₹1,599" />
-            <Row label="Shipping Fee" value="₹49" />
-            <Row label="COD Fee" value="₹30" />
-            <Row label="Return Window" value="30 days" />
+            {/* Read from lib/constants — the same numbers the cart and checkout charge */}
+            <Row label="Free Shipping Above" value={`₹${FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}`} />
+            <Row label="Shipping Fee" value={`₹${SHIPPING_FEE}`} />
+            <Row label="COD Fee" value={`₹${COD_FEE}`} />
+            <Row label="Delivery Time" value={`${DELIVERY_DAYS} business days`} />
+            <Row label="Return Window" value="7 days" />
             <Row label="Payment Gateway" value="Razorpay" />
             <Row label="Shipping Partners" value="Delhivery, Shiprocket, Blue Dart, DTDC" />
             <Row label="COD Available" value="Yes" status="active" />
@@ -139,10 +141,10 @@ export default function AdminSettingsPage() {
           ].map(page => (
             <div key={page.path} className="flex items-center justify-between p-2 border border-border hover:border-[#262C66]/20 transition-colors">
               <div>
-                <p className="text-xs font-medium text-foreground">{page.name}</p>
-                <p className="text-[9px] text-muted-foreground font-mono">{page.path}</p>
+                <p className="text-[13px] font-medium text-foreground">{page.name}</p>
+                <p className="text-[11px] text-muted-foreground font-mono">{page.path}</p>
               </div>
-              <span className="text-[9px] px-1.5 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium uppercase">{page.status}</span>
+              <span className="text-[11px] px-1.5 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium uppercase">{page.status}</span>
             </div>
           ))}
         </div>
@@ -151,7 +153,7 @@ export default function AdminSettingsPage() {
       {/* Social Media */}
       <div className="p-4 border border-border bg-card space-y-3">
         <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Globe className="h-3.5 w-3.5 text-[#262C66]" /> Social Media Links</h3>
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-[13px]">
           {Object.entries(BUSINESS.social).map(([platform, url]) => (
             <Row key={platform} label={platform.charAt(0).toUpperCase() + platform.slice(1)} value={url} />
           ))}
@@ -162,7 +164,7 @@ export default function AdminSettingsPage() {
       <div className="grid md:grid-cols-2 gap-4">
         <div className="p-4 border border-border bg-card space-y-3">
           <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Server className="h-3.5 w-3.5 text-[#262C66]" /> SEO & Performance</h3>
-          <div className="space-y-2 text-xs">
+          <div className="space-y-2 text-[13px]">
             <Row label="Sitemap" value="Active" status="active" />
             <Row label="Robots.txt" value="Active" status="active" />
             <Row label="Schema Markup" value="Product + Org + BreadcrumbList" status="active" />
@@ -178,7 +180,7 @@ export default function AdminSettingsPage() {
 
         <div className="p-4 border border-border bg-card space-y-3">
           <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Shield className="h-3.5 w-3.5 text-[#262C66]" /> Security & Tech Stack</h3>
-          <div className="space-y-2 text-xs">
+          <div className="space-y-2 text-[13px]">
             <Row label="SSL/HTTPS" value="Enabled" status="active" />
             <Row label="Auth Strategy" value="NextAuth + JWT" />
             <Row label="Password Hashing" value="bcrypt (10 rounds)" />
@@ -200,10 +202,10 @@ export default function AdminSettingsPage() {
         <h3 className="text-sm font-medium text-foreground flex items-center gap-2"><Palette className="h-3.5 w-3.5 text-[#262C66]" /> Product Categories & Taxonomy</h3>
         <div className="flex flex-wrap gap-2">
           {["Full Sleeve Shirt", "Half Sleeve Shirt", "Full Sleeve Kurta", "Half Sleeve Kurta", "Linen", "Premium Collection", "New Arrivals", "Best Sellers"].map(cat => (
-            <span key={cat} className="text-[10px] px-2.5 py-1 border border-border text-foreground">{cat}</span>
+            <span key={cat} className="text-[12px] px-2.5 py-1 border border-border text-foreground">{cat}</span>
           ))}
         </div>
-        <div className="pt-2 border-t border-border space-y-2 text-xs">
+        <div className="pt-2 border-t border-border space-y-2 text-[13px]">
           <Row label="Size Options" value="S, M, L, XL, XXL" />
           <Row label="Fit Types" value="Slim, Regular, Relaxed" />
           <Row label="Fabric Types" value="Linen, Cotton, Blended" />

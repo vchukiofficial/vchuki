@@ -121,19 +121,19 @@ export default function AdminReviewsPage() {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Review Management</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">{reviews.length} customer reviews</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Review Management</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">{reviews.length} customer reviews</p>
         </div>
         <div className="flex items-center gap-2">
           {selected.size > 0 && (
-            <button onClick={() => setDeleteDialog({ open: true, type: "bulk" })} className="flex items-center gap-1.5 px-3 py-1.5 bg-red-500 text-white text-[10px] font-medium uppercase tracking-wider hover:bg-red-600 transition-colors">
+            <button onClick={() => setDeleteDialog({ open: true, type: "bulk" })} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-red-500 text-white text-[13px] font-medium hover:bg-red-600 transition-colors">
               <Trash2 className="h-3 w-3" /> Delete ({selected.size})
             </button>
           )}
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <Download className="h-3 w-3" /> Export Excel
           </button>
-          <button onClick={fetchReviews} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
+          <button onClick={fetchReviews} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 transition-colors text-foreground">
             <RefreshCw className="h-3 w-3" /> Refresh
           </button>
         </div>
@@ -141,27 +141,27 @@ export default function AdminReviewsPage() {
 
       {/* Analytics */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</p><p className="text-xl font-light text-foreground mt-1">{reviews.length}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-[#262C66]">Avg Rating</p><p className="text-xl font-light text-foreground mt-1">{avgRating} ★</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-emerald-600">5-Star</p><p className="text-xl font-light text-foreground mt-1">{fiveStars}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-blue-600">Verified</p><p className="text-xl font-light text-foreground mt-1">{verified}</p></div>
-        <div className="p-3 border border-border bg-card"><p className="text-[10px] uppercase tracking-wider text-purple-600">Featured</p><p className="text-xl font-light text-foreground mt-1">{reviews.filter(r => r.featured).length}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-muted-foreground">Total</p><p className="text-xl font-light text-foreground mt-1">{reviews.length}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-[#262C66]">Avg Rating</p><p className="text-xl font-light text-foreground mt-1">{avgRating} ★</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-emerald-600">5-Star</p><p className="text-xl font-light text-foreground mt-1">{fiveStars}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-blue-600">Verified</p><p className="text-xl font-light text-foreground mt-1">{verified}</p></div>
+        <div className="p-3 border border-border bg-card"><p className="text-[12px] uppercase tracking-wider text-purple-600">Featured</p><p className="text-xl font-light text-foreground mt-1">{reviews.filter(r => r.featured).length}</p></div>
       </div>
 
       {/* Rating Breakdown */}
       <div className="p-4 border border-border bg-card">
-        <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-3">Rating Distribution</p>
+        <p className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium mb-3">Rating Distribution</p>
         <div className="space-y-1.5">
           {[5, 4, 3, 2, 1].map(star => {
             const count = reviews.filter(r => r.rating === star).length
             const pct = reviews.length > 0 ? (count / reviews.length) * 100 : 0
             return (
               <div key={star} className="flex items-center gap-2">
-                <span className="text-[10px] text-muted-foreground w-4">{star}★</span>
+                <span className="text-[12px] text-muted-foreground w-4">{star}★</span>
                 <div className="flex-1 h-1.5 bg-border overflow-hidden">
                   <div className="h-full bg-[#262C66]" style={{ width: `${pct}%` }} />
                 </div>
-                <span className="text-[10px] text-muted-foreground w-6 text-right">{count}</span>
+                <span className="text-[12px] text-muted-foreground w-6 text-right">{count}</span>
               </div>
             )
           })}
@@ -171,7 +171,7 @@ export default function AdminReviewsPage() {
       {/* Filter Tabs */}
       <div className="flex gap-0.5 border-b">
         {(["all", "pending", "approved", "featured"] as const).map(s => (
-          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2.5 text-[10px] capitalize border-b-2 transition-colors font-medium ${filter === s ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2.5 text-[12px] capitalize border-b-2 transition-colors font-medium ${filter === s ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
             {s}
           </button>
         ))}
@@ -183,7 +183,7 @@ export default function AdminReviewsPage() {
           <div className="text-center py-12 text-muted-foreground text-sm border border-border">No reviews in this category.</div>
         )}
         {filtered.length > 0 && (
-          <label className="flex items-center gap-2 text-[10px] text-muted-foreground cursor-pointer">
+          <label className="flex items-center gap-2 text-[12px] text-muted-foreground cursor-pointer">
             <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#262C66]" />
             Select All ({filtered.length})
           </label>
@@ -199,14 +199,14 @@ export default function AdminReviewsPage() {
                       <Star key={i} className={`h-3 w-3 ${i < r.rating ? "fill-[#E2BC4F] text-[#262C66]" : "text-muted-foreground/20"}`} />
                     ))}
                   </div>
-                  <span className="text-xs font-medium text-foreground">{r.user?.name || "Customer"}</span>
-                  {r.verifiedPurchase && <span className="text-[9px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-1.5 py-0.5 font-medium">Verified</span>}
-                  {r.featured && <span className="text-[9px] bg-[#262C66]/10 text-[#262C66] px-1.5 py-0.5 font-medium">Featured</span>}
-                  {r.status === "hidden" && <span className="text-[9px] bg-red-500/10 text-red-500 px-1.5 py-0.5 font-medium">Hidden</span>}
+                  <span className="text-[13px] font-medium text-foreground">{r.user?.name || "Customer"}</span>
+                  {r.verifiedPurchase && <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-1.5 py-0.5 font-medium">Verified</span>}
+                  {r.featured && <span className="text-[11px] bg-[#262C66]/10 text-[#262C66] px-1.5 py-0.5 font-medium">Featured</span>}
+                  {r.status === "hidden" && <span className="text-[11px] bg-red-500/10 text-red-500 px-1.5 py-0.5 font-medium">Hidden</span>}
                 </div>
-                <p className="text-[10px] text-[#262C66] mt-0.5">{r.product?.name || "Product"}</p>
-                {r.comment && <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{r.comment}</p>}
-                <p className="text-[9px] text-muted-foreground/60 mt-1">{new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>
+                <p className="text-[12px] text-[#262C66] mt-0.5">{r.product?.name || "Product"}</p>
+                {r.comment && <p className="text-[13px] text-muted-foreground mt-1.5 leading-relaxed">{r.comment}</p>}
+                <p className="text-[11px] text-muted-foreground/60 mt-1">{new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>
               </div>
 
               {/* Actions */}

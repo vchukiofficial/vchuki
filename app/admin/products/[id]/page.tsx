@@ -239,18 +239,18 @@ export default function AdminProductDetailPage() {
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-lg font-medium tracking-tight text-foreground">{product.name}</h1>
-            <p className="text-[10px] text-muted-foreground font-mono">{product.slug}</p>
+            <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">{product.name}</h1>
+            <p className="text-[12px] text-muted-foreground font-mono">{product.slug}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Link href={`/product/${product.slug}`} target="_blank" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
+          <Link href={`/product/${product.slug}`} target="_blank" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 text-foreground">
             <Eye className="h-3 w-3" /> Preview
           </Link>
-          <button onClick={handleSave} disabled={saving} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90 disabled:opacity-50">
+          <button onClick={handleSave} disabled={saving} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium hover:opacity-90 disabled:opacity-50">
             <Save className="h-3 w-3" /> {saving ? "Saving..." : "Save"}
           </button>
-          <button onClick={() => setDeleteDialog({ open: true, type: "product" })} className="flex items-center gap-1.5 px-3 py-1.5 border border-red-500/30 text-red-500 text-[10px] font-medium hover:bg-red-500/5">
+          <button onClick={() => setDeleteDialog({ open: true, type: "product" })} className="flex items-center gap-1.5 px-3 py-1.5 border border-red-500/30 text-red-500 text-[12px] font-medium hover:bg-red-500/5">
             <Trash2 className="h-3 w-3" /> Delete
           </button>
         </div>
@@ -269,25 +269,25 @@ export default function AdminProductDetailPage() {
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm">No Media</div>
             )}
-            <span className="absolute top-2 left-2 text-[9px] bg-background/80 backdrop-blur-sm border border-border px-2 py-0.5 text-muted-foreground">
+            <span className="absolute top-2 left-2 text-[11px] bg-background/80 backdrop-blur-sm border border-border px-2 py-0.5 text-muted-foreground">
               {activeImage + 1} / {product.images?.length || 0}
             </span>
           </div>
 
           {/* Thumbnails + Upload */}
-          <p className="text-[9px] text-muted-foreground">Drag order with the arrows — the first photo is used as the cover image across the whole site.</p>
+          <p className="text-[11px] text-muted-foreground">Drag order with the arrows — the first photo is used as the cover image across the whole site.</p>
           <div className="flex gap-2 overflow-x-auto no-scrollbar">
             {product.images?.map((img, i) => (
               <div key={i} className={`relative w-16 h-20 flex-shrink-0 border overflow-hidden group ${activeImage === i ? "border-[#262C66]" : "border-border"}`}>
                 <button onClick={() => setActiveImage(i)} className="absolute inset-0 w-full h-full">
                   {img.match(/\.(mp4|webm|mov)$/i) ? (
-                    <div className="absolute inset-0 flex items-center justify-center bg-muted"><span className="text-[9px] text-muted-foreground font-bold">▶ VID</span></div>
+                    <div className="absolute inset-0 flex items-center justify-center bg-muted"><span className="text-[11px] text-muted-foreground font-bold">▶ VID</span></div>
                   ) : (
                     <Image src={img} alt="" fill className="object-contain p-1" sizes="64px" />
                   )}
                 </button>
                 {i === 0 && (
-                  <span className="absolute top-0.5 left-0.5 text-[7px] uppercase tracking-wide bg-[#262C66] text-white px-1 py-0.5 pointer-events-none">Cover</span>
+                  <span className="absolute top-0.5 left-0.5 text-[10px] uppercase tracking-wide bg-[#262C66] text-white px-1 py-0.5 pointer-events-none">Cover</span>
                 )}
                 <button onClick={(e) => { e.stopPropagation(); removeProductImage(i) }} className="absolute top-0.5 right-0.5 h-4 w-4 bg-red-500 text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                   <X className="h-2.5 w-2.5" />
@@ -313,19 +313,19 @@ export default function AdminProductDetailPage() {
             {/* Upload button */}
             <label className="w-16 h-20 flex-shrink-0 border border-dashed border-border flex flex-col items-center justify-center text-muted-foreground hover:border-[#262C66]/40 cursor-pointer transition-colors">
               <Upload className="h-3.5 w-3.5" />
-              <span className="text-[8px] mt-0.5">Upload</span>
+              <span className="text-[10.5px] mt-0.5">Upload</span>
               <input type="file" multiple accept="image/*,video/*" className="hidden" onChange={handleProductImageUpload} />
             </label>
             <button onClick={addImageUrl} className="w-16 h-20 flex-shrink-0 border border-dashed border-border flex flex-col items-center justify-center text-muted-foreground hover:border-[#262C66]/40 transition-colors">
               <Plus className="h-3.5 w-3.5" />
-              <span className="text-[8px] mt-0.5">URL</span>
+              <span className="text-[10.5px] mt-0.5">URL</span>
             </button>
           </div>
 
-          {uploading && <p className="text-[10px] text-[#262C66] animate-pulse">Uploading images...</p>}
+          {uploading && <p className="text-[12px] text-[#262C66] animate-pulse">Uploading images...</p>}
 
           {/* Quick Info */}
-          <div className="p-3 border border-border bg-card space-y-2 text-xs">
+          <div className="p-3 border border-border bg-card space-y-2 text-[13px]">
             <div className="flex justify-between"><span className="text-muted-foreground">Status</span><span className={product.isActive ? "text-emerald-600" : "text-red-500"}>{product.isActive ? "Active" : "Inactive"}</span></div>
             <div className="flex justify-between"><span className="text-muted-foreground">Featured</span><span>{product.isFeatured ? "Yes" : "No"}</span></div>
             <div className="flex justify-between"><span className="text-muted-foreground">Rating</span><span>{product.rating} ★ ({product.reviewCount})</span></div>
@@ -341,24 +341,24 @@ export default function AdminProductDetailPage() {
             <h3 className="text-sm font-medium text-foreground">Basic Information</h3>
             <div className="grid md:grid-cols-2 gap-3">
               <div className="md:col-span-2">
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Name</label>
-                <input value={product.name} onChange={e => updateField("name", e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Name</label>
+                <input value={product.name} onChange={e => updateField("name", e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
               </div>
               <div className="md:col-span-2">
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Description</label>
-                <textarea value={product.description} onChange={e => updateField("description", e.target.value)} rows={3} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50 resize-none" />
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Description</label>
+                <textarea value={product.description} onChange={e => updateField("description", e.target.value)} rows={3} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50 resize-none" />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Selling Price (₹)</label>
-                <input type="number" value={product.basePrice} onChange={e => updateField("basePrice", Number(e.target.value))} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Selling Price (₹)</label>
+                <input type="number" value={product.basePrice} onChange={e => updateField("basePrice", Number(e.target.value))} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">MRP (₹)</label>
-                <input type="number" value={product.comparePrice || ""} onChange={e => updateField("comparePrice", Number(e.target.value) || 0)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">MRP (₹)</label>
+                <input type="number" value={product.comparePrice || ""} onChange={e => updateField("comparePrice", Number(e.target.value) || 0)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Category</label>
-                <select value={product.category} onChange={e => updateField("category", e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50">
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Category</label>
+                <select value={product.category} onChange={e => updateField("category", e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50">
                   {GROUPS.map((g) => (
                     <optgroup key={g.slug} label={g.label}>
                       {categoriesInGroup(g.slug).map((c) => (
@@ -369,14 +369,14 @@ export default function AdminProductDetailPage() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Tags</label>
-                <input value={product.tags?.join(", ")} onChange={e => updateField("tags", e.target.value.split(",").map(t => t.trim()).filter(Boolean))} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs text-foreground focus:outline-none focus:border-[#262C66]/50" />
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Tags</label>
+                <input value={product.tags?.join(", ")} onChange={e => updateField("tags", e.target.value.split(",").map(t => t.trim()).filter(Boolean))} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] text-foreground focus:outline-none focus:border-[#262C66]/50" />
               </div>
               <div className="flex items-center gap-4">
-                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer">
                   <input type="checkbox" checked={product.isActive} onChange={e => updateField("isActive", e.target.checked)} className="accent-[#262C66]" /> Active
                 </label>
-                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer">
                   <input type="checkbox" checked={product.isFeatured} onChange={e => updateField("isFeatured", e.target.checked)} className="accent-[#262C66]" />
                   <Star className="h-3 w-3" /> Featured
                 </label>
@@ -388,7 +388,7 @@ export default function AdminProductDetailPage() {
           <div className="p-4 border border-border bg-card space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-medium text-foreground">Variants & Images ({variants.length})</h3>
-              <span className="text-[10px] text-muted-foreground">{Object.keys(colorGroups).length} colors · Click variant to manage images</span>
+              <span className="text-[12px] text-muted-foreground">{Object.keys(colorGroups).length} colors · Click variant to manage images</span>
             </div>
 
             {Object.entries(colorGroups).map(([colorName, colorVariants]) => {
@@ -401,16 +401,16 @@ export default function AdminProductDetailPage() {
                   <div className="flex items-center justify-between mb-2 cursor-pointer" onClick={() => setEditingVariant(isEditing ? null : colorName)}>
                     <div className="flex items-center gap-2">
                       <div className="w-6 h-6 rounded-full border border-border" style={{ backgroundColor: colorVariants[0]?.color?.hex }} />
-                      <span className="text-xs font-medium text-foreground">{colorName}</span>
-                      <span className="text-[9px] text-muted-foreground">{colorVariants.length} sizes · {variantImages.length} images</span>
+                      <span className="text-[13px] font-medium text-foreground">{colorName}</span>
+                      <span className="text-[11px] text-muted-foreground">{colorVariants.length} sizes · {variantImages.length} images</span>
                     </div>
-                    <span className="text-[9px] text-[#262C66]">{isEditing ? "▲ Close" : "▼ Edit Images"}</span>
+                    <span className="text-[11px] text-[#262C66]">{isEditing ? "▲ Close" : "▼ Edit Images"}</span>
                   </div>
 
                   {/* Variant Images — Expanded */}
                   {isEditing && (
                     <div className="mt-3 pt-3 border-t border-border space-y-3">
-                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium flex items-center gap-1"><ImagePlus className="h-3 w-3" /> Product Angles & Photos</p>
+                      <p className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium flex items-center gap-1"><ImagePlus className="h-3 w-3" /> Product Angles & Photos</p>
 
                       {/* Image grid */}
                       <div className="flex gap-2 flex-wrap">
@@ -420,7 +420,7 @@ export default function AdminProductDetailPage() {
                             <button onClick={() => removeVariantImage(colorVariants[0]._id, i)} className="absolute top-0.5 right-0.5 h-4 w-4 bg-red-500 text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                               <X className="h-2.5 w-2.5" />
                             </button>
-                            <span className="absolute bottom-0.5 left-0.5 text-[8px] bg-black/60 text-white px-1">{i + 1}</span>
+                            <span className="absolute bottom-0.5 left-0.5 text-[10.5px] bg-black/60 text-white px-1">{i + 1}</span>
                             <div className="absolute bottom-0.5 right-0.5 flex gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                               <button
                                 onClick={() => moveVariantImage(colorVariants[0]._id, i, -1)}
@@ -443,25 +443,25 @@ export default function AdminProductDetailPage() {
                         {/* Upload more images for this variant */}
                         <label className="w-20 h-24 border border-dashed border-[#262C66]/40 flex flex-col items-center justify-center text-[#262C66] cursor-pointer hover:bg-[#262C66]/5 transition-colors">
                           <Upload className="h-4 w-4" />
-                          <span className="text-[8px] mt-1">Add Photos</span>
+                          <span className="text-[10.5px] mt-1">Add Photos</span>
                           <input type="file" multiple accept="image/*,video/*" className="hidden" onChange={(e) => handleVariantImageUpload(colorVariants[0]._id, e)} />
                         </label>
                       </div>
-                      <p className="text-[9px] text-muted-foreground">Upload multiple angles: front, back, side, close-up, lifestyle shots</p>
+                      <p className="text-[11px] text-muted-foreground">Upload multiple angles: front, back, side, close-up, lifestyle shots</p>
                     </div>
                   )}
 
                   {/* Sizes & Stock */}
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {colorVariants.sort((a, b) => ["S","M","L","XL","XXL"].indexOf(a.size) - ["S","M","L","XL","XXL"].indexOf(b.size)).map(v => (
-                      <div key={v._id} className="flex items-center gap-1 px-2 py-1 border border-border text-[10px]">
+                      <div key={v._id} className="flex items-center gap-1 px-2 py-1 border border-border text-[12px]">
                         <span className="font-medium text-foreground">{v.size}</span>
                         <span className="text-muted-foreground">·</span>
                         <input
                           type="number"
                           value={v.stock}
                           onChange={e => updateVariantStock(v._id, Number(e.target.value))}
-                          className="w-8 h-4 text-[10px] text-center border-none bg-transparent text-emerald-600 focus:outline-none"
+                          className="w-8 h-4 text-[12px] text-center border-none bg-transparent text-emerald-600 focus:outline-none"
                           min={0}
                         />
                         {v.priceAdjustment > 0 && <span className="text-[#262C66]">+₹{v.priceAdjustment}</span>}
@@ -476,7 +476,7 @@ export default function AdminProductDetailPage() {
             })}
 
             {variants.length === 0 && (
-              <div className="text-center py-6 text-muted-foreground text-xs">No variants. Add from the Products list page.</div>
+              <div className="text-center py-6 text-muted-foreground text-[13px]">No variants. Add from the Products list page.</div>
             )}
           </div>
         </div>

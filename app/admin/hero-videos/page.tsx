@@ -136,8 +136,11 @@ export default function HeroVideosAdmin() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-semibold mb-6">Hero Videos</h1>
+    <div className="max-w-4xl">
+      <div className="mb-6">
+        <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Hero Videos</h1>
+        <p className="mt-0.5 text-[13px] text-muted-foreground">Background videos for the website home page, with optional go-live and expiry dates</p>
+      </div>
 
       {/* Add new */}
       <div className="border border-border p-4 mb-8 space-y-3 bg-card">
@@ -164,7 +167,7 @@ export default function HeroVideosAdmin() {
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium flex items-center gap-1"><Calendar className="h-3 w-3" /> Go Live At (optional)</label>
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium flex items-center gap-1"><Calendar className="h-3 w-3" /> Go Live At (optional)</label>
             <input
               type="datetime-local"
               value={scheduledStart}
@@ -173,7 +176,7 @@ export default function HeroVideosAdmin() {
             />
           </div>
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium flex items-center gap-1"><Calendar className="h-3 w-3" /> Expires At (optional)</label>
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium flex items-center gap-1"><Calendar className="h-3 w-3" /> Expires At (optional)</label>
             <input
               type="datetime-local"
               value={scheduledEnd}
@@ -185,7 +188,7 @@ export default function HeroVideosAdmin() {
         <button
           onClick={handleUploadAndAdd}
           disabled={uploading}
-          className="flex items-center gap-2 px-4 py-2 bg-[#262C66] text-[#FFFFFF] text-xs font-medium uppercase tracking-wider disabled:opacity-50"
+          className="flex items-center gap-2 rounded-md px-4 py-2 bg-[#262C66] text-[#FFFFFF] text-[13px] font-medium disabled:opacity-50"
         >
           <Plus className="h-3 w-3" /> {uploading ? "Uploading..." : "Add Video"}
         </button>
@@ -203,13 +206,13 @@ export default function HeroVideosAdmin() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{video.title}</p>
-                <p className="text-[10px] text-muted-foreground truncate">{video.url}</p>
+                <p className="text-[12px] text-muted-foreground truncate">{video.url}</p>
                 <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                  <span className={`text-[10px] px-2 py-0.5 inline-block ${video.isActive ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+                  <span className={`text-[12px] px-2 py-0.5 inline-block ${video.isActive ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
                     {video.isActive ? "Active" : "Inactive"}
                   </span>
                   {schedule && (
-                    <span className={`text-[10px] px-2 py-0.5 inline-block ${schedule.color}`}>{schedule.text}</span>
+                    <span className={`text-[12px] px-2 py-0.5 inline-block ${schedule.color}`}>{schedule.text}</span>
                   )}
                 </div>
               </div>
@@ -226,21 +229,21 @@ export default function HeroVideosAdmin() {
             {/* Schedule editor */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 pt-3 border-t border-border">
               <div>
-                <label className="text-[9px] uppercase tracking-wider text-muted-foreground font-medium">Go Live At</label>
+                <label className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Go Live At</label>
                 <input
                   type="datetime-local"
                   defaultValue={toLocalInputValue(video.scheduledStart)}
                   onBlur={(e) => updateSchedule(video, "scheduledStart", e.target.value)}
-                  className="w-full mt-1 px-2 py-1.5 border border-border bg-background text-xs"
+                  className="w-full mt-1 px-2 py-1.5 border border-border bg-background text-[13px]"
                 />
               </div>
               <div>
-                <label className="text-[9px] uppercase tracking-wider text-muted-foreground font-medium">Expires At</label>
+                <label className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Expires At</label>
                 <input
                   type="datetime-local"
                   defaultValue={toLocalInputValue(video.scheduledEnd)}
                   onBlur={(e) => updateSchedule(video, "scheduledEnd", e.target.value)}
-                  className="w-full mt-1 px-2 py-1.5 border border-border bg-background text-xs"
+                  className="w-full mt-1 px-2 py-1.5 border border-border bg-background text-[13px]"
                 />
               </div>
             </div>

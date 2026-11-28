@@ -94,10 +94,10 @@ export default function ShopBillingPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Shop Billing</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">Scan items, take payment, stock updates instantly</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Shop Billing</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">Scan items, take payment, stock updates instantly</p>
         </div>
-        <Link href="/admin/stock" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
+        <Link href="/admin/stock" className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 text-foreground">
           <Package className="h-3 w-3" /> Stock
         </Link>
       </div>
@@ -117,15 +117,15 @@ export default function ShopBillingPage() {
             />
           </form>
 
-          {error && <p className="text-xs px-3 py-2 border border-red-500/30 bg-red-500/5 text-red-600">{error}</p>}
+          {error && <p className="text-[13px] px-3 py-2 border border-red-500/30 bg-red-500/5 text-red-600">{error}</p>}
 
           <div className="border border-border">
-            {lines.length === 0 && <p className="text-xs text-muted-foreground text-center py-12">Scan the first item to start a bill.</p>}
+            {lines.length === 0 && <p className="text-[13px] text-muted-foreground text-center py-12">Scan the first item to start a bill.</p>}
             {lines.map(({ item, quantity }) => (
               <div key={item._id} className="flex items-center justify-between gap-3 px-3 py-2.5 border-b border-border last:border-b-0">
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-foreground">{item.product}</p>
-                  <p className="text-[10px] text-muted-foreground">{item.color} · {item.size} · {inr(item.price)} each · {item.stock} in stock</p>
+                  <p className="text-[12px] text-muted-foreground">{item.color} · {item.size} · {inr(item.price)} each · {item.stock} in stock</p>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button onClick={() => changeQty(item._id, -1)} className="h-7 w-7 flex items-center justify-center border border-border"><Minus className="h-3 w-3" /></button>
@@ -146,23 +146,23 @@ export default function ShopBillingPage() {
             <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span>{inr(subtotal)}</span></div>
             <div className="flex justify-between items-center text-muted-foreground">
               <span>Discount ₹</span>
-              <input type="number" min={0} value={discount} onChange={e => setDiscount(e.target.value)} placeholder="0" className="w-24 h-7 px-2 text-right text-xs border border-border bg-background text-foreground" />
+              <input type="number" min={0} value={discount} onChange={e => setDiscount(e.target.value)} placeholder="0" className="w-24 h-7 px-2 text-right text-[13px] border border-border bg-background text-foreground" />
             </div>
             <div className="flex justify-between text-lg font-semibold text-foreground pt-2 border-t border-border"><span>Total</span><span>{inr(total)}</span></div>
           </div>
 
           <div className="grid grid-cols-3 gap-1.5">
             {(["cash", "upi", "card"] as const).map(m => (
-              <button key={m} onClick={() => setPayment(m)} className={`h-9 text-[10px] font-medium uppercase border ${payment === m ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>{m}</button>
+              <button key={m} onClick={() => setPayment(m)} className={`h-9 text-[12px] font-medium uppercase border ${payment === m ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>{m}</button>
             ))}
           </div>
 
           <div className="space-y-1.5">
-            <input value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Customer name (optional)" className="w-full h-8 px-2 text-xs border border-border bg-background text-foreground" />
-            <input value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Phone (optional)" inputMode="tel" className="w-full h-8 px-2 text-xs border border-border bg-background text-foreground" />
+            <input value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Customer name (optional)" className="w-full h-8 px-2 text-[13px] border border-border bg-background text-foreground" />
+            <input value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Phone (optional)" inputMode="tel" className="w-full h-8 px-2 text-[13px] border border-border bg-background text-foreground" />
           </div>
 
-          <button onClick={completeSale} disabled={!lines.length || saving} className="w-full h-11 flex items-center justify-center gap-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-xs font-medium uppercase tracking-wider disabled:opacity-30">
+          <button onClick={completeSale} disabled={!lines.length || saving} className="w-full h-11 flex items-center justify-center gap-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium uppercase tracking-wider disabled:opacity-30">
             <Check className="h-4 w-4" /> {saving ? "Saving..." : `Complete sale · ${inr(total)}`}
           </button>
         </div>
@@ -171,7 +171,7 @@ export default function ShopBillingPage() {
       {receipt && (
         <div className="fixed inset-0 z-[60] bg-black/40 flex items-center justify-center p-4">
           <div className="bg-background border border-border w-full max-w-sm">
-            <div className="print-area bg-white text-black p-4 font-mono text-[11px]" style={{ width: "80mm", margin: "0 auto" }}>
+            <div className="print-area bg-white text-black p-4 font-mono text-[12.5px]" style={{ width: "80mm", margin: "0 auto" }}>
               <style>{"@media print { @page { size: 80mm auto; margin: 0 } }"}</style>
               <p className="text-center text-sm font-bold tracking-widest">VCHUKI</p>
               <p className="text-center">Premium Linen · vchuki.com</p>
@@ -193,8 +193,8 @@ export default function ShopBillingPage() {
               <p className="text-center mt-3">Thank you for shopping with us!</p>
             </div>
             <div className="flex gap-2 p-3 border-t border-border">
-              <button onClick={() => window.print()} className="flex-1 h-9 flex items-center justify-center gap-1.5 border border-border text-[10px] font-medium uppercase text-foreground"><Printer className="h-3.5 w-3.5" /> Print receipt</button>
-              <button onClick={() => setReceipt(null)} className="flex-1 h-9 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase">New bill</button>
+              <button onClick={() => window.print()} className="flex-1 h-9 flex items-center justify-center gap-1.5 border border-border text-[12px] font-medium uppercase text-foreground"><Printer className="h-3.5 w-3.5" /> Print receipt</button>
+              <button onClick={() => setReceipt(null)} className="flex-1 h-9 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[12px] font-medium uppercase">New bill</button>
             </div>
           </div>
         </div>

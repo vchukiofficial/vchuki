@@ -181,3 +181,17 @@
   .print-area, .print-area * { visibility: visible; }
   .print-area { position: absolute; left: 0; top: 0; width: 100%; }
 }
+
+/* ── Admin polish (scoped to the admin content area) ─────────────────────── */
+.admin-root { letter-spacing: 0.01em; color: #16161D; }
+.admin-root table thead th { font-weight: 600; color: #4A4B5E; background: #FAFAFC; }
+.admin-root table tbody tr { transition: background-color .12s ease; }
+.admin-root table tbody tr:hover { background: #F6F6FB; }
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.admin-root select,
+.admin-root textarea { min-height: 36px; border-radius: 6px; }
+.admin-root input:focus-visible, .admin-root select:focus-visible, .admin-root textarea:focus-visible {
+  outline: none; border-color: #262C66; box-shadow: 0 0 0 3px rgba(38, 44, 102, 0.12);
+}
+.admin-root button:focus-visible, .admin-root a:focus-visible { outline: 2px solid #262C66; outline-offset: 2px; }
+.admin-root .tabular, .admin-root td { font-variant-numeric: tabular-nums; }

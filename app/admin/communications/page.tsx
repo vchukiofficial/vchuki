@@ -235,21 +235,21 @@ export default function AdminCommunicationsPage() {
   return (
     <div className="space-y-5">
       {toast && (
-        <div className="fixed top-4 right-4 z-[80] px-4 py-2.5 bg-emerald-600 text-white text-xs font-medium shadow-lg">{toast}</div>
+        <div className="fixed top-4 right-4 z-[80] px-4 py-2.5 bg-emerald-600 text-white text-[13px] font-medium shadow-lg">{toast}</div>
       )}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Communications</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">OTP logs, email transactions, marketing</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-[#16161D]">Communications</h1>
+          <p className="text-[13px] text-muted-foreground mt-0.5">OTP logs, email transactions, marketing</p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={toggleCompose} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase tracking-wider hover:opacity-90">
+          <button onClick={toggleCompose} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[13px] font-medium hover:opacity-90">
             <Send className="h-3 w-3" /> {editingJobId ? "Editing Campaign" : "Compose"}
           </button>
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 text-foreground">
             <Download className="h-3 w-3" /> Export
           </button>
-          <button onClick={fetchLogs} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[10px] font-medium hover:border-[#262C66]/30 text-foreground">
+          <button onClick={fetchLogs} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-[12px] font-medium hover:border-[#262C66]/30 text-foreground">
             <RefreshCw className="h-3 w-3" />
           </button>
         </div>
@@ -263,22 +263,22 @@ export default function AdminCommunicationsPage() {
           {/* Recipients */}
           <div className="grid md:grid-cols-2 gap-3">
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Recipients</label>
+              <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Recipients</label>
               <div className="flex gap-2 mt-1">
-                <button type="button" onClick={() => setRecipientType("custom")} className={`flex-1 px-3 py-2 text-xs border ${recipientType === "custom" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>Custom Emails</button>
-                <button type="button" onClick={() => setRecipientType("waitlist")} className={`flex-1 px-3 py-2 text-xs border ${recipientType === "waitlist" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>All Waitlist</button>
+                <button type="button" onClick={() => setRecipientType("custom")} className={`flex-1 px-3 py-2 text-[13px] border ${recipientType === "custom" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>Custom Emails</button>
+                <button type="button" onClick={() => setRecipientType("waitlist")} className={`flex-1 px-3 py-2 text-[13px] border ${recipientType === "waitlist" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}>All Waitlist</button>
               </div>
             </div>
             {recipientType === "custom" && (
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">To (comma-separated)</label>
-                <input value={emailTo} onChange={e => setEmailTo(e.target.value)} required placeholder="email@example.com" className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+                <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">To (comma-separated)</label>
+                <input value={emailTo} onChange={e => setEmailTo(e.target.value)} required placeholder="email@example.com" className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground" />
               </div>
             )}
           </div>
 
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Banner Image (optional)</label>
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Banner Image (optional)</label>
             <div className="flex items-center gap-3 mt-1">
               {bannerImage && (
                 <div className="relative">
@@ -287,28 +287,28 @@ export default function AdminCommunicationsPage() {
                   <button type="button" onClick={() => setBannerImage("")} className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-red-500 flex items-center justify-center"><X className="h-2.5 w-2.5 text-white" /></button>
                 </div>
               )}
-              <label className="px-3 py-2 border border-dashed border-border text-[10px] uppercase tracking-wider text-muted-foreground cursor-pointer hover:border-[#262C66]/50">
+              <label className="rounded-md px-3 py-2 border border-dashed border-border text-[13px] text-muted-foreground cursor-pointer hover:border-[#262C66]/50">
                 {bannerUploading ? "Uploading..." : bannerImage ? "Replace" : "Upload Banner"}
                 <input type="file" accept="image/*" className="hidden" onChange={handleBannerUpload} disabled={bannerUploading} />
               </label>
             </div>
-            <p className="text-[9px] text-muted-foreground mt-1">Recommended: 1200×400px, shows full-width at the top of the email.</p>
+            <p className="text-[11px] text-muted-foreground mt-1">Recommended: 1200×400px, shows full-width at the top of the email.</p>
           </div>
 
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Subject / Heading</label>
-            <input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} required placeholder="e.g. New Arrivals — Just For You" className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Subject / Heading</label>
+            <input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} required placeholder="e.g. New Arrivals — Just For You" className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground" />
           </div>
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Message</label>
-            <textarea value={emailContent} onChange={e => setEmailContent(e.target.value)} required rows={3} placeholder="Write your marketing message..." className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground resize-none" />
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Message</label>
+            <textarea value={emailContent} onChange={e => setEmailContent(e.target.value)} required rows={3} placeholder="Write your marketing message..." className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground resize-none" />
           </div>
 
           {/* Product picker */}
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Product Carousel — select up to 6 real products from the store</label>
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Product Carousel — select up to 6 real products from the store</label>
             {productsLoading ? (
-              <p className="text-xs text-muted-foreground mt-2 animate-pulse">Loading products...</p>
+              <p className="text-[13px] text-muted-foreground mt-2 animate-pulse">Loading products...</p>
             ) : (
               <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 mt-2">
                 {products.map(p => {
@@ -318,8 +318,8 @@ export default function AdminCommunicationsPage() {
                       {selected && <span className="absolute top-1 right-1 h-4 w-4 rounded-full bg-[#262C66] flex items-center justify-center"><Check className="h-2.5 w-2.5 text-white" /></span>}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.images?.[0]} alt={p.name} className="w-full aspect-square object-cover" />
-                      <p className="text-[9px] mt-1 line-clamp-2 text-foreground">{p.name}</p>
-                      <p className="text-[9px] font-medium text-[#262C66]">₹{p.basePrice}</p>
+                      <p className="text-[11px] mt-1 line-clamp-2 text-foreground">{p.name}</p>
+                      <p className="text-[11px] font-medium text-[#262C66]">₹{p.basePrice}</p>
                     </button>
                   )
                 })}
@@ -329,36 +329,36 @@ export default function AdminCommunicationsPage() {
 
           <div className="grid md:grid-cols-2 gap-3">
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">CTA Button Text</label>
-              <input value={ctaText} onChange={e => setCtaText(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+              <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">CTA Button Text</label>
+              <input value={ctaText} onChange={e => setCtaText(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground" />
             </div>
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">CTA Link</label>
-              <input value={ctaLink} onChange={e => setCtaLink(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+              <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">CTA Link</label>
+              <input value={ctaLink} onChange={e => setCtaLink(e.target.value)} className="w-full mt-1 px-3 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground" />
             </div>
           </div>
 
           {/* Scheduling */}
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Delivery</label>
+            <label className="text-[12px] uppercase tracking-wider text-muted-foreground font-medium">Delivery</label>
             <div className="flex flex-wrap items-center gap-2 mt-1">
-              <button type="button" onClick={() => setSendMode("now")} className={`px-3 py-2 text-xs border flex items-center gap-1.5 ${sendMode === "now" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}><Send className="h-3 w-3" /> Send Now</button>
-              <button type="button" onClick={() => setSendMode("schedule")} className={`px-3 py-2 text-xs border flex items-center gap-1.5 ${sendMode === "schedule" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}><CalendarClock className="h-3 w-3" /> Schedule for Later</button>
+              <button type="button" onClick={() => setSendMode("now")} className={`px-3 py-2 text-[13px] border flex items-center gap-1.5 ${sendMode === "now" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}><Send className="h-3 w-3" /> Send Now</button>
+              <button type="button" onClick={() => setSendMode("schedule")} className={`px-3 py-2 text-[13px] border flex items-center gap-1.5 ${sendMode === "schedule" ? "border-[#262C66] bg-[#262C66]/10 text-foreground" : "border-border text-muted-foreground"}`}><CalendarClock className="h-3 w-3" /> Schedule for Later</button>
               {sendMode === "schedule" && (
-                <input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required min={new Date().toISOString().slice(0, 16)} className="px-3 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+                <input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required min={new Date().toISOString().slice(0, 16)} className="px-3 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground" />
               )}
             </div>
           </div>
 
           <div className="flex items-center gap-3 pt-1">
-            <button type="button" onClick={() => setShowPreview(true)} className="flex items-center gap-1.5 px-4 py-2 border border-border text-[10px] font-medium uppercase hover:border-[#262C66]/30 text-foreground"><Eye className="h-3 w-3" /> Preview</button>
-            <button type="submit" disabled={sending} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[10px] font-medium uppercase disabled:opacity-50">
+            <button type="button" onClick={() => setShowPreview(true)} className="flex items-center gap-1.5 px-4 py-2 border border-border text-[12px] font-medium uppercase hover:border-[#262C66]/30 text-foreground"><Eye className="h-3 w-3" /> Preview</button>
+            <button type="submit" disabled={sending} className="px-4 py-2 bg-[#262C66] dark:bg-[#E2BC4F] text-[#FFFFFF] dark:text-[#1A1608] text-[12px] font-medium uppercase disabled:opacity-50">
               {sending ? "Saving..." : editingJobId ? "Save Changes" : sendMode === "schedule" ? "Schedule Campaign" : "Send Now"}
             </button>
             {editingJobId && (
-              <button type="button" onClick={() => { resetComposeForm(); setShowCompose(false) }} className="text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground">Cancel Edit</button>
+              <button type="button" onClick={() => { resetComposeForm(); setShowCompose(false) }} className="text-[12px] uppercase tracking-wider text-muted-foreground hover:text-foreground">Cancel Edit</button>
             )}
-            {sendResult && <span className="text-xs">{sendResult}</span>}
+            {sendResult && <span className="text-[13px]">{sendResult}</span>}
           </div>
         </form>
       )}
@@ -368,7 +368,7 @@ export default function AdminCommunicationsPage() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setShowPreview(false)}>
           <div className="bg-background w-full max-w-xl max-h-[85vh] flex flex-col border border-border" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between px-4 py-2.5 border-b border-border">
-              <p className="text-xs font-medium text-foreground">Email Preview — exactly as recipients will see it</p>
+              <p className="text-[13px] font-medium text-foreground">Email Preview — exactly as recipients will see it</p>
               <button onClick={() => setShowPreview(false)}><X className="h-4 w-4 text-muted-foreground" /></button>
             </div>
             <iframe title="Email preview" srcDoc={previewHtml()} className="w-full flex-1 border-0" />
@@ -378,8 +378,8 @@ export default function AdminCommunicationsPage() {
 
       {/* View toggle */}
       <div className="flex gap-0.5 border-b">
-        <button onClick={() => setView("logs")} className={`px-3 py-2.5 text-[10px] font-medium border-b-2 uppercase tracking-wider ${view === "logs" ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>Activity Log</button>
-        <button onClick={() => setView("scheduled")} className={`px-3 py-2.5 text-[10px] font-medium border-b-2 uppercase tracking-wider flex items-center gap-1.5 ${view === "scheduled" ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}><CalendarClock className="h-3 w-3" /> Scheduled Campaigns</button>
+        <button onClick={() => setView("logs")} className={`px-3 py-2.5 text-[12px] font-medium border-b-2 uppercase tracking-wider ${view === "logs" ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>Activity Log</button>
+        <button onClick={() => setView("scheduled")} className={`px-3 py-2.5 text-[12px] font-medium border-b-2 uppercase tracking-wider flex items-center gap-1.5 ${view === "scheduled" ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}><CalendarClock className="h-3 w-3" /> Scheduled Campaigns</button>
       </div>
 
       {view === "logs" && (
@@ -399,12 +399,12 @@ export default function AdminCommunicationsPage() {
           <div className="flex gap-2 items-center">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by email or subject..." className="w-full pl-9 pr-4 py-2 border border-border bg-background text-xs focus:outline-none focus:border-[#262C66]/50 text-foreground" />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by email or subject..." className="w-full pl-9 pr-4 py-2 border border-border bg-background text-[13px] focus:outline-none focus:border-[#262C66]/50 text-foreground" />
             </div>
           </div>
           <div className="flex gap-0.5 border-b overflow-x-auto no-scrollbar">
             {["all", "otp", "reset", "order", "shipping", "marketing"].map(t => (
-              <button key={t} onClick={() => setFilter(t)} className={`px-3 py-2.5 text-[10px] capitalize border-b-2 font-medium whitespace-nowrap ${filter === t ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t}</button>
+              <button key={t} onClick={() => setFilter(t)} className={`px-3 py-2.5 text-[12px] capitalize border-b-2 font-medium whitespace-nowrap ${filter === t ? "border-[#262C66] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{t}</button>
             ))}
           </div>
 
@@ -421,21 +421,21 @@ export default function AdminCommunicationsPage() {
                       <div className={`h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 ${color}`}><Icon className="h-3.5 w-3.5" /></div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <p className="text-xs font-medium text-foreground truncate">{log.subject}</p>
+                          <p className="text-[13px] font-medium text-foreground truncate">{log.subject}</p>
                           {log.status === "failed" && <AlertTriangle className="h-3 w-3 text-red-500 flex-shrink-0" />}
                         </div>
-                        <p className="text-[10px] text-muted-foreground truncate">
+                        <p className="text-[12px] text-muted-foreground truncate">
                           To: {log.to}
                           {log.metadata?.otp && <span className="ml-2 font-mono text-[#262C66]">OTP: {log.metadata.otp}</span>}
                         </p>
                       </div>
                     </div>
                     <div className="text-right flex-shrink-0">
-                      <span className={`text-[9px] px-1.5 py-0.5 font-medium ${log.status === "sent" ? "bg-emerald-500/10 text-emerald-600" : "bg-red-500/10 text-red-500"}`}>{log.status.toUpperCase()}</span>
-                      <p className="text-[9px] text-muted-foreground mt-1">{new Date(log.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
+                      <span className={`text-[11px] px-1.5 py-0.5 font-medium ${log.status === "sent" ? "bg-emerald-500/10 text-emerald-600" : "bg-red-500/10 text-red-500"}`}>{log.status.toUpperCase()}</span>
+                      <p className="text-[11px] text-muted-foreground mt-1">{new Date(log.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
                     </div>
                   </div>
-                  {log.error && <p className="text-[10px] text-red-500 mt-1.5 pl-11">{log.error}</p>}
+                  {log.error && <p className="text-[12px] text-red-500 mt-1.5 pl-11">{log.error}</p>}
                 </div>
               )
             })}
@@ -447,26 +447,26 @@ export default function AdminCommunicationsPage() {
 
       {view === "scheduled" && (
         <div className="space-y-1.5">
-          {jobsLoading && <p className="text-xs text-muted-foreground animate-pulse p-4">Loading...</p>}
+          {jobsLoading && <p className="text-[13px] text-muted-foreground animate-pulse p-4">Loading...</p>}
           {!jobsLoading && jobs.length === 0 && <div className="text-center py-12 text-muted-foreground text-sm border border-border">No scheduled campaigns yet. Use Compose → Schedule for Later.</div>}
           {jobs.map(job => (
             <div key={job._id} className="p-3 border border-border bg-card">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-foreground truncate">{job.subject}</p>
-                  <p className="text-[10px] text-muted-foreground truncate">
+                  <p className="text-[13px] font-medium text-foreground truncate">{job.subject}</p>
+                  <p className="text-[12px] text-muted-foreground truncate">
                     To: {job.recipientType === "waitlist" ? "All Waitlist" : job.to} · {job.productIds.length} product{job.productIds.length !== 1 ? "s" : ""}
                   </p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">Scheduled for {new Date(job.scheduledAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
-                  {job.error && <p className="text-[10px] text-red-500 mt-1">{job.error}</p>}
+                  <p className="text-[12px] text-muted-foreground mt-0.5">Scheduled for {new Date(job.scheduledAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
+                  {job.error && <p className="text-[12px] text-red-500 mt-1">{job.error}</p>}
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className={`text-[9px] px-1.5 py-0.5 font-medium uppercase ${jobStatusColor[job.status] || "bg-muted"}`}>{job.status}{job.status === "sent" ? ` (${job.sentCount})` : ""}</span>
+                  <span className={`text-[11px] px-1.5 py-0.5 font-medium uppercase ${jobStatusColor[job.status] || "bg-muted"}`}>{job.status}{job.status === "sent" ? ` (${job.sentCount})` : ""}</span>
                   {job.status === "pending" && (
                     <>
-                      <button onClick={() => sendJobNow(job._id)} className="text-[10px] px-2 py-1 border border-border hover:border-emerald-500/40 hover:text-emerald-600 text-muted-foreground">Send Now</button>
-                      <button onClick={() => editJob(job)} className="text-[10px] px-2 py-1 border border-border hover:border-[#262C66]/40 hover:text-foreground text-muted-foreground">Edit</button>
-                      <button onClick={() => cancelJob(job._id)} className="text-[10px] px-2 py-1 border border-border hover:border-red-500/40 hover:text-red-500 text-muted-foreground">Cancel</button>
+                      <button onClick={() => sendJobNow(job._id)} className="text-[12px] px-2 py-1 border border-border hover:border-emerald-500/40 hover:text-emerald-600 text-muted-foreground">Send Now</button>
+                      <button onClick={() => editJob(job)} className="text-[12px] px-2 py-1 border border-border hover:border-[#262C66]/40 hover:text-foreground text-muted-foreground">Edit</button>
+                      <button onClick={() => cancelJob(job._id)} className="text-[12px] px-2 py-1 border border-border hover:border-red-500/40 hover:text-red-500 text-muted-foreground">Cancel</button>
                     </>
                   )}
                 </div>
@@ -480,5 +480,5 @@ export default function AdminCommunicationsPage() {
 }
 
 function Stat({ label, value, color }: { label: string; value: number; color: string }) {
-  return (<div className="p-2.5 border border-border bg-card"><p className="text-[9px] uppercase tracking-wider text-muted-foreground">{label}</p><p className={`text-lg font-light mt-0.5 ${color}`}>{value}</p></div>)
+  return (<div className="p-2.5 border border-border bg-card"><p className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p><p className={`text-lg font-light mt-0.5 ${color}`}>{value}</p></div>)
 }
