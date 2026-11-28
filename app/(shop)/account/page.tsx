@@ -34,7 +34,7 @@ export default function AccountPage() {
     <div className="container py-8 max-w-2xl">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold">{session.user?.name}</h1>
+          <h1 className="text-[24px] font-semibold text-[#262C66]">{session.user?.name}</h1>
           <p className="text-sm text-muted-foreground">{session.user?.email}</p>
           {isAdmin && (
             <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded mt-1 inline-block">Administrator</span>

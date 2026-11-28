@@ -1,33 +1,22 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { ANNOUNCEMENTS } from "@/lib/constants"
+import { ANNOUNCEMENTS, FREE_SHIPPING_THRESHOLD } from "@/lib/constants"
 
-/** Top-of-site offer strip. Rotates through ANNOUNCEMENTS every 4s. */
+/** Indigo ticker that scrolls continuously, like Nobero's and the VCHUKI app's. */
 export function AnnouncementBar() {
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    if (ANNOUNCEMENTS.length < 2) return
-    const t = setInterval(() => setIndex((i) => (i + 1) % ANNOUNCEMENTS.length), 4000)
-    return () => clearInterval(t)
-  }, [])
-
+  const items = [
+    ...ANNOUNCEMENTS,
+    `Free shipping above ₹${FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}`,
+    "Cash on delivery across India",
+    "Handcrafted in Jodhpur",
+  ]
+  const line = items.join("     •     ") + "     •     "
   return (
-    <div className="bg-[#262C66] text-[#FFFFFF] h-8 flex items-center justify-center overflow-hidden px-4" aria-live="polite">
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={index}
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -12, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="text-[11px] md:text-xs tracking-[0.08em] font-medium truncate"
-        >
-          {ANNOUNCEMENTS[index]}
-        </motion.p>
-      </AnimatePresence>
+    <div className="flex h-9 items-center overflow-hidden bg-[#262C66] text-white" aria-label={items.join(". ")}>
+      <div className="flex shrink-0 animate-marquee whitespace-pre text-[13px] font-medium tracking-[0.03em] motion-reduce:animate-none" aria-hidden>
+        <span>{line}</span>
+        <span>{line}</span>
+      </div>
     </div>
   )
 }

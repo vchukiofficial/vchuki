@@ -75,10 +75,15 @@ export default function Navbar() {
 
         <div className="container flex h-14 md:h-16 items-center justify-between">
           {/* Left - Mobile menu + Nav */}
-          <div className="flex items-center gap-5 w-1/3">
+          <div className="flex items-center gap-3 md:gap-5 md:w-1/3">
             <button className="lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Menu">
-              <Menu className="h-5 w-5 text-foreground/80" />
+              <Menu className="h-[22px] w-[22px] text-[#262C66]" strokeWidth={1.6} />
             </button>
+            {/* Phones: logo sits left, like Nobero and the VCHUKI app */}
+            <Link href="/" className="flex flex-col items-center md:hidden" aria-label="VCHUKI home">
+              <Image src="/download/mark-dark.png" alt="" width={26} height={25} style={{ filter: "invert(15%) sepia(40%) saturate(2300%) hue-rotate(218deg) brightness(80%)" }} />
+              <span className="mt-0.5 text-[10.5px] font-semibold tracking-[0.3em] text-[#262C66]">VCHUKI</span>
+            </Link>
             <div className="hidden lg:flex items-center gap-5">
               <Link href="/shop" className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors font-medium">Shop</Link>
               {CATEGORIES.map((cat) => (
@@ -163,20 +168,23 @@ export default function Navbar() {
           </div>
 
           {/* Center - Logo */}
-          <Link href="/" className="flex flex-col items-center group">
+          <Link href="/" className="hidden flex-col items-center group md:flex">
             <Image src="/marko.png" alt="VCHUKI" width={44} height={44} className="dark:invert" />
-            <span className="text-[11px] font-bold tracking-[0.3em] mt-0.5 text-foreground">VCHUKI</span>
+            <span className="text-[11px] font-bold tracking-[0.3em] mt-0.5 text-[#262C66]">VCHUKI</span>
           </Link>
 
           {/* Right - Actions */}
-          <div className="flex items-center justify-end gap-4 w-1/3">
-            <ThemeToggle />
+          <div className="flex items-center justify-end gap-4 md:w-1/3">
+            <span className="hidden md:inline-flex"><ThemeToggle /></span>
             <button className="hidden md:block" aria-label="Search" onClick={() => setSearchOpen(true)}>
               <Search className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
             </button>
             <button className="md:hidden" aria-label="Search" onClick={() => setSearchOpen(true)}>
-              <Search className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
+              <Search className="h-[22px] w-[22px] text-[#262C66]" strokeWidth={1.6} />
             </button>
+            <Link href="/account/wishlist" className="md:hidden" aria-label="Saved">
+              <Heart className="h-[21px] w-[21px] text-[#262C66]" strokeWidth={1.6} />
+            </Link>
             <Link href="/account/wishlist" className="hidden md:block">
               <Heart className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
             </Link>
@@ -186,7 +194,7 @@ export default function Navbar() {
               </Link>
             )}
             {session ? (
-              <Link href="/account">
+              <Link href="/account" className="hidden md:block" aria-label="Account">
                 <User className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
               </Link>
             ) : (
@@ -195,9 +203,9 @@ export default function Navbar() {
               </Link>
             )}
             <button onClick={toggleCart} className="relative" aria-label="Cart">
-              <ShoppingCart className="h-[17px] w-[17px] text-muted-foreground hover:text-foreground transition-colors" />
+              <ShoppingCart className="h-[22px] w-[22px] text-[#262C66] md:h-[17px] md:w-[17px] md:text-muted-foreground md:hover:text-foreground" strokeWidth={1.6} />
               {items.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#262C66] text-white text-[8px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#E5232E] text-white text-[8px] font-bold flex items-center justify-center">
                   {items.length}
                 </span>
               )}

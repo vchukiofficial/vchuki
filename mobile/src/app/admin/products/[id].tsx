@@ -408,7 +408,7 @@ const st = StyleSheet.create({
   cover: { position: 'absolute', left: 6, top: 6, backgroundColor: colors.night, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 },
   photoActions: { position: 'absolute', right: 6, top: 6, gap: 6 },
   photoBtn: { width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' },
-  addPhoto: { width: 96, height: 120, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.accent, backgroundColor: colors.accentWash, alignItems: 'center', justifyContent: 'center' },
+  addPhoto: { width: 96, height: 120, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.accent, backgroundColor: colors.brandWash, alignItems: 'center', justifyContent: 'center' },
   swatch: { width: 18, height: 18, borderRadius: 9, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(0,0,0,0.2)' },
   sizeBox: { width: 70, paddingVertical: 10, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, alignItems: 'center', backgroundColor: colors.bg },
   sizeEdit: { width: 74, paddingVertical: 8, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, alignItems: 'center', backgroundColor: colors.surface },

@@ -130,7 +130,7 @@ export default function WriteReview() {
 const st = StyleSheet.create({
   photo: { width: 88, height: 110, borderRadius: radius.md, backgroundColor: colors.sand },
   remove: { position: 'absolute', top: 6, right: 6, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' },
-  add: { width: 88, height: 110, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.accent, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentWash },
+  add: { width: 88, height: 110, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.accent, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brandWash },
   text: {
     marginTop: 10,
     minHeight: 130,

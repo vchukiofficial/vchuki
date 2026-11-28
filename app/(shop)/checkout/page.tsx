@@ -389,7 +389,7 @@ export default function CheckoutPage() {
           <Link href="/cart" className="h-8 w-8 border border-border rounded-full flex items-center justify-center hover:border-[#262C66]/30 transition-colors">
             <ArrowLeft className="h-3.5 w-3.5" />
           </Link>
-          <h1 className="text-lg md:text-xl font-medium text-foreground">Checkout</h1>
+          <h1 className="text-[22px] md:text-[28px] font-normal uppercase tracking-[0.05em] text-[#16161D]">Checkout</h1>
         </div>
         {/* Step indicator */}
         <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider">

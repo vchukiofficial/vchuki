@@ -96,7 +96,7 @@ export default function CartPage() {
 
   return (
     <div className="container py-6 md:py-10 max-w-5xl">
-      <h1 className="text-lg md:text-xl font-medium text-foreground mb-6">Shopping Bag ({items.length})</h1>
+      <h1 className="text-[22px] md:text-[28px] font-normal uppercase tracking-[0.05em] text-[#16161D] mb-6">Cart ({items.length})</h1>
 
       <div className="grid lg:grid-cols-[1fr,360px] gap-8">
         {/* Items */}

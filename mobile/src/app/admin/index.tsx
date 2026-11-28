@@ -244,6 +244,6 @@ const st = StyleSheet.create({
   label: { letterSpacing: 1, textTransform: 'uppercase', marginTop: 26, marginBottom: 10, marginLeft: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
   mod: { width: '48.5%', backgroundColor: colors.surface, borderRadius: radius.lg, padding: 16, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
-  modIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.accentWash, alignItems: 'center', justifyContent: 'center' },
+  modIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.brandWash, alignItems: 'center', justifyContent: 'center' },
   order: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surface, borderRadius: radius.md, padding: 14, marginBottom: 8, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
 });

@@ -64,7 +64,7 @@ export default function AddressesPage() {
   return (
     <div className="container py-8 max-w-2xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Addresses</h1>
+        <h1 className="text-[22px] md:text-[28px] font-normal uppercase tracking-[0.05em] text-[#16161D]">Addresses</h1>
         <Button variant="outline" size="sm" onClick={() => setShowForm(!showForm)}>
           <Plus className="h-4 w-4 mr-1" /> Add
         </Button>

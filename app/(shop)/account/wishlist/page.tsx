@@ -62,7 +62,7 @@ export default function WishlistPage() {
     <div className="container py-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-foreground">Wishlist</h1>
+          <h1 className="text-[22px] md:text-[28px] font-normal uppercase tracking-[0.05em] text-[#16161D]">Saved</h1>
           <p className="text-xs text-muted-foreground mt-0.5">{wishlistIds.length} items saved</p>
         </div>
       </div>

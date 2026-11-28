@@ -183,7 +183,7 @@ export default async function ShopPage({ searchParams }: Props) {
 
       {/* Header */}
       <div className="mb-5">
-        <h1 className="text-xl md:text-3xl font-light tracking-tight text-foreground">Shop All Menswear</h1>
+        <h1 className="text-[22px] md:text-[28px] font-normal uppercase tracking-[0.05em] text-[#16161D]">Shop All Menswear</h1>
         <p className="text-xs md:text-sm text-muted-foreground mt-1">{serialized.length} variants · Free shipping above ₹1,599</p>
       </div>
 

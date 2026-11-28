@@ -78,7 +78,7 @@ export default function OrdersPage() {
 
   return (
     <div className="container py-8 max-w-3xl">
-      <h1 className="text-xl font-medium tracking-tight text-foreground mb-1">My Orders</h1>
+      <h1 className="text-[22px] md:text-[28px] font-normal uppercase tracking-[0.05em] text-[#16161D] mb-1">My Orders</h1>
       <p className="text-xs text-muted-foreground mb-6">{orders.length} order{orders.length !== 1 ? "s" : ""}</p>
 
       {orders.length === 0 ? (

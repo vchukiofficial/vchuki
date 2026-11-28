@@ -165,21 +165,25 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, TextInputProps &
 
 /* ───────────────────────── Layout bits ───────────────────────── */
 
+/** Sub-screen header: same look as the tab screens' header — white, back chevron, bold indigo title on the left. */
 export function Header({ title, right, back = true, transparent }: { title?: string; right?: ReactNode; back?: boolean; transparent?: boolean }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[s.header, { paddingTop: insets.top + 6 }, !transparent && { backgroundColor: colors.bg }]}>
-      <View style={{ width: 44 }}>
-        {back && (
-          <IconBtn label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
-            <ChevronLeft size={22} color={colors.ink} strokeWidth={1.6} />
-          </IconBtn>
-        )}
-      </View>
-      <T v="title" numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 15, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.brand }}>
+    <View style={[s.header, { paddingTop: insets.top + 8 }, !transparent && { backgroundColor: colors.bg, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line }]}>
+      {back && (
+        <Tap
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          hitSlop={8}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          style={{ width: 34, height: 36, alignItems: 'center', justifyContent: 'center', marginLeft: -4 }}>
+          <ChevronLeft size={25} color={colors.brand} strokeWidth={1.6} />
+        </Tap>
+      )}
+      <T numberOfLines={1} style={{ flex: 1, fontFamily: fonts.semibold, fontSize: 21, color: colors.brand, marginLeft: back ? 2 : 6 }}>
         {title}
       </T>
-      <View style={{ minWidth: 44, alignItems: 'flex-end' }}>{right}</View>
+      <View style={{ minWidth: 36, alignItems: 'flex-end' }}>{right}</View>
     </View>
   );
 }
@@ -230,7 +234,7 @@ export function Chip({ label, active, onPress, disabled, strike }: { label: stri
 
 export function Pill({ children, tone = 'accent' }: { children: ReactNode; tone?: 'accent' | 'success' | 'warning' | 'danger' | 'dark' }) {
   const map = {
-    accent: [colors.accentWash, colors.accentDeep],
+    accent: [colors.brandWash, colors.brand],
     success: [colors.successWash, colors.success],
     warning: [colors.warningWash, colors.warning],
     danger: [colors.dangerWash, colors.danger],
@@ -349,8 +353,8 @@ const s = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingBottom: 8,
+    paddingHorizontal: GUTTER,
+    paddingBottom: 10,
     zIndex: 10,
   },
   sectionHead: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: GUTTER, marginBottom: space.lg },
